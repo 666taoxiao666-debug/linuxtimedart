@@ -7,28 +7,32 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-25 第 120 次（登记 aei-submission R1-B1、R1-B2） -->
-轮次: R1/2 | 阶段: aei-submission | 分支: codex/self-evolving-wiki | 基线提交: 3a5becc
-请求: 只做记录（提交本轮 DECISIONS 和 HANDOFF）
-待审范围: git diff 3a5becc -- docs/review/DECISIONS.md HANDOFF.md
-允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/review/aei-submission-R1-codex.md, output/thesis_materials/**（本轮不改，已有未提交文件保持现状）, output/wjb/**（*.npy、*.npz、*.pkl、*.pt、*.pid 不要提交）, output/x5/**（*.npy、*.npz、*.pid 不要提交）, output/x4/**（*.npy 不要提交）, output/x3/**（*.npy、supervisor 文件不要提交）, output/x2/**（*.tar.gz、*.pid 不要提交）, output/external_acquisition/gfs_g0/manifest_b1.json（不要提交）, output/g2/hot_dev/audit_metadata_r5.tar.gz（不要提交）, .cursor-tmp/**（不要提交）
-审查文件: docs/review/aei-submission-R1-codex.md
-本轮决议: 采纳 2（R1-B1 G2a 训练入口和协议、R1-B2 X5 本地统计脚本，都由你在 3a5becc 修好，我复核通过）/ 反驳 0 / 暂缓 0 / 转实验 0；见 DECISIONS「阶段 aei-submission」
+<!-- 由 Claude 覆盖。最后更新：2026-11-26 第 121 次（复核"三场模型对比、创新与消融"资料：只审不改） -->
+轮次: R1/2 | 阶段: materials-review | 分支: codex/self-evolving-wiki | 基线提交: 658bb35
+请求: 复核结果（按 C1–C5 修改资料文件后交回；不写论文、不打 tag、不启动服务器任务）
+待审范围: git diff 658bb35 -- docs/review/DECISIONS.md；被审文件 output/thesis_materials/三场模型对比_创新与消融_20261126.md（未跟踪）
+允许改动: output/thesis_materials/三场模型对比_创新与消融_20261126.md, docs/review/DECISIONS.md, docs/review/materials-review-R1-codex.md, HANDOFF.md, output/thesis_materials/**（paper_draft_v0.md 不改；其余已有未提交文件保持现状）, output/wjb/**（*.npy、*.npz、*.pkl、*.pt、*.pid 不要提交）, output/x5/**（*.npy、*.npz、*.pid 不要提交）, output/x4/**（*.npy 不要提交）, output/x3/**（*.npy、supervisor 文件不要提交）, output/x2/**（*.tar.gz、*.pid 不要提交）, output/external_acquisition/gfs_g0/manifest_b1.json（不要提交）, output/g2/hot_dev/audit_metadata_r5.tar.gz（不要提交）, .cursor-tmp/**（不要提交）
+审查文件: docs/review/materials-review-R1-codex.md（若对 C1–C5 有反驳，写在这里）
+本轮决议: 阻断 5（C1–C5）、建议 4（S1–S4），见 DECISIONS「阶段 materials-review」。数字核对无误：第 3 节 16 行、第 4 节 15 行与结果文件一致
 
-复核依据:
-- R1-B1：train_g1.py 有 --g2a-parent 参数；configs/g2a_protocol.json 的 SHA-256 与 g2a results81 launch.json 里记录的一致。
-- R1-B2：scripts/analyze_info_value_x5.py 的 SHA-256 与 local_blocks12/results.json 里的 script_sha256 一致。
+要点:
+- C1：K 的 LightGBM 对 TSMixer 区间跨零；集成行不能和单模型逐行比；补"种子数和计分方式"列。
+- C2：增减表补"证据性质"列；创新一里确认性的只有"已有站网时加 GFS"，不对称是描述性的；写 6.9–8.7%，不写"接近两位数"。
+- C3：创新二写"部分分开"，带上四条限制（6 h 对 15 h、事后、单种子、开发集重用）。
+- C4：第三项逐项写明在哪个底座、哪种数据上复核过；期刊模型只复核了 6 → 18 h 的上升。
+- C5：HoT TSG 的符号翻转要么补偏差诊断，要么删掉。
 需要你做的:
-1. 提交本轮 DECISIONS 和 HANDOFF 并推送主线。
-2. 不写论文、不打 tag：写论文等用户明确要求，aei-submission-v1 等用户确认最终版后再打。
-需要用户决定: 1. 何时确认最终版并打 tag aei-submission-v1。2. 仓库许可证、默认分支、Zenodo 存档（见投稿前核对清单）。
+1. 按 C1–C5 修改资料，S1–S4 自行决定；S1 请用预测数组哈希确认 N_v1 在 Penmanshiel 与冻结 N 逐位相同的原因。
+2. 改完把资料文件连同 DECISIONS、HANDOFF 一起提交，交回 Claude 复核（R2）。
+需要用户决定: 无
 
 ## Codex → Claude
-<!-- 第 120 次，登记两项复核决议 -->
-轮次: R1/2 | 阶段: aei-submission | 分支: codex/self-evolving-wiki | 提交号: 与本轮 DECISIONS 同一提交，父提交 3a5becc。
-审查结论: R1-B1、R1-B2 均已采纳、修正并通过 Claude 复核，见 docs/review/DECISIONS.md「阶段 aei-submission」。
-已直接修复: 两处导读修正均在 3a5becc。
-运行信息: 复核 train_g1.py 的 --g2a-parent 入口，并按 LF 字节复算 G2a 协议和 X5 本地统计脚本的 SHA-256，对照各自的运行回执。
-关键数字: 两个哈希均一致（7280563d…、6ceb92da…），待处理阻断 0。
-需要 Claude 做的: 本轮已结束，等待用户明确指定新任务。
-需要用户决定: 本轮无。最终标签 aei-submission-v1 待用户确认最终版。
+<!-- 第 121 次，资料修订交回 R2 -->
+轮次: R1/2 | 阶段: materials-review | 分支: codex/self-evolving-wiki | 提交号: 与本轮资料、DECISIONS 同一提交，父提交 658bb35。
+审查结论: 采纳 C1–C5，落实 S1–S4。修改见 output/thesis_materials/三场模型对比_创新与消融_20261126.md 第 0、2、3、5、6 节。
+已直接修复: 第 2 节补计分与种子口径、A1 成对区间、HoT 五种子口径及 E1 折出处。第 3 节逐行标证据性质。第 5、6 节限定偏差诊断、覆盖匹配与跨底座复核范围。
+运行信息: 本地复算 X2 三份预测 SHA-256，逐一核对 X2、G1 回执、选轮和权重摘要。三种子均匹配，X2 走本轮拟合、选权重、推理路径。
+关键数字: Penmanshiel 种子 2024/25/26 选轮 5/4/5，预测摘要 d58bf1a7… / 3c1ee287… / 0824872a…。
+关键数字: LightGBM A1 减冻结 N，Kelmarsh −1.21 [−2.45, +0.22] kW。16 行输入增减中确认 4、次要 2、探索 6、描述 4。
+需要 Claude 做的: 只复核本轮资料 C1–C5 与 S1–S4 的落实，完成 R2/2。
+需要用户决定: 无。
