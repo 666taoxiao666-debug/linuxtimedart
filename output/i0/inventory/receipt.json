@@ -1,0 +1,1169 @@
+[
+  {
+    "item": 1,
+    "farm": "all",
+    "year": "2016-2023",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external/gfs_g0/dev/<2016..2023>/gfs_<cycle>_cropped.nc",
+    "sha256": {
+      "audit_b2.json": "ebea2c9877bc3995456d7e7ed76041ea7c5a4f82559b9bcab294b5d0de4c861d",
+      "b2_annual_summary.json": "da335b8b1cd8971849e0d7e86386ee74fde671d0997cd0e05838f1f7b7ef8dbc",
+      "audit_b1_corrected.json": "6f2dbba37d8d256a97bd4cc2761173b72409edd9c529a370a735e91ce279d2a7",
+      "b1_annual_summary.json": "c0eb232b3b253863ef8e6b4133aaeed06c978d61ed18e328dd95e2229976d748",
+      "sampled_12_all_dev": {
+        "2016010100": "9d928b1bdba365dc4cecae3b89617dc498cd406b86dbb2e65172d5e5929c3757",
+        "2016092206": "4fa39899b056cc250789f0388fb77785d42b86bf54f77cf21aba102c06e3d76c",
+        "2017061418": "9b2c674b28280a0df8b01f72fa8e696156933571f8a9c2b14ae5099776a94eec",
+        "2018030700": "3424e92f727551e69ae95ca436212a65150688bab9a020e0ce97c58f92e33883",
+        "2018112718": "9ddd1e85a903812792be3604ad3741f9364ba929add6c77f98ec144321defdb1",
+        "2019082000": "bda71900e1f0fafdb729f039938dd03510cebf2537707e1b49d5efbf857825be",
+        "2020051112": "c5e0f81d322cefc8075b1e034b5f58946827ac8943b79fa5a199f5d6ec655bc9",
+        "2021013118": "22cea2920f288aac35a8fd74a6f2202e6070887576d15eab96b48b46fd920cdc",
+        "2021102600": "d1784873003abdc66ec8cbc760f4bbfeb311ac5c83e207da8a7fe34f295a7457",
+        "2022071806": "607977fc61b65f3eca4b5710d2ac02b4eddd55b1930f9437933a5ce1f2ed5ee0",
+        "2023040918": "d96071b0329769d395328f83ebd610855ded5416807e5b3d23111d03e9c2205e",
+        "2023123100": "053e337a9c7a64df15f0d97009a8f49b16132ae665574fe58da0d4a59f913248"
+      },
+      "sampled_12_b2": {
+        "2016010100": "9d928b1bdba365dc4cecae3b89617dc498cd406b86dbb2e65172d5e5929c3757",
+        "2016123118": "081227a0020147698819cadaec5885d33c224b4a364333450503778b952742a0",
+        "2017010100": "58a884a6fb11de54f4ddb50c80f696d0fc6b26429582b354abb0b38c37a29dda",
+        "2017083118": "f363f18ed435aecae4b89690801d2ecba638a2491c57efff32a6a286b7254826",
+        "2017123118": "98fc3f24e389cf89305e896d689cba16c42388c7720c5a99bae708d7d1ed23f0",
+        "2018010100": "9ce7bdf9f6102f2a26d95e130f326a1a4d1da5fe59ac5aaac413228e31db803e",
+        "2018123118": "a3ce2a30fb26f42cda7a8d1433295d2aa77e1916fdda785fcb56c2d089167ddf",
+        "2019010100": "55944b7400b1f8cc8b71d8c930eb2961feac0486d112f9f21e376270633eedb8",
+        "2019050300": "8fba536e5fd5757eb2081fd229c58c74d9e0d5b876d37acfd5be26b2f9836268",
+        "2019123118": "dc70f03f870d431a9c31904f9b7b58df883e7470d74be59f6065788072370333",
+        "2020010100": "cf2e07677aa847b1f59ffe94553f8e8d111302a9b18ef7dd64ee651bda158c1c",
+        "2020123118": "4e9b950d22d0fdcbdca31affce6aaa889b877c374f9644482fadafdc6760a01c"
+      }
+    },
+    "source": "限列扫描",
+    "columns": [
+      "u10",
+      "v10",
+      "prmsl",
+      "u100",
+      "v100"
+    ],
+    "rows": 11680,
+    "nonmissing": {
+      "annual_dev_cropped_files": {
+        "2016": 1464,
+        "2017": 1460,
+        "2018": 1459,
+        "2019": 1460,
+        "2020": 1464,
+        "2021": 1453,
+        "2022": 1460,
+        "2023": 1460
+      },
+      "sampled_12_u10_finite_cells_each": [
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094
+      ],
+      "sampled_12_v10_finite_cells_each": [
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094,
+        11094
+      ]
+    },
+    "time_range": {
+      "first_dev_cycle": "2016010100",
+      "last_pure_dev_cycle_opened": "2023123100",
+      "leads_hours": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ]
+    },
+    "n_codes": null,
+    "value": {
+      "b2_2016_2020_files": 7307,
+      "b2_audit_complete_cycles": 7300,
+      "b1_2021_2023_files": 4373,
+      "b1_audit_complete_cycles": 4371,
+      "audit_count_exact_match": true,
+      "sampled_12_sha256_all_match_audit": true,
+      "has_u10_v10": true,
+      "grid_lat_range": [
+        49.5,
+        60.0
+      ],
+      "grid_lon_range": [
+        -8.0,
+        2.5
+      ],
+      "grid_shape": [
+        43,
+        43
+      ],
+      "covers_all_41_turbines": true
+    },
+    "note": "2016-2020 每年原件数 1464/1460/1459/1460/1464 与 B2 审计完全一致；2021-2023 每年原件数 1453/1460/1460 与 B1 审计完全一致。按排序等距抽 12 个纯开发周期（及 B2 5年首尾+等距 12 个）核对 SHA-256 全部与审计记录一致，均含 u10、v10（每文件 6×43×43=11094 格全非缺测），网格覆盖三场全部机位。"
+  },
+  {
+    "item": 1,
+    "farm": "all",
+    "year": "2023-2026",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external/gfs_g0/{dev/2023/gfs_20231231(06|12|18)_cropped.nc,sealed_raw,test}",
+    "sha256": null,
+    "source": "不可估（跨封存年）",
+    "columns": null,
+    "rows": null,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": null,
+    "value": "不可估（跨封存年）",
+    "note": "仅列文件名、未打开：dev/2023 跨 2024-01-01 的 3 个周期 ['gfs_2023123106_cropped.nc', 'gfs_2023123112_cropped.nc', 'gfs_2023123118_cropped.nc']；sealed_raw 子目录 ['2023', '2024', '2025', '2026']；test 子目录 ['2023', '2024', '2025']。"
+  },
+  {
+    "item": 2,
+    "farm": "Kelmarsh",
+    "year": "static",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_WT_static.csv",
+    "sha256": "a249919471580244d41a547e407ef371d45f2d5347a59bc23cf3c980f607ee93",
+    "source": "限列扫描",
+    "columns": [
+      "Wind Farm",
+      "Title",
+      "Alternative Title",
+      "Identity",
+      "Manufacturer",
+      "Model",
+      "Rated power (kW)",
+      "Hub Height (m)",
+      "Rotor Diameter (m)",
+      "Latitude",
+      "Longitude",
+      "Elevation (m)",
+      "Country",
+      "Commercial Operations Date"
+    ],
+    "rows": 6,
+    "nonmissing": {
+      "Wind Farm": 6,
+      "Title": 6,
+      "Alternative Title": 6,
+      "Identity": 6,
+      "Manufacturer": 6,
+      "Model": 6,
+      "Rated power (kW)": 6,
+      "Hub Height (m)": 6,
+      "Rotor Diameter (m)": 6,
+      "Latitude": 6,
+      "Longitude": 6,
+      "Elevation (m)": 6,
+      "Country": 6,
+      "Commercial Operations Date": 6
+    },
+    "time_range": null,
+    "n_codes": 6,
+    "value": {
+      "n_turbines": 6,
+      "raw_rows": 6,
+      "id_column": "Title",
+      "turbine_ids": [
+        "Kelmarsh 1",
+        "Kelmarsh 2",
+        "Kelmarsh 3",
+        "Kelmarsh 4",
+        "Kelmarsh 5",
+        "Kelmarsh 6"
+      ],
+      "lat_column": "Latitude",
+      "lon_column": "Longitude",
+      "lat_range": [
+        52.398781,
+        52.403834
+      ],
+      "lon_range": [
+        -0.949527,
+        -0.936093
+      ],
+      "rotor_diameter_column": "Rotor Diameter (m)",
+      "rotor_diameter_m": 92,
+      "hub_height_column": "Hub Height (m)",
+      "hub_height_m": [
+        78.5,
+        68.5
+      ]
+    },
+    "note": "6 台 MM92 机组齐全（转子直径 92 m，轮毂高度 78.5/68.5 m）。"
+  },
+  {
+    "item": 2,
+    "farm": "Penmanshiel",
+    "year": "static",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_WT_static.csv",
+    "sha256": "2a742dfd5c8486bf54c1afb647bd803954f4c56aea31635e5aa93828f56ebd7b",
+    "source": "限列扫描",
+    "columns": [
+      "Wind Farm",
+      "Title",
+      "Alternative Title",
+      "Identity",
+      "Manufacturer",
+      "Model",
+      "Rated power (kW)",
+      "Hub Height (m)",
+      "Rotor Diameter (m)",
+      "Latitude",
+      "Longitude",
+      "Elevation (m)",
+      "Country",
+      "Commercial Operations Date",
+      "Unnamed: 14"
+    ],
+    "rows": 14,
+    "nonmissing": {
+      "Wind Farm": 14,
+      "Title": 14,
+      "Alternative Title": 14,
+      "Identity": 14,
+      "Manufacturer": 14,
+      "Model": 14,
+      "Rated power (kW)": 14,
+      "Hub Height (m)": 14,
+      "Rotor Diameter (m)": 14,
+      "Latitude": 14,
+      "Longitude": 14,
+      "Elevation (m)": 14,
+      "Country": 14,
+      "Commercial Operations Date": 14,
+      "Unnamed: 14": 0
+    },
+    "time_range": null,
+    "n_codes": 14,
+    "value": {
+      "n_turbines": 14,
+      "raw_rows": 29,
+      "id_column": "Title",
+      "turbine_ids": [
+        "Penmanshiel 01",
+        "Penmanshiel 02",
+        "Penmanshiel 04",
+        "Penmanshiel 05",
+        "Penmanshiel 06",
+        "Penmanshiel 07",
+        "Penmanshiel 08",
+        "Penmanshiel 09",
+        "Penmanshiel 10",
+        "Penmanshiel 11",
+        "Penmanshiel 12",
+        "Penmanshiel 13",
+        "Penmanshiel 14",
+        "Penmanshiel 15"
+      ],
+      "lat_column": "Latitude",
+      "lon_column": "Longitude",
+      "lat_range": [
+        55.898741,
+        55.908703
+      ],
+      "lon_range": [
+        -2.306389,
+        -2.277329
+      ],
+      "rotor_diameter_column": "Rotor Diameter (m)",
+      "rotor_diameter_m": 82.0,
+      "hub_height_column": "Hub Height (m)",
+      "hub_height_m": 59.0
+    },
+    "note": "原始 29 行含 15 行全空行，有效机组 14 台（01,02,04..15，缺 03；MM82，转子直径 82 m，轮毂高度 59 m）。"
+  },
+  {
+    "item": 2,
+    "farm": "HoT",
+    "year": "static",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/hill_of_towie/Hill_of_Towie_turbine_metadata.csv",
+    "sha256": "dd40789c2bf2268da9d77890cc48617266f3ed9d13c5af2be6d6535671f261bc",
+    "source": "限列扫描",
+    "columns": [
+      "Wind Farm",
+      "Turbine Name",
+      "Latitude",
+      "Longitude",
+      "Station ID",
+      "Manufacturer",
+      "Model",
+      "Rated power (kW)",
+      "Hub Height (m)",
+      "Rotor Diameter (m)",
+      "Country",
+      "Commercial Operations Date"
+    ],
+    "rows": 21,
+    "nonmissing": {
+      "Wind Farm": 21,
+      "Turbine Name": 21,
+      "Latitude": 21,
+      "Longitude": 21,
+      "Station ID": 21,
+      "Manufacturer": 21,
+      "Model": 21,
+      "Rated power (kW)": 21,
+      "Hub Height (m)": 21,
+      "Rotor Diameter (m)": 21,
+      "Country": 21,
+      "Commercial Operations Date": 21
+    },
+    "time_range": null,
+    "n_codes": 21,
+    "value": {
+      "n_turbines": 21,
+      "raw_rows": 21,
+      "id_column": "Turbine Name",
+      "turbine_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "lat_column": "Latitude",
+      "lon_column": "Longitude",
+      "lat_range": [
+        57.49626574,
+        57.51666161
+      ],
+      "lon_range": [
+        -3.088980479,
+        -3.034697307
+      ],
+      "rotor_diameter_column": "Rotor Diameter (m)",
+      "rotor_diameter_m": 82,
+      "hub_height_column": "Hub Height (m)",
+      "hub_height_m": 59
+    },
+    "note": "21 台 SWT-2.3-82 机组齐全（T01..T21，Station ID 2304510..2304530，转子直径 82 m，轮毂高度 59 m）。"
+  },
+  {
+    "item": 3,
+    "farm": "Kelmarsh",
+    "year": "2016-2021",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_SCADA_<2016..2021>_*.zip",
+    "sha256": {
+      "2016": "4e8a73aeb823aeb21a2c7829f14434e44eea523f1d7f9be0177ff1b76e3ded27",
+      "2017": "528c942caec09bf02a25651cb13b6ecb13d4a09d287b2bb546f10adc614a14e3",
+      "2018": "38be7dd50b7f5dfe5642df33117482b06c12602153af7566a9acaa2cfcf85cd7",
+      "2019": "c2f11578b9a1678be198fd7883a7dfe1b923c5b0565f806bdda5dd9d0097f4dc",
+      "2020": "1cf3ad08aaed0952055b3668e39f73bbea8e09654d28b104ad2c4041b256452a",
+      "2021": "9b9aed27db92ede492d83d59083c2d4463d74716746606adcb08b2b3bb393ea6"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "Wind direction (°)",
+      "Wind direction, Standard deviation (°)",
+      "Wind direction, Minimum (°)",
+      "Wind direction, Maximum (°)",
+      "Nacelle position (°)",
+      "Nacelle position, Standard deviation (°)",
+      "Nacelle position, Minimum (°)",
+      "Nacelle position, Maximum (°)",
+      "Vane position 1+2 (°)",
+      "Vane position 1+2, Max (°)",
+      "Vane position 1+2, Min (°)",
+      "Vane position 1+2, StdDev (°)",
+      "Yaw bearing angle (°)",
+      "Yaw bearing angle, Max (°)",
+      "Yaw bearing angle, Min (°)",
+      "Yaw bearing angle, StdDev (°)"
+    ],
+    "rows": {
+      "V1_10m": 156384,
+      "V2_10m": 158976,
+      "V1_1h_grid": 26064,
+      "V2_1h_grid": 26496
+    },
+    "nonmissing": {
+      "V1_10m": {
+        "Wind direction (°)": 156023,
+        "Wind direction, Standard deviation (°)": 156016,
+        "Wind direction, Minimum (°)": 156016,
+        "Wind direction, Maximum (°)": 156016,
+        "Nacelle position (°)": 156023,
+        "Nacelle position, Standard deviation (°)": 156016,
+        "Nacelle position, Minimum (°)": 156016,
+        "Nacelle position, Maximum (°)": 156016,
+        "Vane position 1+2 (°)": 142892,
+        "Vane position 1+2, Max (°)": 142892,
+        "Vane position 1+2, Min (°)": 142892,
+        "Vane position 1+2, StdDev (°)": 142892,
+        "Yaw bearing angle (°)": 142892,
+        "Yaw bearing angle, Max (°)": 142892,
+        "Yaw bearing angle, Min (°)": 142892,
+        "Yaw bearing angle, StdDev (°)": 142892
+      },
+      "V2_10m": {
+        "Wind direction (°)": 155164,
+        "Wind direction, Standard deviation (°)": 155164,
+        "Wind direction, Minimum (°)": 155164,
+        "Wind direction, Maximum (°)": 155164,
+        "Nacelle position (°)": 155164,
+        "Nacelle position, Standard deviation (°)": 155164,
+        "Nacelle position, Minimum (°)": 155164,
+        "Nacelle position, Maximum (°)": 155164,
+        "Vane position 1+2 (°)": 154234,
+        "Vane position 1+2, Max (°)": 154234,
+        "Vane position 1+2, Min (°)": 154234,
+        "Vane position 1+2, StdDev (°)": 154234,
+        "Yaw bearing angle (°)": 154234,
+        "Yaw bearing angle, Max (°)": 154234,
+        "Yaw bearing angle, Min (°)": 154234,
+        "Yaw bearing angle, StdDev (°)": 154234
+      },
+      "V1_1h_strict6": {
+        "Wind direction (°)": 25964,
+        "Nacelle position (°)": 25964,
+        "Vane position 1+2 (°)": 23735,
+        "Yaw bearing angle (°)": 23735
+      },
+      "V2_1h_strict6": {
+        "Wind direction (°)": 25845,
+        "Nacelle position (°)": 25845,
+        "Vane position 1+2 (°)": 25677,
+        "Yaw bearing angle (°)": 25677
+      }
+    },
+    "time_range": {
+      "V1": [
+        "2021-01-01T00:00:00Z",
+        "2021-07-01T00:00:00Z"
+      ],
+      "V2": [
+        "2021-07-01T00:00:00Z",
+        "2022-01-01T00:00:00Z"
+      ]
+    },
+    "n_codes": null,
+    "value": "可估",
+    "note": "2016-2021 六个开发年原始包表头一致，均含风向、机舱位置、风向标位置 1+2、偏航轴承角四组列；V1/V2 均落在 2021 包内，已给出去重后 10 min 原始行与严格 6-tick 小时聚合行的非缺测数。"
+  },
+  {
+    "item": 3,
+    "farm": "Penmanshiel",
+    "year": "2016-2020",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_SCADA_<2016..2020>_WT*.zip",
+    "sha256": {
+      "Penmanshiel_SCADA_2016_WT01-10_3107.zip": "e9cac766a7e57807971a67d0a66f83976dce481d860857d675a00789ca24d58d",
+      "Penmanshiel_SCADA_2016_WT11-15_3107.zip": "1d1f36873afe0cbd9ffaee3c2b8fd92d44905fd1282c1e615bda9e18a63fd30f",
+      "Penmanshiel_SCADA_2017_WT01-10_3114.zip": "2c08ee7566a4dc37b8e42e83f8324a543bdf47cbf484a8e40b7ab3eec035fbcb",
+      "Penmanshiel_SCADA_2017_WT11-15_3115.zip": "2da262bbc55aef030cfdcd2fa11b6a664bcaaafdf916364e9c4c26fdd6adfb7c",
+      "Penmanshiel_SCADA_2018_WT01-10_3113.zip": "3661902e57bdae6e3423e81a3b6da7c9b1ee028489fa193676cd3558d2cb0d0b",
+      "Penmanshiel_SCADA_2018_WT11-15_3116.zip": "ffedca4137f6737a82551942a4fa06d874df2a6c6373270efeada8a315e57b42",
+      "Penmanshiel_SCADA_2019_WT01-10_3112.zip": "c611f4d04fa9f42ce093db643dcb11d96a995810ca52a9b5fda76dc8f26281d7",
+      "Penmanshiel_SCADA_2019_WT11-15_3117.zip": "54523b9bffe717566f8ef056af0836e91ae2aed3e1a4083533f659a154a60eaf",
+      "Penmanshiel_SCADA_2020_WT01-10_3109.zip": "f2bbf7f4efa24c9bdcc98cb987b17830272d77067a43958cd62ee5e6c490efe1",
+      "Penmanshiel_SCADA_2020_WT11-15_3118.zip": "6c41960df290326831634aab2162c020a340f6ad439ed6eba2daa381ba707f31"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "Wind direction (°)",
+      "Wind direction, Standard deviation (°)",
+      "Wind direction, Minimum (°)",
+      "Wind direction, Maximum (°)",
+      "Nacelle position (°)",
+      "Nacelle position, Standard deviation (°)",
+      "Nacelle position, Minimum (°)",
+      "Nacelle position, Maximum (°)",
+      "Vane position 1+2 (°)",
+      "Vane position 1+2, Max (°)",
+      "Vane position 1+2, Min (°)",
+      "Vane position 1+2, StdDev (°)",
+      "Yaw bearing angle (°)",
+      "Yaw bearing angle, Max (°)",
+      "Yaw bearing angle, Min (°)",
+      "Yaw bearing angle, StdDev (°)"
+    ],
+    "rows": {
+      "V1_10m": 366912,
+      "V2_10m": 370944,
+      "V1_1h_grid": 61152,
+      "V2_1h_grid": 61824
+    },
+    "nonmissing": {
+      "V1_10m": {
+        "Wind direction (°)": 359841,
+        "Wind direction, Standard deviation (°)": 359841,
+        "Wind direction, Minimum (°)": 359841,
+        "Wind direction, Maximum (°)": 359841,
+        "Nacelle position (°)": 359841,
+        "Nacelle position, Standard deviation (°)": 359841,
+        "Nacelle position, Minimum (°)": 359841,
+        "Nacelle position, Maximum (°)": 359841,
+        "Vane position 1+2 (°)": 359841,
+        "Vane position 1+2, Max (°)": 308531,
+        "Vane position 1+2, Min (°)": 308531,
+        "Vane position 1+2, StdDev (°)": 308531,
+        "Yaw bearing angle (°)": 359841,
+        "Yaw bearing angle, Max (°)": 308573,
+        "Yaw bearing angle, Min (°)": 308573,
+        "Yaw bearing angle, StdDev (°)": 308573
+      },
+      "V2_10m": {
+        "Wind direction (°)": 336912,
+        "Wind direction, Standard deviation (°)": 334707,
+        "Wind direction, Minimum (°)": 334707,
+        "Wind direction, Maximum (°)": 334707,
+        "Nacelle position (°)": 336912,
+        "Nacelle position, Standard deviation (°)": 334704,
+        "Nacelle position, Minimum (°)": 334704,
+        "Nacelle position, Maximum (°)": 334704,
+        "Vane position 1+2 (°)": 334725,
+        "Vane position 1+2, Max (°)": 334725,
+        "Vane position 1+2, Min (°)": 334725,
+        "Vane position 1+2, StdDev (°)": 334725,
+        "Yaw bearing angle (°)": 334710,
+        "Yaw bearing angle, Max (°)": 334710,
+        "Yaw bearing angle, Min (°)": 334710,
+        "Yaw bearing angle, StdDev (°)": 334710
+      },
+      "V1_1h_strict6": {
+        "Wind direction (°)": 59919,
+        "Nacelle position (°)": 59919,
+        "Vane position 1+2 (°)": 59919,
+        "Yaw bearing angle (°)": 59919
+      },
+      "V2_1h_strict6": {
+        "Wind direction (°)": 55957,
+        "Nacelle position (°)": 55957,
+        "Vane position 1+2 (°)": 55533,
+        "Yaw bearing angle (°)": 55533
+      }
+    },
+    "time_range": {
+      "V1": [
+        "2020-01-01T00:00:00Z",
+        "2020-07-01T00:00:00Z"
+      ],
+      "V2": [
+        "2020-07-01T00:00:00Z",
+        "2021-01-01T00:00:00Z"
+      ]
+    },
+    "n_codes": null,
+    "value": "可估",
+    "note": "2016-2020 五个开发年共 10 个原始包（14 台登记机组）表头与 Kelmarsh 完全同构；V1/V2 均落在 2020 包内，已给出去重后 10 min 与严格 6-tick 小时聚合的非缺测数。"
+  },
+  {
+    "item": 3,
+    "farm": "HoT",
+    "year": "2016-2023",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/hill_of_towie/<2016..2023>.zip::tblSCTurbine_*.csv",
+    "sha256": {
+      "2016.zip": "800bb3d399e6b79278758bbd95e234e364b062a9ff7643a7f9c045b0db9e9738",
+      "2017.zip": "a49c11def85623b7f0537988debfa499cca15fc6ec971256051597d91224ab1f",
+      "2018.zip": "4d59191bd12ad0e85eb4de44f2f8f7d8e2556452341e89cd194a816debc48761",
+      "2019.zip": "24a9b9bfdf32558d80c518a11954d7230254f5ba384671d3df6ba3e53deb5b26",
+      "2020.zip": "3e55de08be27e6a6e702a99bfcccd57e20abfa69e7c65d5901caf581f128f020",
+      "2021.zip": "2284741792b4bfc7ca08234f49440dad4820bac5e73098011745a3f69e295c19",
+      "2022.zip": "1b0f8657273ddbb8c4f84042a0bcb1c5eb1fb7833849b4c491f2b9f10604700d",
+      "2023.zip": "e65f7acd65664584e5b72e4ad7ccd4c0f0af4ad68f618b8cf0b4e5c1f4a69521",
+      "prepared_hourly_scada.csv": "8a8b700ce4388e36601165d02982f10a08e7dbe37f4e66d688cfdc1d98d43a2f"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "wtc_NacelPos_mean",
+      "wtc_NacelPos_min",
+      "wtc_NacelPos_max",
+      "wtc_NacelPos_stddev",
+      "wtc_YawPos_mean",
+      "wtc_YawPos_min",
+      "wtc_YawPos_max",
+      "wtc_YawPos_stddev",
+      "wtc_ScYawPos_mean",
+      "wtc_ScYawPos_min",
+      "wtc_ScYawPos_max",
+      "wtc_ScYawPos_stddev",
+      "wtc_ActualWindDirection_mean",
+      "wtc_ActualWindDirection_min",
+      "wtc_ActualWindDirection_max",
+      "wtc_ActualWindDirection_stddev"
+    ],
+    "rows": {
+      "V1_10m": 277529,
+      "V2_10m": 275689,
+      "V1_1h_grid": 46368,
+      "V2_1h_grid": 46368,
+      "prepared_hourly_V1": 46368,
+      "prepared_hourly_V2": 46014
+    },
+    "nonmissing": {
+      "V1_10m": {
+        "wtc_NacelPos_mean": 277516,
+        "wtc_NacelPos_min": 277516,
+        "wtc_NacelPos_max": 277516,
+        "wtc_NacelPos_stddev": 277516,
+        "wtc_YawPos_mean": 277513,
+        "wtc_YawPos_min": 277513,
+        "wtc_YawPos_max": 277513,
+        "wtc_YawPos_stddev": 277513,
+        "wtc_ScYawPos_mean": 277517,
+        "wtc_ScYawPos_min": 277517,
+        "wtc_ScYawPos_max": 277517,
+        "wtc_ScYawPos_stddev": 277517,
+        "wtc_ActualWindDirection_mean": 277513,
+        "wtc_ActualWindDirection_min": 277513,
+        "wtc_ActualWindDirection_max": 277513,
+        "wtc_ActualWindDirection_stddev": 277513
+      },
+      "V2_10m": {
+        "wtc_NacelPos_mean": 275688,
+        "wtc_NacelPos_min": 275688,
+        "wtc_NacelPos_max": 275688,
+        "wtc_NacelPos_stddev": 275688,
+        "wtc_YawPos_mean": 275688,
+        "wtc_YawPos_min": 275688,
+        "wtc_YawPos_max": 275688,
+        "wtc_YawPos_stddev": 275688,
+        "wtc_ScYawPos_mean": 275688,
+        "wtc_ScYawPos_min": 275688,
+        "wtc_ScYawPos_max": 275688,
+        "wtc_ScYawPos_stddev": 275688,
+        "wtc_ActualWindDirection_mean": 275688,
+        "wtc_ActualWindDirection_min": 275688,
+        "wtc_ActualWindDirection_max": 275688,
+        "wtc_ActualWindDirection_stddev": 275688
+      },
+      "V1_1h_strict6": {
+        "wtc_NacelPos_mean": 46198,
+        "wtc_YawPos_mean": 46199,
+        "wtc_ScYawPos_mean": 46199,
+        "wtc_ActualWindDirection_mean": 46199
+      },
+      "V2_1h_strict6": {
+        "wtc_NacelPos_mean": 45920,
+        "wtc_YawPos_mean": 45920,
+        "wtc_ScYawPos_mean": 45920,
+        "wtc_ActualWindDirection_mean": 45920
+      },
+      "prepared_hourly_nacelle_position_deg": {
+        "V1": 46198,
+        "V2": 45920
+      }
+    },
+    "time_range": {
+      "V1": [
+        "2023-07-01T00:00:00Z",
+        "2023-10-01T00:00:00Z"
+      ],
+      "V2": [
+        "2023-10-01T00:00:00Z",
+        "2024-01-01T00:00:00Z"
+      ]
+    },
+    "n_codes": null,
+    "value": {
+      "status": "可估（全开发期一致可用列为 wtc_NacelPos_mean / wtc_YawPos_mean）",
+      "frame": "turbine_north_clockwise_meteorological_from_deg",
+      "actual_wind_direction_first_month": "2022-04"
+    },
+    "note": "官方字典 Hill_of_Towie_data_dictionary.md 确认：wtc_NacelPos 与 wtc_YawPos 均为 [0,360) 机舱偏航角（wtc_ScYawPos 未取模），2016-2023 全程存在；wtc_ActualWindDirection（机舱位置+风向标合成风向）自 2022-04 起才出现（2016-01 至 2022-03 缺失，2023 V1/V2 完整）；四者均为气象来向但处于 turbine north 坐标系（存在随时间变化的指北标定偏差）。另有 tblSCTurFlag 偏航计数/状态列（wtc_ScYawOpe_*, wtc_ScYawUnw_*, wtc_YawStat_endvalue）。"
+  },
+  {
+    "item": 3,
+    "farm": "all",
+    "year": "test_and_sealed",
+    "path": "Kelmarsh_SCADA_{2022,2023,2024}_*.zip; Penmanshiel_SCADA_{2021..2024}_*.zip; HoT/{2024,2025,2026}.zip; multiyear_enriched_csvs",
+    "sha256": null,
+    "source": "不可估（跨封存年）",
+    "columns": null,
+    "rows": null,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": null,
+    "value": "不可估（跨封存年）",
+    "note": "严格执行边界规则：测试/封存年压缩包（K 2022-2024、P 2021-2024、HoT 2024-2026）及跨测试/封存年的合并小时表（kelmarsh_multiyear_hourly_enriched.csv 2016-2023、penmanshiel_multiyear_hourly_enriched.csv 2016-2021、p3_v35/prepared/penmanshiel.csv 2016-2024）仅列文件名、未打开扫描。"
+  },
+  {
+    "item": 4,
+    "farm": "Kelmarsh",
+    "year": "dev",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Kelmarsh/prepared.json",
+    "sha256": {
+      "primary_manifest": "f30ab1140200dbba01816a0688f795bfd903089ba459eac822f21e5a1f52aa94",
+      "secondary_manifest": "df41d9992e86658a063626534df889fe7f028a84de606b3e2ab405ed832f8fc3"
+    },
+    "source": "清单",
+    "columns": {
+      "local_0_7_and_49": [
+        "Wspd",
+        "Etmp",
+        "Ndir_sin",
+        "Ndir_cos",
+        "Pab_mean",
+        "rotor_speed",
+        "power_last10",
+        "wind_last10",
+        "power"
+      ],
+      "upstream_8_19": [
+        "upwind_ws",
+        "upwind_dws3",
+        "upwind_minus_local",
+        "local_ws",
+        "local_dws3",
+        "regional_ws",
+        "regional_dws3",
+        "local_dp3",
+        "grad_east",
+        "grad_north",
+        "grad_magnitude_change3",
+        "upstream_missing"
+      ],
+      "gfs_20_48": [
+        "gfs_historical(20)",
+        "gfs_current_t0-5..t0+7(21..33)",
+        "gfs_valid_masks(34..46)",
+        "gfs_age(47)",
+        "gfs_cycle_missing(48)"
+      ]
+    },
+    "rows": 50,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": 50,
+    "value": {
+      "contains_nacelle_direction_sin_cos": true,
+      "nacelle_channels_in_x50": {
+        "Ndir_sin": 2,
+        "Ndir_cos": 3
+      },
+      "contains_anemometer_wind_direction": false,
+      "contains_yaw_error": false
+    },
+    "note": "核对 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Kelmarsh/prepared.json 与 /home/XT/nuist/pythoncode/TimeDARTFirst/datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/metadata/preparation.json：x50 本场通道（0..7 及 49）已含本机机舱位置正余弦 Ndir_sin、Ndir_cos（通道 2、3，源自 nacelle_position_deg，在 L0/LU/LG/LUG 的 tree_matrix 末步特征中已进入模型），但不含独立风向计列 wind_direction_deg 与偏航误差列 yaw_error_sin/cos。"
+  },
+  {
+    "item": 4,
+    "farm": "Penmanshiel",
+    "year": "dev",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Penmanshiel/prepared.json",
+    "sha256": {
+      "primary_manifest": "0b9ecdbe7418a02b0f3ab14ae51e885531dc08cd5e7a32b2e131c947fd0e680e",
+      "secondary_manifest": "c95fa5a928a07fb7dc7ef3cb426e3d19c83c7f6d6c75efd7f4843824b9893f6c"
+    },
+    "source": "清单",
+    "columns": {
+      "local_0_7_and_49": [
+        "Wspd",
+        "Etmp",
+        "Ndir_sin",
+        "Ndir_cos",
+        "Pab_mean",
+        "rotor_speed",
+        "power_last10",
+        "wind_last10",
+        "power"
+      ],
+      "upstream_8_19": [
+        "upwind_ws",
+        "upwind_dws3",
+        "upwind_minus_local",
+        "local_ws",
+        "local_dws3",
+        "regional_ws",
+        "regional_dws3",
+        "local_dp3",
+        "grad_east",
+        "grad_north",
+        "grad_magnitude_change3",
+        "upstream_missing"
+      ],
+      "gfs_20_48": [
+        "gfs_historical(20)",
+        "gfs_current_t0-5..t0+7(21..33)",
+        "gfs_valid_masks(34..46)",
+        "gfs_age(47)",
+        "gfs_cycle_missing(48)"
+      ]
+    },
+    "rows": 50,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": 50,
+    "value": {
+      "contains_nacelle_direction_sin_cos": true,
+      "nacelle_channels_in_x50": {
+        "Ndir_sin": 2,
+        "Ndir_cos": 3
+      },
+      "contains_anemometer_wind_direction": false,
+      "contains_yaw_error": false
+    },
+    "note": "核对 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Penmanshiel/prepared.json 与 /home/XT/nuist/pythoncode/TimeDARTFirst/datasets/wind_public_v35/resampled_hourly_scada/penmanshiel_multiyear/metadata/preparation.json：x50 本场通道（0..7 及 49）已含本机机舱位置正余弦 Ndir_sin、Ndir_cos（通道 2、3，源自 nacelle_position_deg，在 L0/LU/LG/LUG 的 tree_matrix 末步特征中已进入模型），但不含独立风向计列 wind_direction_deg 与偏航误差列 yaw_error_sin/cos。"
+  },
+  {
+    "item": 4,
+    "farm": "HoT",
+    "year": "dev",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G2/hot_dev_f58f2ce_r5/prepared/summary.json",
+    "sha256": {
+      "primary_manifest": "34b2bd66c2193f2c624663ce5d9c79ae13fe3777d78ef9a8d4ae6b0dd5c25107",
+      "secondary_manifest": "4405feb354881edcedd3b85b98224473cbf9aa1b6b8a70c84395bc6b1ab9b4c2"
+    },
+    "source": "清单",
+    "columns": {
+      "local_0_7_and_49": [
+        "Wspd",
+        "Etmp",
+        "Ndir_sin",
+        "Ndir_cos",
+        "Pab_mean",
+        "rotor_speed",
+        "power_last10",
+        "wind_last10",
+        "power"
+      ],
+      "upstream_8_19": [
+        "upwind_ws",
+        "upwind_dws3",
+        "upwind_minus_local",
+        "local_ws",
+        "local_dws3",
+        "regional_ws",
+        "regional_dws3",
+        "local_dp3",
+        "grad_east",
+        "grad_north",
+        "grad_magnitude_change3",
+        "upstream_missing"
+      ],
+      "gfs_20_48": [
+        "gfs_historical(20)",
+        "gfs_current_t0-5..t0+7(21..33)",
+        "gfs_valid_masks(34..46)",
+        "gfs_age(47)",
+        "gfs_cycle_missing(48)"
+      ]
+    },
+    "rows": 50,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": 50,
+    "value": {
+      "contains_nacelle_direction_sin_cos": true,
+      "nacelle_channels_in_x50": {
+        "Ndir_sin": 2,
+        "Ndir_cos": 3
+      },
+      "contains_anemometer_wind_direction": false,
+      "contains_yaw_error": false
+    },
+    "note": "核对 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G2/hot_dev_f58f2ce_r5/prepared/summary.json 与 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G2/hot_dev_f58f2ce_r5/prepared/completed.json：x50 本场通道（0..7 及 49）已含本机机舱位置正余弦 Ndir_sin、Ndir_cos（通道 2、3，源自 nacelle_position_deg，在 L0/LU/LG/LUG 的 tree_matrix 末步特征中已进入模型），但不含独立风向计列 wind_direction_deg 与偏航误差列 yaw_error_sin/cos。"
+  },
+  {
+    "item": 5,
+    "farm": "Kelmarsh",
+    "year": "2016-2021",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_SCADA_<2016..2021>_*.zip::Status_Kelmarsh_*.csv",
+    "sha256": {
+      "Kelmarsh_SCADA_2016_3082.zip": "4e8a73aeb823aeb21a2c7829f14434e44eea523f1d7f9be0177ff1b76e3ded27",
+      "Kelmarsh_SCADA_2017_3083.zip": "528c942caec09bf02a25651cb13b6ecb13d4a09d287b2bb546f10adc614a14e3",
+      "Kelmarsh_SCADA_2018_3084.zip": "38be7dd50b7f5dfe5642df33117482b06c12602153af7566a9acaa2cfcf85cd7",
+      "Kelmarsh_SCADA_2019_3085.zip": "c2f11578b9a1678be198fd7883a7dfe1b923c5b0565f806bdda5dd9d0097f4dc",
+      "Kelmarsh_SCADA_2020_3086.zip": "1cf3ad08aaed0952055b3668e39f73bbea8e09654d28b104ad2c4041b256452a",
+      "Kelmarsh_SCADA_2021_4456.zip": "9b9aed27db92ede492d83d59083c2d4463d74716746606adcb08b2b3bb393ea6"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "Timestamp start",
+      "Timestamp end",
+      "Duration",
+      "Status",
+      "Code",
+      "Message",
+      "Comment",
+      "Service contract category",
+      "IEC category"
+    ],
+    "rows": {
+      "train_v1_v2": 310964,
+      "dev_archives_total": 314823
+    },
+    "nonmissing": {
+      "train_v1_v2": {
+        "Timestamp start": 310964,
+        "Timestamp end": 48936,
+        "Duration": 48936,
+        "Status": 310964,
+        "Code": 310964,
+        "Service contract category": 86580,
+        "IEC category": 308805
+      },
+      "dev_archives_total": {
+        "Timestamp start": 314823,
+        "Timestamp end": 52746,
+        "Duration": 52746,
+        "Status": 314823,
+        "Code": 314823,
+        "Service contract category": 90439,
+        "IEC category": 312404
+      },
+      "receive_create_modify_columns": {}
+    },
+    "time_range": {
+      "train_v1_v2": {
+        "Timestamp start": {
+          "min": "2016-05-01 00:08:17+00:00",
+          "max_lt_cutoff": "2021-12-31 19:55:09+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        },
+        "Timestamp end": {
+          "min": "2016-05-01 00:09:05+00:00",
+          "max_lt_cutoff": "2021-12-31 19:55:09+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        }
+      },
+      "dev_archives_total": {
+        "Timestamp start": {
+          "min": "2016-01-14 19:28:03+00:00",
+          "max_lt_cutoff": "2021-12-31 19:55:09+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        },
+        "Timestamp end": {
+          "min": "2016-01-14 19:38:03+00:00",
+          "max_lt_cutoff": "2021-12-31 19:55:09+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        }
+      }
+    },
+    "n_codes": {
+      "Code_train_v1_v2": 160,
+      "Code_dev_archives": 195,
+      "Status": 4,
+      "IEC_category": 7
+    },
+    "value": "终态单条",
+    "note": "无接收、创建或修改时间列；每条已结束事件以单行同时记录 Timestamp start、Timestamp end 与 Duration（train∪V1∪V2 内 48936/310964 行含结束时间），无法追溯开始/清除/修订消息各自的起报时可见时间，按 STAGE_PLAN §I0-A 标「实时不可估」，转 L=1h 固定延迟回放。"
+  },
+  {
+    "item": 5,
+    "farm": "Penmanshiel",
+    "year": "2016-2020",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_SCADA_<2016..2020>_WT*.zip::Status_Penmanshiel_*.csv",
+    "sha256": {
+      "Penmanshiel_SCADA_2016_WT01-10_3107.zip": "e9cac766a7e57807971a67d0a66f83976dce481d860857d675a00789ca24d58d",
+      "Penmanshiel_SCADA_2016_WT11-15_3107.zip": "1d1f36873afe0cbd9ffaee3c2b8fd92d44905fd1282c1e615bda9e18a63fd30f",
+      "Penmanshiel_SCADA_2017_WT01-10_3114.zip": "2c08ee7566a4dc37b8e42e83f8324a543bdf47cbf484a8e40b7ab3eec035fbcb",
+      "Penmanshiel_SCADA_2017_WT11-15_3115.zip": "2da262bbc55aef030cfdcd2fa11b6a664bcaaafdf916364e9c4c26fdd6adfb7c",
+      "Penmanshiel_SCADA_2018_WT01-10_3113.zip": "3661902e57bdae6e3423e81a3b6da7c9b1ee028489fa193676cd3558d2cb0d0b",
+      "Penmanshiel_SCADA_2018_WT11-15_3116.zip": "ffedca4137f6737a82551942a4fa06d874df2a6c6373270efeada8a315e57b42",
+      "Penmanshiel_SCADA_2019_WT01-10_3112.zip": "c611f4d04fa9f42ce093db643dcb11d96a995810ca52a9b5fda76dc8f26281d7",
+      "Penmanshiel_SCADA_2019_WT11-15_3117.zip": "54523b9bffe717566f8ef056af0836e91ae2aed3e1a4083533f659a154a60eaf",
+      "Penmanshiel_SCADA_2020_WT01-10_3109.zip": "f2bbf7f4efa24c9bdcc98cb987b17830272d77067a43958cd62ee5e6c490efe1",
+      "Penmanshiel_SCADA_2020_WT11-15_3118.zip": "6c41960df290326831634aab2162c020a340f6ad439ed6eba2daa381ba707f31"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "Timestamp start",
+      "Timestamp end",
+      "Duration",
+      "Status",
+      "Code",
+      "Message",
+      "Comment",
+      "Service contract category",
+      "IEC category"
+    ],
+    "rows": {
+      "train_v1_v2": 483546,
+      "dev_archives_total": 487041
+    },
+    "nonmissing": {
+      "train_v1_v2": {
+        "Timestamp start": 483546,
+        "Timestamp end": 117528,
+        "Duration": 117528,
+        "Status": 483546,
+        "Code": 483546,
+        "Service contract category": 167585,
+        "IEC category": 479955
+      },
+      "dev_archives_total": {
+        "Timestamp start": 487041,
+        "Timestamp end": 121008,
+        "Duration": 121008,
+        "Status": 487041,
+        "Code": 487041,
+        "Service contract category": 171080,
+        "IEC category": 482685
+      },
+      "receive_create_modify_columns": {}
+    },
+    "time_range": {
+      "train_v1_v2": {
+        "Timestamp start": {
+          "min": "2016-08-01 06:23:22+00:00",
+          "max_lt_cutoff": "2020-12-31 14:09:59+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        },
+        "Timestamp end": {
+          "min": "2016-08-01 06:24:10+00:00",
+          "max_lt_cutoff": "2020-12-31 14:01:00+00:00",
+          "count_reaching_or_beyond_cutoff": 1
+        }
+      },
+      "dev_archives_total": {
+        "Timestamp start": {
+          "min": "2016-06-02 17:45:07+00:00",
+          "max_lt_cutoff": "2020-12-31 14:09:59+00:00",
+          "count_reaching_or_beyond_cutoff": 0
+        },
+        "Timestamp end": {
+          "min": "2016-06-02 18:17:03+00:00",
+          "max_lt_cutoff": "2020-12-31 14:01:00+00:00",
+          "count_reaching_or_beyond_cutoff": 1
+        }
+      }
+    },
+    "n_codes": {
+      "Code_train_v1_v2": 201,
+      "Code_dev_archives": 219,
+      "Status": 4,
+      "IEC_category": 8
+    },
+    "value": "终态单条",
+    "note": "无接收、创建或修改时间列；每条已结束事件以单行同时记录 Timestamp start、Timestamp end 与 Duration（train∪V1∪V2 内 117528/483546 行含结束时间），无法追溯开始/清除/修订消息各自的起报时可见时间，按 STAGE_PLAN §I0-A 标「实时不可估」，转 L=1h 固定延迟回放。"
+  },
+  {
+    "item": 5,
+    "farm": "HoT",
+    "year": "2016-2023",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/hill_of_towie/<2016..2023>.zip::tblAlarmLog_<YYYY>_<MM>.csv",
+    "sha256": {
+      "2016.zip": "800bb3d399e6b79278758bbd95e234e364b062a9ff7643a7f9c045b0db9e9738",
+      "2017.zip": "a49c11def85623b7f0537988debfa499cca15fc6ec971256051597d91224ab1f",
+      "2018.zip": "4d59191bd12ad0e85eb4de44f2f8f7d8e2556452341e89cd194a816debc48761",
+      "2019.zip": "24a9b9bfdf32558d80c518a11954d7230254f5ba384671d3df6ba3e53deb5b26",
+      "2020.zip": "3e55de08be27e6a6e702a99bfcccd57e20abfa69e7c65d5901caf581f128f020",
+      "2021.zip": "2284741792b4bfc7ca08234f49440dad4820bac5e73098011745a3f69e295c19",
+      "2022.zip": "1b0f8657273ddbb8c4f84042a0bcb1c5eb1fb7833849b4c491f2b9f10604700d",
+      "2023.zip": "e65f7acd65664584e5b72e4ad7ccd4c0f0af4ad68f618b8cf0b4e5c1f4a69521",
+      "Hill_of_Towie_alarms_description.csv": "2c0f042e7177474c79135bb1bf703a97acde45f05b723c7d3dab1b45411dea64"
+    },
+    "source": "限列扫描",
+    "columns": [
+      "TimeOn",
+      "TimeOff",
+      "StationNr",
+      "Alarmcode"
+    ],
+    "rows": 5555262,
+    "nonmissing": {
+      "TimeOn": 5555262,
+      "TimeOff": 509652,
+      "StationNr": 5555262,
+      "Alarmcode": 5555262,
+      "receive_create_modify_columns": {}
+    },
+    "time_range": {
+      "TimeOn": {
+        "min": "2016-01-01 02:19:48+00:00",
+        "max_lt_cutoff": "2023-12-31 23:59:06+00:00"
+      },
+      "TimeOff": {
+        "min": "2016-01-01 07:03:18+00:00",
+        "max_lt_cutoff": "2023-12-30 10:33:46+00:00",
+        "count_reaching_or_beyond_2024": 3
+      }
+    },
+    "n_codes": 563,
+    "value": "终态单条",
+    "note": "tblAlarmLog 仅有 TimeOn、TimeOff、StationNr、Alarmcode 四列，无接收/创建/修改时间列；每条已清除告警以单行同时记录 TimeOn 与 TimeOff（509652/5555262 行含 TimeOff，其中 3 行 TimeOff≥2024-01-01 已截断不输出数值），共 563 个不同 Alarmcode（静态说明表 Hill_of_Towie_alarms_description.csv 仅列 12 个示例码）。按 STAGE_PLAN §I0-A 标「实时不可估」，转 L=1h 固定延迟回放。"
+  },
+  {
+    "item": 5,
+    "farm": "HoT",
+    "year": "cross_sealed",
+    "path": "/home/XT/nuist/pythoncode/TimeDARTFirst/datasets/external_validation/sealed/hill_of_towie/Hill_of_Towie_ShutdownDuration.zip",
+    "sha256": "b69c5cb02e3c3e804b16ecdd024cead76edaba51a49a73ac12cc33f13170cab2",
+    "source": "不可估（跨封存年）",
+    "columns": null,
+    "rows": null,
+    "nonmissing": null,
+    "time_range": null,
+    "n_codes": null,
+    "value": "不可估（跨封存年）",
+    "note": "压缩包内仅含未按年切分的单文件 ['ShutdownDuration.csv']，跨开发年与封存年，按停止条件仅列文件名、未打开扫描。"
+  },
+  {
+    "item": 6,
+    "farm": "all",
+    "year": "dev_only",
+    "path": "scripts/run_wjb.py; scripts/run_x5.py; configs/wjb_protocol.json",
+    "sha256": {
+      "scripts/run_wjb.py": "2b410df38639de9c98649f4dd00fc76c61f19be8fa3d038af23a9fbb2a746edd",
+      "scripts/run_x5.py": "291ac912cdf139263863015f8d2c6edac646605626e9ee1ef657c814575c6e02",
+      "configs/wjb_protocol.json": "6d6cb5a3feabf138453c5f05a34606d864f18c38c9d66b950c103ad4e39211b5"
+    },
+    "source": "清单",
+    "columns": {
+      "gfs_block_29_cols": "x50[:, -1, 20:49]",
+      "all_13_validity_bits": "x50[:, -1, 34:47] (block[:, 14:27], offsets t0-5..t0+7)",
+      "target_4_horizon_validity_bits_m_t_h": "x50[:, -1, 40:44] (block[:, 20:24], offsets t0+1..t0+4, i.e. indices 6:10 of VALID)"
+    },
+    "rows": null,
+    "nonmissing": null,
+    "time_range": {
+      "Kelmarsh_dev_end": "2022-01-01",
+      "Penmanshiel_dev_end": "2021-01-01",
+      "HoT_dev_end": "2024-01-01"
+    },
+    "n_codes": null,
+    "value": {
+      "can_rebuild_without_opening_sealed": true,
+      "conclusion": "能",
+      "functions": [
+        "scripts.run_wjb.dev_only",
+        "scripts.run_wjb.load_dev",
+        "scripts.run_wjb.dev_caches",
+        "scripts.run_wjb.gfs_blocks",
+        "scripts.run_x5.gfs_block",
+        "scripts.run_x5.delayed_hourly",
+        "scripts.prepare_g1_batches.interpolate_leads",
+        "scripts.prepare_g1_batches.nwp_input"
+      ]
+    },
+    "note": "定稿提交 f2f796e8428ac05d8986fbb77855207c2740a0ed；盘点 CPU 总用时约 2.5 分钟（≤15 分钟预算）。结论：能。在 run_wjb.dev_only() 上下文内（禁用 run_x1.paths / run_x2.load_farm / run_x5.farm_caches 并拦截 sealed_prep 与 test.npz），调用 load_dev() 取 train/V1/V2、调用 dev_caches() 仅读开发期点缓存（K/P: G1 prepared/points_{0,1}.npz；HoT: hot_dev_f58f2ce_r5/prepared/points_{0,1}.npz，且丢弃 cycle≥V2_end），再由 gfs_blocks() 调 run_x5.gfs_block() 即可重建任意延迟 d∈{6,9,12,15,18} 的 29 列 GFS 块（d=6 与冻结 x50 绑定误差≤1e-5），其中目标时次 h=1..4 的有效位 m(t,h) 位于 block[:, 20:24]（对应 x50[:, -1, 40:44]）。"
+  }
+]

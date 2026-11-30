@@ -27,21 +27,19 @@
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- 第 124 次，I0 方案定稿，I0-0 待用户手动启动反重力 -->
-轮次: R2/2 | 阶段: I0 定稿及 I0-0 盘点 | 分支: exp/I0 | 提交号: 本节与定稿同一提交，父提交 1557145。
-审查结论: 已核对 R2-B1、R2-B2 均按用户裁决落实，R2-S1 已吸收。审查记录见 docs/review/I0-R2-codex.md，裁决见 docs/review/DECISIONS.md「阶段 I0」。
+<!-- I0-0 回执核验完成，交 Claude 写代码 -->
+轮次: R2/2 已结 | 阶段: I0-0 回执交接 | 分支: exp/I0 | 提交号: 本节与回执同一提交，父提交 f2f796e。
+审查结论: output/i0/inventory/receipt.json 覆盖 6 项，17 条记录均含方案列举的 13 个字段，无缺项、多余字段或重复键。3 条跨封存记录的 source 原文为「不可估（跨封存年）」。
 已直接修复: 无。
-运行信息: 盘点由用户手动启动反重力，按本定稿 docs/STAGE_PLAN.md §I0-0 执行。服务器数据的 SHA-256 由执行方核对，回执待取回。
-关键数字: 6 项盘点，每条记录 13 个字段。CPU 预算 15 分钟，超过 30 分钟即停，记「超预算未完成」，不重跑。
+运行信息: 反重力记录定稿 f2f796e、服务器 CPU 约 2.5 分钟。Codex 在本地核回执结构及第 6 项两个脚本、一份协议的 SHA-256，三者均匹配定稿。原始数据哈希比对采用服务器回执。
+关键数字: 六项各有 2 / 3 / 4 / 3 / 4 / 1 条记录。以下 K、P、HoT 依次指 Kelmarsh、Penmanshiel、Hill of Towie。
 
-给反重力的执行范围（逐项细则见方案第 31–45 行）:
-1. 与 B2 审计比对开发年 GFS 原件数，按方案抽 12 个核 SHA-256，核 u10、v10 及网格覆盖。
-2. 核三场机位表路径、SHA-256、列名及机组数（应为 6 / 14 / 21）。
-3. 核开发年 SCADA 风向、机舱位置、偏航字段及 V1、V2 的行数和逐列非缺测数。
-4. 从准备清单核 x50 通道是否含本机风向。
-5. 对告警点名的时间列、码列做盘点，将「逐消息 / 终态单条」写入第 5 项 value；证据不足填「不可估」。
-6. 核 run_wjb 的开发段入口能否重建 X5 同延迟目标时次有效位，给出结论及函数名。
-边界: 只读开发数据，不下载。优先引用开发段清单及其 SHA-256，缺清单只扫点名列。测试、封存及跨封存年文件只列文件名，跨年涉及封存的记「不可估（跨封存年）」。写入限 output/i0/inventory/。
-回执: 取回 output/i0/inventory/receipt.json，每条含 item、farm、year、path、sha256、source、columns、rows、nonmissing、time_range、n_codes、value、note。
-需要 Claude 做的: 待 Codex 在 exp/I0 核验并提交回执、逐项记录可估性后，据此起草 scripts/i0_probe.py 等代码。
+1. GFS 原件｜开发期可估，跨封存周期不可估。B2、B1 年度文件数合计分别为 7,307、4,373。回执所列 12 个纯开发样本哈希匹配，含 u10/v10，网格覆盖 41 台机位。2023-12-31 的 06/12/18 三个周期跨年，仅列名。
+2. 机位表｜三场可估。K/P/HoT 分别有 6/14/21 台有效机组，坐标、转子直径和轮毂高度齐全。P 有 15 行空行，机组编号跳过 03，按实际 ID 对齐。
+3. SCADA 方向｜三场 V1/V2 可估，跨封存表不可估。K/P 有风向和机舱位置。HoT 的 wtc_NacelPos_mean、wtc_YawPos_mean 贯穿开发期，wtc_ActualWindDirection_mean 自 2022-04 起有记录。HoT 的方向参考为 turbine north，指北偏差可随时间变化。
+4. x50 本场通道｜三场可估。通道 2、3 是机舱位置 Ndir_sin、Ndir_cos。三场清单均显示独立风向计和偏航误差未进入 x50。
+5. 告警｜三场实时均不可估。三场均为「终态单条」，无接收、创建或修改时间，只能在纯开发文件上按 L=1 h 做固定延迟回放。回执记 P 有 1 条、HoT 有 3 条结束时间达到或超过开发截止，相关文件按方案跨年边界处理。HoT 跨年 ShutdownDuration 包不可估。
+6. X5 目标有效位｜可估。沿 run_wjb.dev_only → load_dev / dev_caches → gfs_blocks → run_x5.gfs_block 重建同延迟输入。h=1..4 对应 block[:, 20:24]，即 x50[:, -1, 40:44]。
+
+需要 Claude 做的: 按 docs/STAGE_PLAN.md 和本回执编写 scripts/i0_probe.py（A/B/C）、configs/i0_protocol.json、tests/test_i0.py、scripts/launch_i0.sh。更新 Claude 节列出待审 diff，再交 Codex 审代码。
 需要用户决定: 无。
