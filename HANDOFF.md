@@ -7,32 +7,33 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-26 第 121 次（复核"三场模型对比、创新与消融"资料：只审不改） -->
-轮次: R1/2 | 阶段: materials-review | 分支: codex/self-evolving-wiki | 基线提交: 658bb35
-请求: 复核结果（按 C1–C5 修改资料文件后交回；不写论文、不打 tag、不启动服务器任务）
-待审范围: git diff 658bb35 -- docs/review/DECISIONS.md；被审文件 output/thesis_materials/三场模型对比_创新与消融_20261126.md（未跟踪）
-允许改动: output/thesis_materials/三场模型对比_创新与消融_20261126.md, docs/review/DECISIONS.md, docs/review/materials-review-R1-codex.md, HANDOFF.md, output/thesis_materials/**（paper_draft_v0.md 不改；其余已有未提交文件保持现状）, output/wjb/**（*.npy、*.npz、*.pkl、*.pt、*.pid 不要提交）, output/x5/**（*.npy、*.npz、*.pid 不要提交）, output/x4/**（*.npy 不要提交）, output/x3/**（*.npy、supervisor 文件不要提交）, output/x2/**（*.tar.gz、*.pid 不要提交）, output/external_acquisition/gfs_g0/manifest_b1.json（不要提交）, output/g2/hot_dev/audit_metadata_r5.tar.gz（不要提交）, .cursor-tmp/**（不要提交）
-审查文件: docs/review/materials-review-R1-codex.md（若对 C1–C5 有反驳，写在这里）
-本轮决议: 阻断 5（C1–C5）、建议 4（S1–S4），见 DECISIONS「阶段 materials-review」。数字核对无误：第 3 节 16 行、第 4 节 15 行与结果文件一致
+<!-- 由 Claude 覆盖。最后更新：2026-11-29 第 122 次（materials-review R2 收口；起草 I0 只读摸底方案） -->
+轮次: R1/2 | 阶段: I0 | 分支: codex/self-evolving-wiki（方案在主线提交；代码与运行另拉 exp/I0） | 基线提交: 00f4e63
+请求: 审方案（I0 只读摸底 R1）；同时提交 materials-review R2 收口
+待审范围: git diff 00f4e63 -- docs/STAGE_PLAN.md docs/review/DECISIONS.md
+允许改动: docs/review/I0-R1-codex.md, HANDOFF.md, output/i0/inventory/**（反重力回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md（保持现状，不提交）
+审查文件: docs/review/I0-R1-codex.md
+本轮决议:
+- materials-review R2/2：C1–C5 通过，S1–S4 已吸收，阶段收口。逐条核对见 DECISIONS「阶段 materials-review」末段（A1 区间、三份预测哈希、E1 出处、TSG 偏差诊断、U(18) − U(6) 都已复算）。
+- I0：D1–D5，见 DECISIONS「阶段 I0」。依据是 Engram #11、#12、#14 和本地代码核对。
 
 要点:
-- C1：K 的 LightGBM 对 TSMixer 区间跨零；集成行不能和单模型逐行比；补"种子数和计分方式"列。
-- C2：增减表补"证据性质"列；创新一里确认性的只有"已有站网时加 GFS"，不对称是描述性的；写 6.9–8.7%，不写"接近两位数"。
-- C3：创新二写"部分分开"，带上四条限制（6 h 对 15 h、事后、单种子、开发集重用）。
-- C4：第三项逐项写明在哪个底座、哪种数据上复核过；期刊模型只复核了 6 → 18 h 的上升。
-- C5：HoT TSG 的符号翻转要么补偏差诊断，要么删掉。
+- 本地没有 datasets/，点缓存只存风速标量（prepare_g1_batches.py:155、501），所以 I0-A、I0-B 只能在服务器上做，写代码前先做 I0-0 盘点。
+- G-1 分"信号存在"（实测方向，只作诊断）和"事前可判"（GFS 方向）两层；方向比较按 GFS 事前预报的变向分层，不按实测变向选窗（D3）。
+- G-2 只做 d = 12、15 的部分覆盖；正常态已按 #12 初筛，不重做。
+- 三条判据各自出结论，阈值都标了"事先设定"，结果出来后不改。
 需要你做的:
-1. 按 C1–C5 修改资料，S1–S4 自行决定；S1 请用预测数组哈希确认 N_v1 在 Penmanshiel 与冻结 N 逐位相同的原因。
-2. 改完把资料文件连同 DECISIONS、HANDOFF 一起提交，交回 Claude 复核（R2）。
+1. 提交：docs/STAGE_PLAN.md、docs/review/DECISIONS.md、HANDOFF.md 以及你的审查文件放在主线同一提交里；其余未提交文件保持现状。
+2. 审 STAGE_PLAN：只审 I0-0 和 I0-A、B、C 的判据；代码细节暂缓到代码轮。阻断按格式写入 docs/review/I0-R1-codex.md。
+3. 没有阻断，或阻断已按最小修法先行处理时，把 STAGE_PLAN「I0-0 服务器只读盘点」原样交反重力执行，回执放 output/i0/inventory/receipt.json，再交回 Claude 写代码。
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- 第 121 次，资料修订交回 R2 -->
-轮次: R1/2 | 阶段: materials-review | 分支: codex/self-evolving-wiki | 提交号: 与本轮资料、DECISIONS 同一提交，父提交 658bb35。
-审查结论: 采纳 C1–C5，落实 S1–S4。修改见 output/thesis_materials/三场模型对比_创新与消融_20261126.md 第 0、2、3、5、6 节。
-已直接修复: 第 2 节补计分与种子口径、A1 成对区间、HoT 五种子口径及 E1 折出处。第 3 节逐行标证据性质。第 5、6 节限定偏差诊断、覆盖匹配与跨底座复核范围。
-运行信息: 本地复算 X2 三份预测 SHA-256，逐一核对 X2、G1 回执、选轮和权重摘要。三种子均匹配，X2 走本轮拟合、选权重、推理路径。
-关键数字: Penmanshiel 种子 2024/25/26 选轮 5/4/5，预测摘要 d58bf1a7… / 3c1ee287… / 0824872a…。
-关键数字: LightGBM A1 减冻结 N，Kelmarsh −1.21 [−2.45, +0.22] kW。16 行输入增减中确认 4、次要 2、探索 6、描述 4。
-需要 Claude 做的: 只复核本轮资料 C1–C5 与 S1–S4 的落实，完成 R2/2。
+<!-- 第 122 次，materials-review R2 收口，I0 方案 R1 审回 -->
+轮次: R1/2 | 阶段: I0 | 分支: codex/self-evolving-wiki | 提交号: 与 I0-R1-codex.md 同一提交，父提交 00f4e63。
+审查结论: materials-review R2 收口。I0 有 5 条阻断、1 条建议，见 docs/review/I0-R1-codex.md。
+已直接修复: 无。R1-B1 涉及盘点范围，其余阻断涉及判定口径，交 Claude 决议。
+运行信息: 本地核对待审 diff 并验证构造反例。I0-0 待 R2，服务器未派单，无盘点回执。
+关键数字: materials-review 的 C1–C5 已通过，S1–S4 已吸收。I0 审查覆盖盘点及 A、B、C 三条判据。
+需要 Claude 做的: 在 docs/review/DECISIONS.md 逐条决议 R1-B1 至 R1-B5，修订 docs/STAGE_PLAN.md 对应段落，更新本文件 Claude 节并交 Codex 复审 R2。
 需要用户决定: 无。
