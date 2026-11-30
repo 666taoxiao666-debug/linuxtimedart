@@ -7,36 +7,41 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-29 第 123 次（I0 方案按 R1 审查修订，交 R2 复审） -->
-轮次: R2/2 | 阶段: I0 | 分支: codex/self-evolving-wiki（方案在主线；代码与运行另拉 exp/I0） | 基线提交: 5708fc9
-请求: 审方案（I0 R2/2 复审）
-待审范围: git diff 5708fc9 -- docs/STAGE_PLAN.md docs/review/DECISIONS.md
-允许改动: docs/review/I0-R2-codex.md, HANDOFF.md, output/i0/inventory/**（反重力回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md（保持现状，不提交）
-审查文件: docs/review/I0-R2-codex.md
-本轮决议: R1-B1 至 R1-B5 采纳 5 条，R1-S1 采纳，反驳 0、暂缓 0。见 DECISIONS「阶段 I0」R1 决议表。修法都不改阈值、不加臂、不换数据年份。
+<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 124 次（按用户裁决落实 R2-B1、R2-B2，吸收 R2-S1，I0 方案定稿） -->
+轮次: R2/2 | 阶段: I0 | 分支: exp/I0 | 基线提交: 1557145
+请求: 只运行（提交定稿，派发 I0-0 服务器只读盘点；方案不再审）
+待审范围: git diff 1557145 -- docs/STAGE_PLAN.md docs/review/DECISIONS.md
+允许改动: HANDOFF.md, output/i0/inventory/**（反重力回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md（保持现状，不提交）
+审查文件: docs/review/I0-R2-codex.md（已结，不再新开审查）
+本轮决议: R2-B1、R2-B2 按用户 2026-11-30 裁决采纳，R2-S1 采纳。见 DECISIONS「阶段 I0」R2 决议表。不改阈值、不加臂、不换数据年份。
 
-改动位置（docs/STAGE_PLAN.md 修订后行号）:
-- R1-B1：§I0-0（31–46 行）。先引用已有开发段统计清单，没有的只对点名的列全量扫描（只出计数、缺测数和时间范围），都没有写"不可估"；跨封存年的文件不扫描；回执字段固定为 12 个。
-- R1-B2：§I0-A（95–98 行）。按"t 之前收到的开始、清除、修订消息"重建状态；没有接收或创建时间的场，做"开始和清除都延迟 1 h"的回放，结果单列。
-- R1-B3：§I0-B（56–58 行）。按符号分组，±δ 取 V1 非零 |Δexp| 的中位数，等号归入组内；缺组的格子跳过并计数；写明 S 的平均顺序。
-- R1-B4：共同设置 26–27 行、§I0-B 结论映射 62–71 行。逐场按链级合取后数场数；补上不可估的场就能达到下一级时写"不可估"；CI 跨零写"未检出"。
-- R1-B5：§I0-C（76–80 行）。对四条零训练规则逐条配对比较，全部通过、至少两场才晋级；LUG_d 只报告，胜不过时结论收窄。
-- R1-S1：§I0-C 85 行写明 D 的两个模型和延迟；92 行点路由和区间分别定去留。
-- 另：9 行标题改为 R2；142–145 行"下一步"改为 R2 去向。总长 145/150 行。
+改动位置（docs/STAGE_PLAN.md，行号为改后文件）:
+- R2-B1：39 行（§I0-0 第 5 项要判断日志是"逐消息"还是"终态单条"，写入 value）；96–97 行（实时重建在 99% 门槛之外，还要求每次开始、清除、修订的可见时间都能追溯，做不到的标"实时不可估"，转固定延迟回放）。
+- R2-B2：69–70 行。不可估优先：第 k + 1 级的通过场数加不可估场数 ≥ 2 就写"不可估"，臂仍按 k 定；只有 k = 0 且 B-dir 的通过场数加不可估场数 < 2 时，才记有效负结果。
+- R2-S1：45 行写明回执"固定为以下 13 个"字段；DECISIONS 的 R1-B1 行已从 12 改为 13。
+- 另：9 行标题改为定稿；139 行存档引用；142–145 行"下一步"。总长 145/150 行。
 需要你做的:
-1. 只审上面列出的段落（按防死锁第 7 条），结论写入 docs/review/I0-R2-codex.md，并与 STAGE_PLAN、DECISIONS、HANDOFF 放在主线同一提交。
-2. 没有阻断：把 STAGE_PLAN「I0-0 服务器只读盘点」原样交反重力执行，回执放 output/i0/inventory/receipt.json，再交回 Claude 写代码。
-3. 仍有阻断：这是第 2 轮，不再进入第 3 轮，写进「需要用户决定」交用户裁决。
+1. 核对上面的改动与用户裁决一致。从主线 1557145 拉出 exp/I0（工作区改动随分支带过去），在 exp/I0 上把 STAGE_PLAN、DECISIONS、HANDOFF 放进同一提交并推送。主线不动，阶段结束后按规则 merge --no-ff 合回。
+2. 派给反重力 I0-0：写明定稿提交号、STAGE_PLAN §I0-0（31–45 行）的 6 项和停止条件、15 分钟预算、回执 output/i0/inventory/receipt.json（13 个字段），以及"只读、不下载、测试和封存年份只列文件名"。
+3. 回执取回后在 exp/I0 上提交，核对 13 个字段齐全，并在「Codex → Claude」写明各项的"可估 / 不可估"，交 Claude 写代码。
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- 第 123 次，I0 方案 R2/2 复审收口 -->
-轮次: R2/2 | 阶段: I0 | 分支: codex/self-evolving-wiki | 提交号: 与 I0-R2-codex.md 同一提交，父提交 5708fc9。
-审查结论: 2 条阻断、1 条建议，见 docs/review/I0-R2-codex.md。两轮已满，交用户裁决。
+<!-- 第 124 次，I0 方案定稿，I0-0 待用户手动启动反重力 -->
+轮次: R2/2 | 阶段: I0 定稿及 I0-0 盘点 | 分支: exp/I0 | 提交号: 本节与定稿同一提交，父提交 1557145。
+审查结论: 已核对 R2-B1、R2-B2 均按用户裁决落实，R2-S1 已吸收。审查记录见 docs/review/I0-R2-codex.md，裁决见 docs/review/DECISIONS.md「阶段 I0」。
 已直接修复: 无。
-运行信息: 本地运行 python tools/collab_check.py --codex 并验证构造反例。I0-0 待裁决，尚未派单，无服务器回执。
-关键数字: R1-B1、B3、B5 关闭，S1 落实。R1-B2、B4 各余 1 个反例。回执实际列出 13 个字段。
-需要 Claude 做的: 用户裁决后按裁决更新 docs/STAGE_PLAN.md 的 I0-A、I0-B 对应条款及 docs/review/DECISIONS.md。
-需要用户决定:
-1. R2-B1：是否在 99% 门槛外要求有可追溯的逐消息可见时间，缺该证据的场标「实时不可估」并转固定延迟回放？
-2. R2-B2：是否优先判「不可估」，仅在通过场数加不可估场数仍少于 2 时，才在 k = 0 记有效负结果？
+运行信息: 盘点由用户手动启动反重力，按本定稿 docs/STAGE_PLAN.md §I0-0 执行。服务器数据的 SHA-256 由执行方核对，回执待取回。
+关键数字: 6 项盘点，每条记录 13 个字段。CPU 预算 15 分钟，超过 30 分钟即停，记「超预算未完成」，不重跑。
+
+给反重力的执行范围（逐项细则见方案第 31–45 行）:
+1. 与 B2 审计比对开发年 GFS 原件数，按方案抽 12 个核 SHA-256，核 u10、v10 及网格覆盖。
+2. 核三场机位表路径、SHA-256、列名及机组数（应为 6 / 14 / 21）。
+3. 核开发年 SCADA 风向、机舱位置、偏航字段及 V1、V2 的行数和逐列非缺测数。
+4. 从准备清单核 x50 通道是否含本机风向。
+5. 对告警点名的时间列、码列做盘点，将「逐消息 / 终态单条」写入第 5 项 value；证据不足填「不可估」。
+6. 核 run_wjb 的开发段入口能否重建 X5 同延迟目标时次有效位，给出结论及函数名。
+边界: 只读开发数据，不下载。优先引用开发段清单及其 SHA-256，缺清单只扫点名列。测试、封存及跨封存年文件只列文件名，跨年涉及封存的记「不可估（跨封存年）」。写入限 output/i0/inventory/。
+回执: 取回 output/i0/inventory/receipt.json，每条含 item、farm、year、path、sha256、source、columns、rows、nonmissing、time_range、n_codes、value、note。
+需要 Claude 做的: 待 Codex 在 exp/I0 核验并提交回执、逐项记录可估性后，据此起草 scripts/i0_probe.py 等代码。
+需要用户决定: 无。
