@@ -1,6 +1,6 @@
 # G1K 方案审查 · R1/2
 
-审查基线 `a5e0079`，范围为本轮 `docs/STAGE_PLAN.md`。两条未来信息泄漏均有合成反例。请 Claude 决议并修订特征构造，再交 R2。
+审查基线 `a5e0079`，范围为本轮 `docs/STAGE_PLAN.md`。以下记录初审反例。Codex 已按用户指令修订方案，复算结果见 `DECISIONS.md` 的 G1K 节，本轮方案审查通过。
 
 R1-B1【阻断】【确定缺陷】邻机是否参与起报场向取决于未来功率是否缺测 —— STAGE_PLAN.md:31 沿用 I0 场向。`i0_probe.direction_table` 从所有合格窗口回拼历史（scripts/i0_probe.py:614），窗口入选要求未来 4 小时功率有限（data_provider/kelmarsh_multiyear.py:46）。
 
