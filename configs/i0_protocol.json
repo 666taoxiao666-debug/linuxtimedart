@@ -1,0 +1,407 @@
+{
+ "stage": "I0",
+ "version": 1,
+ "author": "Claude 2026-11-30 (code); Codex reviews; Antigravity runs (user split 2026-11-24)",
+ "plan": "docs/STAGE_PLAN.md I0 (finalized f2f796e) + I0-0 receipt output/i0/inventory/receipt.json (d5d2c73); decisions in docs/review/DECISIONS.md stage I0",
+ "seed": 2024,
+ "farms": [
+  "Kelmarsh",
+  "Penmanshiel",
+  "HoT"
+ ],
+ "pins": {
+  "wjb_protocol": {
+   "path": "configs/wjb_protocol.json",
+   "sha256": "6d6cb5a3feabf138453c5f05a34606d864f18c38c9d66b950c103ad4e39211b5"
+  },
+  "receipt": {
+   "path": "output/i0/inventory/receipt.json",
+   "sha256": "1f0b60b6407c376d2e56fc3722b1176b8808dd970081f5d74dbb023672adaf9a"
+  }
+ },
+ "splits": {
+  "Kelmarsh": {
+   "V1": [
+    "2021-01-01",
+    "2021-07-01"
+   ],
+   "V2": [
+    "2021-07-01",
+    "2022-01-01"
+   ]
+  },
+  "Penmanshiel": {
+   "V1": [
+    "2020-01-01",
+    "2020-07-01"
+   ],
+   "V2": [
+    "2020-07-01",
+    "2021-01-01"
+   ]
+  },
+  "HoT": {
+   "V1": [
+    "2023-07-01",
+    "2023-10-01"
+   ],
+   "V2": [
+    "2023-10-01",
+    "2024-01-01"
+   ]
+  }
+ },
+ "dev_end": {
+  "Kelmarsh": "2022-01-01",
+  "Penmanshiel": "2021-01-01",
+  "HoT": "2024-01-01"
+ },
+ "development_only": {
+  "loader": "run_wjb.dev_only + run_wjb.load_dev (train, V1, V2; X2 part A cohort checks) for every mode that reads windows",
+  "refused_path_parts": [
+   "sealed_prep",
+   "test.npz"
+  ],
+  "raw_files": "only the files pinned below by SHA-256 (static tables, development-year alarm archives, GFS cycles of the B2/B1 audits); a GFS cycle is read for a farm only if cycle + 18 h < gfs.cutoff and cycle < the farm's dev_end; I0A.mode excludes mixed-date alarm sources before opening archives"
+ },
+ "references": {
+  "x2_cohorts": {
+   "dir": "output/x2/x2_0f24875/a/A",
+   "sha256": {
+    "Kelmarsh": "3b16371207304de9d5135d5215cc85720149b04413274290e83e7da173a157e2",
+    "Penmanshiel": "38a49513cfebf6b367106b58637e3e034d640b61d51ddaecb10d698b60ceb05a",
+    "HoT": "089708286efb71fc18b91782fdf2e0a85644cc96a70d72ff87a6dfa823bb20ee"
+   }
+  },
+  "x2_a": {
+   "server_dir": "X2/x2_0f24875/a",
+   "completed_sha256": "1e8ed09c41f9d664817a26b6eb52784144f75e63c134e4ecde62c73bddef28b6",
+   "seed": "2024",
+   "arms": [
+    "LU",
+    "LG",
+    "LUG"
+   ]
+  },
+  "x5": {
+   "local_dir": "output/x5/x5_e01cc6b/run",
+   "server_dir": "X5/x5_e01cc6b/run",
+   "completed_sha256": "a4dc5269c70d5f69772028d82ee2ce77bd8fd3807d8b6ef3d7994199711e3e72",
+   "delays": [
+    6,
+    9,
+    12,
+    15,
+    18
+   ],
+   "nominal_delay_hours": 6,
+   "paths": {
+    "LUG_d6": "X5/{farm}/LUG_d6@{d}/V2.npy",
+    "LG_d6": "X5/{farm}/LG_d6@{d}/V2.npy",
+    "LUG_mix": "X5/{farm}/LUG_mix@{d}/V2.npy",
+    "LUG_same": "D{d}/{farm}/LUG_d{d}/2024/V2.npy",
+    "LU_d6": "D6/{farm}/LU/2024/V2.npy"
+   },
+   "identity_checks": "X5 LUG_d6@6 == X2 LUG, X5 LG_d6@6 == X2 LG and X5 D6 LU == X2 LU on V2, bit for bit (windows one-to-one)"
+  }
+ },
+ "static": {
+  "Kelmarsh": {
+   "path": "datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_WT_static.csv",
+   "sha256": "a249919471580244d41a547e407ef371d45f2d5347a59bc23cf3c980f607ee93",
+   "id_column": "Title",
+   "id_pattern": "^Kelmarsh (\\d+)$",
+   "pack_id": "number",
+   "n_turbines": 6
+  },
+  "Penmanshiel": {
+   "path": "datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_WT_static.csv",
+   "sha256": "2a742dfd5c8486bf54c1afb647bd803954f4c56aea31635e5aa93828f56ebd7b",
+   "id_column": "Title",
+   "id_pattern": "^Penmanshiel (\\d+)$",
+   "pack_id": "number",
+   "n_turbines": 14
+  },
+  "HoT": {
+   "path": "datasets/external_validation/sealed/hill_of_towie/Hill_of_Towie_turbine_metadata.csv",
+   "sha256": "dd40789c2bf2268da9d77890cc48617266f3ed9d13c5af2be6d6535671f261bc",
+   "id_column": "Turbine Name",
+   "id_pattern": "^T(\\d+)$",
+   "pack_id": "sorted_index",
+   "n_turbines": 21,
+   "station_column": "Station ID"
+  },
+  "columns": {
+   "lat": "Latitude",
+   "lon": "Longitude",
+   "rotor": "Rotor Diameter (m)"
+  }
+ },
+ "scaler": {
+  "Kelmarsh": {
+   "path": "output/g1/preparation_78/prepared/Kelmarsh/prepared.json",
+   "sha256": "f30ab1140200dbba01816a0688f795bfd903089ba459eac822f21e5a1f52aa94",
+   "key": "scaler"
+  },
+  "Penmanshiel": {
+   "path": "output/g1/preparation_78/prepared/Penmanshiel/prepared.json",
+   "sha256": "0b9ecdbe7418a02b0f3ab14ae51e885531dc08cd5e7a32b2e131c947fd0e680e",
+   "key": "scaler"
+  },
+  "HoT": {
+   "path": "output/g2b/freeze/formal/fit_statistics.json",
+   "sha256": "3bfaea115ba59fa26e6d21034dc680b8af2e387c59205b6e6ddeb4916ae70891",
+   "key": null,
+   "server_copy": "G2/g2b_4471499_shared_r1/formal/fit_statistics.json"
+  },
+  "note": "x50 channels 0..19 use scaler index 0..19 (receipt item 4: Ndir_sin = 2, Ndir_cos = 3, from the nacelle position); GFS speed columns use nwp_mean / nwp_scale of the same file"
+ },
+ "gfs": {
+  "root": "datasets/external/gfs_g0/dev",
+  "stores": [
+   {
+    "name": "B2",
+    "audit": "output/gfs_g0/b2/audit_b2.json",
+    "audit_sha256": "ebea2c9877bc3995456d7e7ed76041ea7c5a4f82559b9bcab294b5d0de4c861d",
+    "acceptance": "output/gfs_g0/b2/acceptance.json",
+    "acceptance_sha256": "f37f3437416fa30194146dec6a020c0263d20ecd2f1a84b80677ac15ecb8853c"
+   },
+   {
+    "name": "B1",
+    "audit": "output/gfs_g0/b1/audit_b1_corrected.json",
+    "audit_sha256": "6f2dbba37d8d256a97bd4cc2761173b72409edd9c529a370a735e91ce279d2a7",
+    "acceptance": "output/gfs_g0/b1/acceptance.json",
+    "acceptance_sha256": "1cf9022d4a2612d39abf8c5860d9753fa11aed3c80a6453ba83188f86dea1525"
+   }
+  ],
+  "cutoff": "2024-01-01T00",
+  "variables": [
+   "u10",
+   "v10"
+  ],
+  "point": "the frozen preparation's GFS point 0 (farm centre, gfs.centres); u10 and v10 interpolated separately (prepare_g1_batches.bilinear) and in lead, then the direction; the speed |(u, v)| at the lead nodes must rebuild the frozen x50 GFS block of every window (I0B.binding_tolerance)",
+  "python": "/home/XT/miniconda3/envs/gfs_g0/bin/python",
+  "centres": {
+   "Kelmarsh": {
+    "latitude": 52.4013,
+    "longitude": -0.9428,
+    "source": "scripts/prepare_g1_batches.py:300 (frozen K preparation point 0)"
+   },
+   "Penmanshiel": {
+    "latitude": 55.90367642857142,
+    "longitude": -2.2919617857142858,
+    "source": "output/kelmarsh_hourly/d2_feasibility_v34_r2/part_A.json static.center (frozen P preparation point 0)"
+   },
+   "HoT": {
+    "rule": "mean Latitude / Longitude over all rows of static.HoT (prepare_hot_dev.prepare_nwp point 0)"
+   }
+  },
+  "first_cycle": {
+   "HoT": "2016-01-01T00"
+  },
+  "cycle_rule": "accepted complete cycles of B2 / B1 (no overlapping years) with cycle + 18 h < cutoff, first_cycle <= cycle < dev_end; byte and coordinate identity re-checked on read (prepare_g1_batches.PointForecasts.get)"
+ },
+ "I0B": {
+  "nominal_delay_hours": 6,
+  "binding_tolerance": 0.0001,
+  "binding": "every train / V1 / V2 window: rebuilt x50[:, -1, 20:49] masks, age and 1 - cycle_ok equal the frozen block exactly, standardised values within binding_tolerance; else the mode stops",
+  "direction_channels": {
+   "sin": 2,
+   "cos": 3
+  },
+  "unit_circle": {
+   "tolerance": 0.001,
+   "min_fraction": 0.99
+  },
+  "duplicate_tolerance": 1e-06,
+  "direction_convention": "meteorological from-direction, north = 0, clockwise; GFS: atan2(-u, -v) after u and v are interpolated in lead (prepare_g1_batches.interpolate_leads)",
+  "observed_direction": "x50 channels 2/3 de-standardised, each turbine-hour reduced to a unit vector; per-turbine constant offset = circular mean of (turbine - nominal GFS) over train hours, subtracted; farm direction = circular mean over the turbines present when at least min_turbine_fraction of the farm is present",
+  "min_turbine_fraction": 0.5,
+  "change_threshold_deg": 30,
+  "gate_horizon": 4,
+  "evaluate_split": "V2",
+  "fit_split": "V1",
+  "sector_half_width_deg": 15,
+  "max_distance_rotor_diameters": 10,
+  "weight": "1 / (distance in rotor diameters)",
+  "residual": "e = truth - X2 part A LUG (seed 2024), minus the per-turbine V1 mean of e (pooled over h)",
+  "delta": "median of the nonzero |dexp| on V1, per farm, per layer (obs / gfs) and per geometry (true, rot90, each permutation), pooled over h = 1..4; values equal to +-delta belong to the group",
+  "rotation_deg": 90,
+  "permutations": 20,
+  "permutation_seed": 2024,
+  "pass_dir": "ci95_high of the (GFS - persistence) circular absolute error < 0 on the h = 4 change stratum, i.e. ci95_low of the gain > 0",
+  "pass_wake": "ci95_high of S < 0 and S below all required controls; any control below the mode's min_issues or without S makes the comparison not estimable",
+  "arms": {
+   "3": [
+    "B0",
+    "B_vec",
+    "empirical_sector",
+    "explicit_geometry",
+    "rot90_negative_control"
+   ],
+   "2": [
+    "B_vec",
+    "empirical_sector"
+   ],
+   "1": [
+    "B_vec"
+   ],
+   "0": []
+  }
+ },
+ "I0C": {
+  "delays": [
+   6,
+   9,
+   12,
+   15,
+   18
+  ],
+  "partial_delays": [
+   12,
+   15
+  ],
+  "validity_columns": [
+   20,
+   24
+  ],
+  "validity_note": "columns of the 29-column block x50[:, -1, 20:49] from run_wjb.gfs_blocks: masks of the current offsets +1 .. +4, i.e. m(t, h) for h = 1 .. 4",
+  "calibration_fraction": 0.5,
+  "gap_hours": 24,
+  "interval_level": 0.9,
+  "quantile_method": "higher",
+  "baseline_keys": "(h, m, power quintile) -> (h, m) -> (h); a group with fewer than min_cell_issues independent calibration issues falls back to the next key, the last key is always used",
+  "power_quintiles": "per h, edges at the 20/40/60/80 % numpy (linear) quantiles of the routed prediction on the calibration rows",
+  "power_bins": 5,
+  "min_cell_issues": 40,
+  "d_quantile": 0.8,
+  "d_quantile_method": "linear (numpy default, as analyze_info_value_x5.py:118), per h over the calibration cells with m = 1 (all d)",
+  "d_keys": "m = 1 cells: (h, power quintile, D > threshold) -> (h, D > threshold) -> (h), fitted on calibration cells with m = 1, quantile_method, same fallback rule; m = 0 cells keep the baseline",
+  "interval_gain_min": 0.02,
+  "full_window_worsen_max": 0.005,
+  "permutation_ratio_max": 0.5,
+  "permutation_block_issues": 8,
+  "permutation_layer": "(segment calibration / evaluation / gap, d, h, power quintile) on the m = 1 cells; within a layer the issue-ordered cells are cut into blocks of permutation_block_issues consecutive issues and the block order is shuffled; thresholds and scales are refitted per permutation; rng seed permutation_seed per farm",
+  "permutations": 20,
+  "permutation_seed": 2024,
+  "full_window": "every evaluation row of every delay (d = 6 .. 18), centre = routed prediction",
+  "min_farms": 2
+ },
+ "I0A": {
+  "mode": {
+   "Kelmarsh": "replay",
+   "Penmanshiel": "not_estimable",
+   "HoT": "not_estimable"
+  },
+  "excluded_replay_sources": {
+   "Penmanshiel": "回执第 5 项有 1 条结束时间达到开发截止或更晚，尚无可覆盖评价期的纯开发告警来源",
+   "HoT": "回执第 5 项有 3 条结束时间达到开发截止或更晚，尚无可覆盖评价期的纯开发告警来源"
+  },
+  "mode_basis": "receipt item 5: no receive / create / modify column (receive_create_modify_columns empty) and terminal single-record logs, so real time is not estimable (plan lines 96-97)",
+  "replay_lag_hours": 1,
+  "replay_rules": {
+   "plan_literal": "plan line 97: active iff start + L <= t < end + L; a record without an end stays active until the farm's dev_end",
+   "closed_only": "records without an end are never active (zero-length messages), counted"
+  },
+  "gate_basis": "plan line 100 uses the real-time U_E; real time is not estimable at all three farms (receipt item 5), so the #10 real-time cross-farm gate closes for missing visibility; both replay rules are reported only and never decide the gate",
+  "windows": "V1 and V2 windows (smoke: first smoke.issues V2 issues); event window = active record of the same turbine at the issue time; U_E = sum |truth - X2 LUG| over event windows / over all windows (h = 1 .. 4 pooled)",
+  "unseen_code": "code never seen in records starting before the farm's V1 start",
+  "independent_events": "merged activity intervals per turbine (overlapping or touching) that contain at least one window",
+  "realtime_receipt_fraction_min": 0.99,
+  "ue_threshold": 0.01,
+  "archives": {
+   "Kelmarsh": {
+    "dir": "datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw",
+    "files": {
+     "Kelmarsh_SCADA_2016_3082.zip": "4e8a73aeb823aeb21a2c7829f14434e44eea523f1d7f9be0177ff1b76e3ded27",
+     "Kelmarsh_SCADA_2017_3083.zip": "528c942caec09bf02a25651cb13b6ecb13d4a09d287b2bb546f10adc614a14e3",
+     "Kelmarsh_SCADA_2018_3084.zip": "38be7dd50b7f5dfe5642df33117482b06c12602153af7566a9acaa2cfcf85cd7",
+     "Kelmarsh_SCADA_2019_3085.zip": "c2f11578b9a1678be198fd7883a7dfe1b923c5b0565f806bdda5dd9d0097f4dc",
+     "Kelmarsh_SCADA_2020_3086.zip": "1cf3ad08aaed0952055b3668e39f73bbea8e09654d28b104ad2c4041b256452a",
+     "Kelmarsh_SCADA_2021_4456.zip": "9b9aed27db92ede492d83d59083c2d4463d74716746606adcb08b2b3bb393ea6"
+    },
+    "member": "(^|/)Status_Kelmarsh_(\\d+)_[^/]*\\.csv$",
+    "format": "status"
+   },
+   "Penmanshiel": {
+    "dir": "datasets/external_validation/sealed/penmanshiel_16807304",
+    "files": {
+     "Penmanshiel_SCADA_2016_WT01-10_3107.zip": "e9cac766a7e57807971a67d0a66f83976dce481d860857d675a00789ca24d58d",
+     "Penmanshiel_SCADA_2016_WT11-15_3107.zip": "1d1f36873afe0cbd9ffaee3c2b8fd92d44905fd1282c1e615bda9e18a63fd30f",
+     "Penmanshiel_SCADA_2017_WT01-10_3114.zip": "2c08ee7566a4dc37b8e42e83f8324a543bdf47cbf484a8e40b7ab3eec035fbcb",
+     "Penmanshiel_SCADA_2017_WT11-15_3115.zip": "2da262bbc55aef030cfdcd2fa11b6a664bcaaafdf916364e9c4c26fdd6adfb7c",
+     "Penmanshiel_SCADA_2018_WT01-10_3113.zip": "3661902e57bdae6e3423e81a3b6da7c9b1ee028489fa193676cd3558d2cb0d0b",
+     "Penmanshiel_SCADA_2018_WT11-15_3116.zip": "ffedca4137f6737a82551942a4fa06d874df2a6c6373270efeada8a315e57b42",
+     "Penmanshiel_SCADA_2019_WT01-10_3112.zip": "c611f4d04fa9f42ce093db643dcb11d96a995810ca52a9b5fda76dc8f26281d7",
+     "Penmanshiel_SCADA_2019_WT11-15_3117.zip": "54523b9bffe717566f8ef056af0836e91ae2aed3e1a4083533f659a154a60eaf",
+     "Penmanshiel_SCADA_2020_WT01-10_3109.zip": "f2bbf7f4efa24c9bdcc98cb987b17830272d77067a43958cd62ee5e6c490efe1",
+     "Penmanshiel_SCADA_2020_WT11-15_3118.zip": "6c41960df290326831634aab2162c020a340f6ad439ed6eba2daa381ba707f31"
+    },
+    "member": "(^|/)Status_Penmanshiel_(\\d+)_[^/]*\\.csv$",
+    "format": "status"
+   },
+   "HoT": {
+    "dir": "datasets/external_validation/sealed/hill_of_towie",
+    "files": {
+     "2016.zip": "800bb3d399e6b79278758bbd95e234e364b062a9ff7643a7f9c045b0db9e9738",
+     "2017.zip": "a49c11def85623b7f0537988debfa499cca15fc6ec971256051597d91224ab1f",
+     "2018.zip": "4d59191bd12ad0e85eb4de44f2f8f7d8e2556452341e89cd194a816debc48761",
+     "2019.zip": "24a9b9bfdf32558d80c518a11954d7230254f5ba384671d3df6ba3e53deb5b26",
+     "2020.zip": "3e55de08be27e6a6e702a99bfcccd57e20abfa69e7c65d5901caf581f128f020",
+     "2021.zip": "2284741792b4bfc7ca08234f49440dad4820bac5e73098011745a3f69e295c19",
+     "2022.zip": "1b0f8657273ddbb8c4f84042a0bcb1c5eb1fb7833849b4c491f2b9f10604700d",
+     "2023.zip": "e65f7acd65664584e5b72e4ad7ccd4c0f0af4ad68f618b8cf0b4e5c1f4a69521"
+    },
+    "member": "(^|/)tblAlarmLog_(\\d{4})_(\\d{2})\\.csv$",
+    "format": "alarmlog"
+   }
+  },
+  "columns": {
+   "status": {
+    "start": "Timestamp start",
+    "end": "Timestamp end",
+    "code": "Code"
+   },
+   "alarmlog": {
+    "start": "TimeOn",
+    "end": "TimeOff",
+    "code": "Alarmcode",
+    "station": "StationNr"
+   }
+  },
+  "forbidden_column_pattern": "(?i)receiv|creat|modif",
+  "time_parsing": "pandas to_datetime(utc=True, ISO8601, then mixed); naive stamps are taken as UTC like the SCADA packs; records with start >= dev_end are dropped, end >= dev_end clipped to dev_end, end < start dropped, no start dropped (all counted)"
+ },
+ "statistics": {
+  "block_length": 8,
+  "replicates": 2000,
+  "seed": 2024,
+  "min_issues": 200
+ },
+ "statistics_smoke": {
+  "block_length": 8,
+  "replicates": 200,
+  "seed": 2024,
+  "min_issues": 20
+ },
+ "smoke": {
+  "issues": 200,
+  "permutations": 3,
+  "train_days": 30,
+  "uv_span_days": {
+   "before_V1": 32,
+   "after_V1": 60,
+   "before_V2": 2,
+   "after_V2": 60
+  },
+  "note": "B: train windows of the last train_days before V1 (offsets), first issues V1 and V2 issues; C, A: first issues V2 issues; uv: cycles inside the spans only; A reads the alarm archives of the V2 start year only"
+ },
+ "budget_minutes": {
+  "uv": 10,
+  "B": 15,
+  "C": 15,
+  "A": 20,
+  "stop_factor": 2,
+  "note": "plan line 28: B <= 25 min including the GFS u/v extraction (uv 10 + B 15); a mode past stop_factor x budget stops as over budget (OverBudget; the report writes it as over budget, not completed), no rerun"
+ }
+}

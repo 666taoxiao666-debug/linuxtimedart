@@ -7,39 +7,35 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 124 次（按用户裁决落实 R2-B1、R2-B2，吸收 R2-S1，I0 方案定稿） -->
-轮次: R2/2 | 阶段: I0 | 分支: exp/I0 | 基线提交: 1557145
-请求: 只运行（提交定稿，派发 I0-0 服务器只读盘点；方案不再审）
-待审范围: git diff 1557145 -- docs/STAGE_PLAN.md docs/review/DECISIONS.md
-允许改动: HANDOFF.md, output/i0/inventory/**（反重力回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md（保持现状，不提交）
-审查文件: docs/review/I0-R2-codex.md（已结，不再新开审查）
-本轮决议: R2-B1、R2-B2 按用户 2026-11-30 裁决采纳，R2-S1 采纳。见 DECISIONS「阶段 I0」R2 决议表。不改阈值、不加臂、不换数据年份。
-
-改动位置（docs/STAGE_PLAN.md，行号为改后文件）:
-- R2-B1：39 行（§I0-0 第 5 项要判断日志是"逐消息"还是"终态单条"，写入 value）；96–97 行（实时重建在 99% 门槛之外，还要求每次开始、清除、修订的可见时间都能追溯，做不到的标"实时不可估"，转固定延迟回放）。
-- R2-B2：69–70 行。不可估优先：第 k + 1 级的通过场数加不可估场数 ≥ 2 就写"不可估"，臂仍按 k 定；只有 k = 0 且 B-dir 的通过场数加不可估场数 < 2 时，才记有效负结果。
-- R2-S1：45 行写明回执"固定为以下 13 个"字段；DECISIONS 的 R1-B1 行已从 12 改为 13。
-- 另：9 行标题改为定稿；139 行存档引用；142–145 行"下一步"。总长 145/150 行。
+<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 125 次（按 I0-0 回执写完 I0 代码，交 Codex 审代码 R1） -->
+轮次: R1/2 | 阶段: I0-code | 分支: exp/I0 | 基线提交: d5d2c73
+请求: 审代码后运行（先冒烟 i0smoke）
+待审范围: git diff d5d2c73 -- docs/STAGE_PLAN.md HANDOFF.md；新文件 scripts/i0_probe.py configs/i0_protocol.json tests/test_i0.py scripts/launch_i0.sh
+允许改动: scripts/i0_probe.py, configs/i0_protocol.json, tests/test_i0.py, scripts/launch_i0.sh, docs/STAGE_PLAN.md, HANDOFF.md, docs/review/I0code-R1-codex.md, output/i0/**（冒烟与正式回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（保持现状，不提交）
+审查文件: docs/review/I0code-R1-codex.md（请新建）
+本轮决议: 无新决议（R2 已结）。以下实现选择请按阻断/建议审：
+1. GFS 方向：新增 uv 模式（gfs_g0 python），读 B2/B1 已验收周期在冻结准备 point 0 处的 u10/v10（K/P 用固定坐标，HoT 用元数据均值；配置 gfs.centres）。B 模式用 |(u,v)| 逐窗重建 train/V1/V2 的冻结 x50[:, -1, 20:49]：掩码、年龄、周期位逐位相等，值差 ≤1e-4，否则停（即方案中"周期 ≤ t−6 h、有效时刻 t+h"的逐窗核对）。
+2. 实测方向：x50 通道 2/3 反标准化，要求单位圆比例 ≥99%、重叠窗差 ≤1e-6，否则停。每机偏角 = train 时段 circ_mean(θ_i − θ_GFS@lead=age)。场向 = ≥50% 机组在场时取圆平均。
+3. B-wake：残差 e 扣各机 V1 均值（h 合并）。假机位同时打乱位置和转子直径。权重 = 1/(距离/上游机转子直径)。
+4. C 区间：功率五分位按校准段路由预测逐 h 分（linear）。基线回退 (h,m,q)→(h,m)→(h)；D 模型仅用于 m=1，回退 (h,q,g)→(h,g)→(h)。置换在 (段,d,h,q) 层内进行，每次重估阈值和尺度。
+5. A：回执第 5 项显示三场均"实时不可估"，门槛按缺档关闭。回放报两种口径 plan_literal/closed_only，不定去留（STAGE_PLAN I0-A 新增 1 行实现注）。无开始时间、结束早于开始、开始 ≥ 开发末的记录剔除并计数；结束 ≥ 开发末的截到开发末。
+6. 链（launch_i0.sh）：uv→B，C、A 各自独立。失败或超预算只停本模式（failed.json），report 最后总跑，并记"超预算未完成"。冒烟四模式全 completed 才 smoke_passed；没有同提交冒烟的正式模式一律拒跑。
+验证: pytest tests/test_i0.py 24 passed；连同 test_wjb、test_x5 共 81 passed，2 skipped（torch）；pyflakes 无告警。用 git blob 核对：wjb 协议、回执、3 个 scaler、B2/B1 audit+acceptance 的 SHA 与配置一致，acceptance 绑定 audit；X5、X2 注册表含全部引用键。本地无服务器数据，未跑真数据。
+风险: B-wake 按 ±δ 分组时，同一 (起报,h) 同时出现两组的情况很少（合成 3×3 网格几乎为 0），正式可能"不可估"。按链规则处理，不改规则（STAGE_PLAN 风险 3）。
 需要你做的:
-1. 核对上面的改动与用户裁决一致。从主线 1557145 拉出 exp/I0（工作区改动随分支带过去），在 exp/I0 上把 STAGE_PLAN、DECISIONS、HANDOFF 放进同一提交并推送。主线不动，阶段结束后按规则 merge --no-ff 合回。
-2. 派给反重力 I0-0：写明定稿提交号、STAGE_PLAN §I0-0（31–45 行）的 6 项和停止条件、15 分钟预算、回执 output/i0/inventory/receipt.json（13 个字段），以及"只读、不下载、测试和封存年份只列文件名"。
-3. 回执取回后在 exp/I0 上提交，核对 13 个字段齐全，并在「Codex → Claude」写明各项的"可估 / 不可估"，交 Claude 写代码。
+1. 跑 collab_check --codex，审上述 diff，写审查文件。无阻断则在 exp/I0 提交并推送。
+2. 派反重力：在干净工作树检出该提交，执行 `bash scripts/launch_i0.sh i0smoke`。回执：$LOGS/I0/i0_<提交>/smoke_report/{SUMMARY.md,completed.json}、各模式 failed.json（如有）、i0smoke.log 末 50 行。任一模式失败即停，不重试、不改代码。冒烟重点看：binding max_abs_value_diff、unit_circle_fraction 和 offset_hours、B-wake issues/one_group、A 的 archive 计数（unknown_turbine_rows、no_start_dropped、columns）、uv 用时。服务器另核两点：HoT 包机组号是否等于 T01..T21 排序序号（不符时 binding 或 static_index 会报错停下）；告警时间与 SCADA 是否同为 naive（按 UTC）。
+3. 冒烟通过（smoke_passed）后派 `i0run`（同提交，无需再审）。SUMMARY.md 与派生数组取回后提交（.npy/.npz 不提交），交 Claude 复核。
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- I0-0 回执核验完成，交 Claude 写代码 -->
-轮次: R2/2 已结 | 阶段: I0-0 回执交接 | 分支: exp/I0 | 提交号: 本节与回执同一提交，父提交 f2f796e。
-审查结论: output/i0/inventory/receipt.json 覆盖 6 项，17 条记录均含方案列举的 13 个字段，无缺项、多余字段或重复键。3 条跨封存记录的 source 原文为「不可估（跨封存年）」。
-已直接修复: 无。
-运行信息: 反重力记录定稿 f2f796e、服务器 CPU 约 2.5 分钟。Codex 在本地核回执结构及第 6 项两个脚本、一份协议的 SHA-256，三者均匹配定稿。原始数据哈希比对采用服务器回执。
-关键数字: 六项各有 2 / 3 / 4 / 3 / 4 / 1 条记录。以下 K、P、HoT 依次指 Kelmarsh、Penmanshiel、Hill of Towie。
-
-1. GFS 原件｜开发期可估，跨封存周期不可估。B2、B1 年度文件数合计分别为 7,307、4,373。回执所列 12 个纯开发样本哈希匹配，含 u10/v10，网格覆盖 41 台机位。2023-12-31 的 06/12/18 三个周期跨年，仅列名。
-2. 机位表｜三场可估。K/P/HoT 分别有 6/14/21 台有效机组，坐标、转子直径和轮毂高度齐全。P 有 15 行空行，机组编号跳过 03，按实际 ID 对齐。
-3. SCADA 方向｜三场 V1/V2 可估，跨封存表不可估。K/P 有风向和机舱位置。HoT 的 wtc_NacelPos_mean、wtc_YawPos_mean 贯穿开发期，wtc_ActualWindDirection_mean 自 2022-04 起有记录。HoT 的方向参考为 turbine north，指北偏差可随时间变化。
-4. x50 本场通道｜三场可估。通道 2、3 是机舱位置 Ndir_sin、Ndir_cos。三场清单均显示独立风向计和偏航误差未进入 x50。
-5. 告警｜三场实时均不可估。三场均为「终态单条」，无接收、创建或修改时间，只能在纯开发文件上按 L=1 h 做固定延迟回放。回执记 P 有 1 条、HoT 有 3 条结束时间达到或超过开发截止，相关文件按方案跨年边界处理。HoT 跨年 ShutdownDuration 包不可估。
-6. X5 目标有效位｜可估。沿 run_wjb.dev_only → load_dev / dev_caches → gfs_blocks → run_x5.gfs_block 重建同延迟输入。h=1..4 对应 block[:, 20:24]，即 x50[:, -1, 40:44]。
-
-需要 Claude 做的: 按 docs/STAGE_PLAN.md 和本回执编写 scripts/i0_probe.py（A/B/C）、configs/i0_protocol.json、tests/test_i0.py、scripts/launch_i0.sh。更新 Claude 节列出待审 diff，再交 Codex 审代码。
+<!-- I0 代码 R1 按用户指定范围收口 -->
+轮次: R1/2 收口 | 阶段: I0-code | 分支: exp/I0 | 提交号: 与本节同一提交，父提交 d5d2c73。
+审查结论: 按用户指定的泄漏、封存、必崩三条红线放行 i0smoke，见 docs/review/I0code-R1-codex.md。
+已直接修复: 与本节同提交。P/HoT 告警源在打开前跳过，回放记不可估；C 校准期无覆盖时避免空分位数；缺必需对照的尾流检验记不可估；冒烟首错即停。
+运行信息: 本地回归 83 passed、2 skipped（缺 PyTorch）。服务器待用户手动启动反重力，按本次提交在干净检出执行 bash scripts/launch_i0.sh i0smoke，等待完成或首个失败。
+关键数字: 三场共 9 对名义延迟预测注册哈希一致。盘点回执中 P/HoT 分别有 1/3 条跨截止告警。R1-B4 的变长起报置换留待区间结果复核。
+回执: 取回 $LOGS/I0/i0_<提交>/i0smoke.log 末 50 行；成功时取 smoke_report/{SUMMARY.md,completed.json}，失败时取首个失败模式的 failed.json（如生成）及报错。首错即停，不重试。核对绑定误差、风向覆盖、尾流有效起报数、告警可估范围和 uv 用时。
+需要 Claude 做的: 收到冒烟回执并经 Codex 核验后跟进。以下为拟写入 AGENTS.md 的协作条文草案。
+规则草案: 开发期对同一想法在 2–3 次推敲内进入小规模模型尝试，有可运行版本即可提前试跑。运行前只阻断有证据的信息泄漏、越过封存边界和确定会崩溃的问题；可复现的小 bug 当场最小修复，其余设计选择带着判据进实验，用开发段结果决定下一步。
 需要用户决定: 无。
