@@ -1,0 +1,15 @@
+{
+  "stage": "G1K-confirm",
+  "plan_commit": "b40fae4",
+  "scope": "development train/V1/V2",
+  "arms": ["B0", "B_vec", "sector"],
+  "seeds": [2024, 2025, 2026],
+  "g1k_protocol_sha256": "ec6c0fe3a8fd0e14dc79e837a8bb4f5221faef68b647da57112f2e26a5912119",
+  "g1k_train_dir": "G1K/g1k_ee5344a/train",
+  "g1k_completed_sha256": "71a936049f2f51a85f7741d18c5e68ff3b428559944712c6ae720a12ea91da50",
+  "selection": "Per-farm and arm leaves/child from the SHA-verified G1K formal V1 selection, fixed for all seeds",
+  "maximum_reference_mae_difference": 0.005,
+  "minimum_relative_gain": 0.01,
+  "statistics": {"block_length": 8, "replicates": 2000, "seed": 2024},
+  "minutes": {"smoke": 10, "train": 90}
+}
