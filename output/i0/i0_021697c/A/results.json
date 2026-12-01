@@ -1,0 +1,115 @@
+{
+  "guard": {
+    "run_x1.paths": "refused",
+    "run_x2.load_farm": "refused",
+    "run_x5.farm_caches": "refused",
+    "load_pack(sealed_prep)": "refused"
+  },
+  "farms": {
+    "Kelmarsh": {
+      "mode": "replay",
+      "realtime": "not_estimable",
+      "mode_basis": "receipt item 5: no receive / create / modify column (receive_create_modify_columns empty) and terminal single-record logs, so real time is not estimable (plan lines 96-97)",
+      "archive": {
+        "files": 6,
+        "members": 36,
+        "rows": 315283,
+        "columns": [
+          "Code",
+          "Comment",
+          "Custom contract category",
+          "Duration",
+          "Global contract category",
+          "IEC category",
+          "Message",
+          "Service contract category",
+          "Status",
+          "Timestamp end",
+          "Timestamp start"
+        ],
+        "unknown_turbine_rows": 0,
+        "no_start_dropped": 0,
+        "after_dev_end_dropped": 0,
+        "clipped_to_dev_end": 0,
+        "end_before_start_dropped": 1,
+        "records": 315282,
+        "with_end": 53113,
+        "without_end": 262169
+      },
+      "windows": 15680,
+      "codes_seen_before_V1": 185,
+      "full": {
+        "train": 75024,
+        "V1": 7431,
+        "V2": 8249,
+        "keys": {
+          "V1": {
+            "issue": "7810d46cd81d30cb9c9666da0f70433a235c6f46b2af1d8f927dff47af9dff8c",
+            "turbines": "aea065485b99528ad273ada03c574f05c8e86dc2bb29faa252c07c5f01314823",
+            "truth": "80146c1901d66056db94585024cdde5ef8a3ac7a378505dac99750b8d8659189"
+          },
+          "V2": {
+            "issue": "2094b2ebd4ca402c48593cfca39752955bc033345ec36c07e847283ed89073a9",
+            "turbines": "23c911e507fa9eb897e73a795ff52e4a9431d833d8f6371093ae7e7e354a13e0",
+            "truth": "b123f412699802b42f1252a7e70a351b16093195f7d31b70505f337acad2f10f"
+          }
+        },
+        "train_last_label": "2020-12-31T21:00:00.000000000",
+        "V1_start": "2021-01-01",
+        "units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rules": {
+        "plan_literal": {
+          "rule": "plan_literal",
+          "records": 315282,
+          "U_E": 1.0,
+          "event_windows": 15680,
+          "event_window_share": 1.0,
+          "independent_events": 6,
+          "unseen_code_window_share": 0.019196428571428573,
+          "U_E_without_largest_event": 0.8218760161696632,
+          "required_event_window_reduction": 0.01,
+          "meets_threshold": true
+        },
+        "closed_only": {
+          "rule": "closed_only",
+          "records": 53113,
+          "U_E": 0.22070371323558705,
+          "event_windows": 4118,
+          "event_window_share": 0.2626275510204082,
+          "independent_events": 147,
+          "unseen_code_window_share": 0.07309373482272948,
+          "U_E_without_largest_event": 0.1519768527354429,
+          "required_event_window_reduction": 0.04530961375047479,
+          "meets_threshold": true
+        }
+      }
+    },
+    "Penmanshiel": {
+      "mode": "not_estimable",
+      "realtime": "not_estimable",
+      "reason": "\u56de\u6267\u7b2c 5 \u9879\u6709 1 \u6761\u7ed3\u675f\u65f6\u95f4\u8fbe\u5230\u5f00\u53d1\u622a\u6b62\u6216\u66f4\u665a\uff0c\u5c1a\u65e0\u53ef\u8986\u76d6\u8bc4\u4ef7\u671f\u7684\u7eaf\u5f00\u53d1\u544a\u8b66\u6765\u6e90",
+      "rules": {}
+    },
+    "HoT": {
+      "mode": "not_estimable",
+      "realtime": "not_estimable",
+      "reason": "\u56de\u6267\u7b2c 5 \u9879\u6709 3 \u6761\u7ed3\u675f\u65f6\u95f4\u8fbe\u5230\u5f00\u53d1\u622a\u6b62\u6216\u66f4\u665a\uff0c\u5c1a\u65e0\u53ef\u8986\u76d6\u8bc4\u4ef7\u671f\u7684\u7eaf\u5f00\u53d1\u544a\u8b66\u6765\u6e90",
+      "rules": {}
+    }
+  },
+  "gate": {
+    "basis": "plan line 100 uses the real-time U_E; real time is not estimable at all three farms (receipt item 5), so the #10 real-time cross-farm gate closes for missing visibility; both replay rules are reported only and never decide the gate",
+    "hot_realtime_not_estimable": true,
+    "realtime_gate_closed": true,
+    "reason": "missing visibility (no receive times, terminal single records), not a physical refutation"
+  },
+  "minutes": 0.3135469006335673
+}

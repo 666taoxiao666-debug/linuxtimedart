@@ -1,0 +1,1007 @@
+{
+  "statistics": {
+    "block_length": 8,
+    "replicates": 200,
+    "seed": 2024,
+    "min_issues": 20
+  },
+  "permutations": 3,
+  "guard": {
+    "run_x1.paths": "refused",
+    "run_x2.load_farm": "refused",
+    "run_x5.farm_caches": "refused",
+    "load_pack(sealed_prep)": "refused"
+  },
+  "farms": {
+    "Kelmarsh": {
+      "binding": {
+        "train": {
+          "windows": 1314,
+          "issues": 219,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.6773306533177674e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V1": {
+          "windows": 1175,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.8952573211403774e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V2": {
+          "windows": 1200,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 1.8945782320756166e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 11736,
+        "window_steps": 88536,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 5721,
+        "offsets_deg": [
+          357.23193397730284,
+          357.6178245863719,
+          0.047532197924036595,
+          356.86012018748517,
+          354.2969287571719,
+          356.02830282254206
+        ],
+        "offset_hours": [
+          699,
+          699,
+          699,
+          699,
+          699,
+          699
+        ],
+        "farm_hours": 1956,
+        "v2_issues": 200
+      },
+      "static": {
+        "n_turbines": 6,
+        "rotor_m": [
+          92.0
+        ],
+        "path": "datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_WT_static.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 53,
+            "gfs_error_deg": 59.71490482244864,
+            "persistence_error_deg": 25.09254119469709,
+            "diff_deg": 34.62236362775155,
+            "ci95_low": 25.52366481415676,
+            "ci95_high": 51.976496800344776
+          },
+          {
+            "h": 2,
+            "issues": 62,
+            "gfs_error_deg": 58.811170117944,
+            "persistence_error_deg": 39.40370740161965,
+            "diff_deg": 19.40746271632435,
+            "ci95_low": 9.281525004202312,
+            "ci95_high": 33.60991487468378
+          },
+          {
+            "h": 3,
+            "issues": 80,
+            "gfs_error_deg": 47.57299035210896,
+            "persistence_error_deg": 50.405140703470565,
+            "diff_deg": -2.8321503513616086,
+            "ci95_low": -16.930924438339225,
+            "ci95_high": 14.695340518049708
+          },
+          {
+            "h": 4,
+            "issues": 77,
+            "gfs_error_deg": 42.88935587962178,
+            "persistence_error_deg": 62.22182648795122,
+            "diff_deg": -19.33247060832942,
+            "ci95_low": -29.285577359945336,
+            "ci95_high": -6.46258094254803
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 199,
+            "gfs_error_deg": 25.107866172402893,
+            "persistence_error_deg": 13.874850707129719,
+            "diff_deg": 11.233015465273176,
+            "ci95_low": 5.552917966548508,
+            "ci95_high": 19.03862980415042
+          },
+          {
+            "h": 2,
+            "issues": 199,
+            "gfs_error_deg": 27.91578938400312,
+            "persistence_error_deg": 21.39215328882923,
+            "diff_deg": 6.523636095173883,
+            "ci95_low": 0.8612409512521833,
+            "ci95_high": 12.77233268874551
+          },
+          {
+            "h": 3,
+            "issues": 199,
+            "gfs_error_deg": 27.3641087711473,
+            "persistence_error_deg": 29.597674006385592,
+            "diff_deg": -2.2335652352382995,
+            "ci95_low": -8.321897081940522,
+            "ci95_high": 6.508945289371646
+          },
+          {
+            "h": 4,
+            "issues": 198,
+            "gfs_error_deg": 24.96623467508593,
+            "persistence_error_deg": 35.22345438104554,
+            "diff_deg": -10.257219705959622,
+            "ci95_low": -16.553908738010595,
+            "ci95_high": -3.014961970935622
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 77,
+          "gfs_error_deg": 42.88935587962178,
+          "persistence_error_deg": 62.22182648795122,
+          "diff_deg": -19.33247060832942,
+          "ci95_low": -29.285577359945336,
+          "ci95_high": -6.46258094254803
+        },
+        "status": "pass"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 917,
+              "pairs": 28,
+              "S": -56.943530028626334,
+              "issues": 67,
+              "cells": 127,
+              "one_group": 315,
+              "ci": {
+                "estimate": -56.943530028626334,
+                "ci95_low": -109.48072674643696,
+                "ci95_high": -23.53029545903597,
+                "clusters": 67,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.22388421043673,
+              "v1_nonzero_cells": 907,
+              "pairs": 28,
+              "S": 36.13762068903668,
+              "issues": 51,
+              "cells": 103,
+              "one_group": 362
+            },
+            "perm00": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 927,
+              "pairs": 28,
+              "S": 21.218569190679627,
+              "issues": 67,
+              "cells": 127,
+              "one_group": 315
+            },
+            "perm01": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 911,
+              "pairs": 28,
+              "S": -0.737429644855723,
+              "issues": 67,
+              "cells": 127,
+              "one_group": 315
+            },
+            "perm02": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 927,
+              "pairs": 28,
+              "S": -10.452429833411834,
+              "issues": 67,
+              "cells": 127,
+              "one_group": 315
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -10.452429833411834
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 1305,
+              "pairs": 28,
+              "S": -23.529577865717098,
+              "issues": 71,
+              "cells": 153,
+              "one_group": 345,
+              "ci": {
+                "estimate": -23.529577865717098,
+                "ci95_low": -33.5478559879532,
+                "ci95_high": -11.177242083568752,
+                "clusters": 71,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.22601105023599644,
+              "v1_nonzero_cells": 1244,
+              "pairs": 28,
+              "S": 12.923108998922208,
+              "issues": 44,
+              "cells": 87,
+              "one_group": 405
+            },
+            "perm00": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 1317,
+              "pairs": 28,
+              "S": 13.768203079839923,
+              "issues": 71,
+              "cells": 153,
+              "one_group": 345
+            },
+            "perm01": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 1302,
+              "pairs": 28,
+              "S": -10.393559465335887,
+              "issues": 71,
+              "cells": 153,
+              "one_group": 345
+            },
+            "perm02": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 1317,
+              "pairs": 28,
+              "S": -14.730013450033937,
+              "issues": 71,
+              "cells": 153,
+              "one_group": 345
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -14.730013450033937
+        }
+      },
+      "level": 3,
+      "stop": null,
+      "full": {
+        "train": 75024,
+        "V1": 7431,
+        "V2": 8249,
+        "keys": {
+          "V1": {
+            "issue": "7810d46cd81d30cb9c9666da0f70433a235c6f46b2af1d8f927dff47af9dff8c",
+            "turbines": "aea065485b99528ad273ada03c574f05c8e86dc2bb29faa252c07c5f01314823",
+            "truth": "80146c1901d66056db94585024cdde5ef8a3ac7a378505dac99750b8d8659189"
+          },
+          "V2": {
+            "issue": "2094b2ebd4ca402c48593cfca39752955bc033345ec36c07e847283ed89073a9",
+            "turbines": "23c911e507fa9eb897e73a795ff52e4a9431d833d8f6371093ae7e7e354a13e0",
+            "truth": "b123f412699802b42f1252a7e70a351b16093195f7d31b70505f337acad2f10f"
+          }
+        },
+        "train_last_label": "2020-12-31T21:00:00.000000000",
+        "V1_start": "2021-01-01",
+        "units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "Penmanshiel": {
+      "binding": {
+        "train": {
+          "windows": 3143,
+          "issues": 239,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 4.387723007148736e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V1": {
+          "windows": 2800,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 4.772112425222019e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V2": {
+          "windows": 2693,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.8747530606286773e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 27945,
+        "window_steps": 207264,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 5769,
+        "offsets_deg": [
+          353.23193722419023,
+          352.28642979187396,
+          350.305396204832,
+          349.4718403496817,
+          350.8514556013983,
+          352.96645654503044,
+          349.1962888812321,
+          351.87150596939426,
+          352.0198666092864,
+          350.70988758001886,
+          351.01074292664805,
+          351.64314237822225,
+          352.45784762451933,
+          354.433676353393
+        ],
+        "offset_hours": [
+          717,
+          717,
+          708,
+          717,
+          732,
+          639,
+          738,
+          738,
+          738,
+          723,
+          723,
+          723,
+          723,
+          723
+        ],
+        "farm_hours": 2007,
+        "v2_issues": 200
+      },
+      "static": {
+        "n_turbines": 14,
+        "rotor_m": [
+          82.0
+        ],
+        "path": "datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_WT_static.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 34,
+            "gfs_error_deg": 47.86619394286518,
+            "persistence_error_deg": 23.24727010218299,
+            "diff_deg": 24.618923840682193,
+            "ci95_low": 4.720207918233393,
+            "ci95_high": 37.548888483248845
+          },
+          {
+            "h": 2,
+            "issues": 42,
+            "gfs_error_deg": 42.616461942699665,
+            "persistence_error_deg": 36.0277792331734,
+            "diff_deg": 6.588682709526266,
+            "ci95_low": -8.350344417559592,
+            "ci95_high": 24.032460305139008
+          },
+          {
+            "h": 3,
+            "issues": 45,
+            "gfs_error_deg": 42.307753346801924,
+            "persistence_error_deg": 55.508702413511614,
+            "diff_deg": -13.200949066709692,
+            "ci95_low": -21.376403319562787,
+            "ci95_high": 2.323977230203401
+          },
+          {
+            "h": 4,
+            "issues": 51,
+            "gfs_error_deg": 30.969845300899422,
+            "persistence_error_deg": 58.2119037465562,
+            "diff_deg": -27.242058445656767,
+            "ci95_low": -37.918528024743104,
+            "ci95_high": -15.894000138518507
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 192,
+            "gfs_error_deg": 16.448570552267366,
+            "persistence_error_deg": 9.611809116579726,
+            "diff_deg": 6.836761435687639,
+            "ci95_low": 2.6380239628388384,
+            "ci95_high": 10.638194646522752
+          },
+          {
+            "h": 2,
+            "issues": 192,
+            "gfs_error_deg": 17.635806829808498,
+            "persistence_error_deg": 16.05647030002657,
+            "diff_deg": 1.5793365297819297,
+            "ci95_low": -2.5759256516896207,
+            "ci95_high": 6.500665691117653
+          },
+          {
+            "h": 3,
+            "issues": 192,
+            "gfs_error_deg": 18.000979957652508,
+            "persistence_error_deg": 22.048762091602125,
+            "diff_deg": -4.047782133949615,
+            "ci95_low": -7.801955712209035,
+            "ci95_high": 0.4473368021542889
+          },
+          {
+            "h": 4,
+            "issues": 188,
+            "gfs_error_deg": 16.257104433769335,
+            "persistence_error_deg": 25.79303047272786,
+            "diff_deg": -9.53592603895853,
+            "ci95_low": -12.997008450627126,
+            "ci95_high": -4.778599639182854
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 51,
+          "gfs_error_deg": 30.969845300899422,
+          "persistence_error_deg": 58.2119037465562,
+          "diff_deg": -27.242058445656767,
+          "ci95_low": -37.918528024743104,
+          "ci95_high": -15.894000138518507
+        },
+        "status": "pass"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.16399734695468526,
+              "v1_nonzero_cells": 3210,
+              "pairs": 100,
+              "S": -59.08574341241597,
+              "issues": 65,
+              "cells": 140,
+              "one_group": 390,
+              "ci": {
+                "estimate": -59.08574341241597,
+                "ci95_low": -81.54633677545961,
+                "ci95_high": -42.37260174806785,
+                "clusters": 65,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.18355748979239433,
+              "v1_nonzero_cells": 2976,
+              "pairs": 100,
+              "S": -29.85804876546531,
+              "issues": 56,
+              "cells": 113,
+              "one_group": 331
+            },
+            "perm00": {
+              "delta": 0.16399734695468526,
+              "v1_nonzero_cells": 3210,
+              "pairs": 100,
+              "S": -6.515080765771259,
+              "issues": 63,
+              "cells": 136,
+              "one_group": 390
+            },
+            "perm01": {
+              "delta": 0.16399734695468526,
+              "v1_nonzero_cells": 3210,
+              "pairs": 100,
+              "S": -14.642344166787588,
+              "issues": 65,
+              "cells": 140,
+              "one_group": 391
+            },
+            "perm02": {
+              "delta": 0.16399734695468526,
+              "v1_nonzero_cells": 3210,
+              "pairs": 100,
+              "S": 16.120809158323674,
+              "issues": 63,
+              "cells": 136,
+              "one_group": 384
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -29.85804876546531
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 3708,
+              "pairs": 100,
+              "S": -26.34090688663649,
+              "issues": 75,
+              "cells": 200,
+              "one_group": 393,
+              "ci": {
+                "estimate": -26.34090688663649,
+                "ci95_low": -42.97480156223981,
+                "ci95_high": -8.466614056305335,
+                "clusters": 75,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.17960728424759892,
+              "v1_nonzero_cells": 3334,
+              "pairs": 100,
+              "S": -7.826206155085653,
+              "issues": 57,
+              "cells": 146,
+              "one_group": 365
+            },
+            "perm00": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 3708,
+              "pairs": 100,
+              "S": -11.43209642203096,
+              "issues": 74,
+              "cells": 196,
+              "one_group": 394
+            },
+            "perm01": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 3708,
+              "pairs": 100,
+              "S": -13.285663297315107,
+              "issues": 75,
+              "cells": 201,
+              "one_group": 394
+            },
+            "perm02": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 3708,
+              "pairs": 100,
+              "S": 15.393097507798918,
+              "issues": 73,
+              "cells": 193,
+              "one_group": 396
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -13.285663297315107
+        }
+      },
+      "level": 3,
+      "stop": null,
+      "full": {
+        "train": 64771,
+        "V1": 19413,
+        "V2": 16176,
+        "keys": {
+          "V1": {
+            "issue": "c37bbde3aec2de949d3b4a02bbc7a97d74077bb0e2f89f1002e1f5bfaec8f739",
+            "turbines": "dc224f87eb3dc2de2ebb4a3f52cea570125e50979cb6d73a7006a26fecb41619",
+            "truth": "e02de90c967167ff4f685842033d690bd701ad7d5c41bb6ded886b63b3c375e0"
+          },
+          "V2": {
+            "issue": "4c235a58761df138e051c10a3f0f853c1d4faa3f138ed94e00b2de698d40d993",
+            "turbines": "56304f1aacef759b99ceee899e9a1d5ff998fb6e2fbacc8fc927b14e9a1634ca",
+            "truth": "30ca0c85b4efa19ae4c03f7d233ce228f8f76426d629bb84190eac5a2fc1704a"
+          }
+        },
+        "train_last_label": "2019-12-31T21:00:00.000000000",
+        "V1_start": "2020-01-01",
+        "units": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "HoT": {
+      "binding": {
+        "train": {
+          "windows": 4645,
+          "issues": 686,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 2.3216243949519821e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V1": {
+          "windows": 1372,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 2.815910620235229e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V2": {
+          "windows": 1373,
+          "issues": 200,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.165596353937872e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 23892,
+        "window_steps": 177360,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 3151,
+        "offsets_deg": [
+          25.94786345247411,
+          351.36681111815204,
+          4.684608288638229,
+          12.512751135855956,
+          349.25088598956796,
+          11.638119438481725,
+          18.769048062313704,
+          5.944323890766049,
+          347.43951106655163,
+          24.270288462361993,
+          27.7312334871165,
+          357.21541220560243,
+          3.702824791779011,
+          16.636410651740533,
+          19.142618373054255,
+          8.955564644627396,
+          16.609863021898185,
+          2.8422657935783624,
+          13.657357135575364,
+          4.63791832704576,
+          358.47035460330727
+        ],
+        "offset_hours": [
+          726,
+          717,
+          723,
+          720,
+          726,
+          729,
+          642,
+          696,
+          717,
+          726,
+          705,
+          732,
+          720,
+          726,
+          729,
+          726,
+          717,
+          720,
+          678,
+          720,
+          732
+        ],
+        "farm_hours": 1151,
+        "v2_issues": 200
+      },
+      "static": {
+        "n_turbines": 21,
+        "rotor_m": [
+          82.0
+        ],
+        "path": "datasets/external_validation/sealed/hill_of_towie/Hill_of_Towie_turbine_metadata.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 24,
+            "gfs_error_deg": 30.909229657179722,
+            "persistence_error_deg": 12.818749298228838,
+            "diff_deg": 18.090480358950884,
+            "ci95_low": -0.8244922626315271,
+            "ci95_high": 26.040096392911774
+          },
+          {
+            "h": 2,
+            "issues": 40,
+            "gfs_error_deg": 25.156098107826455,
+            "persistence_error_deg": 24.2613678246434,
+            "diff_deg": 0.8947302831830527,
+            "ci95_low": -17.194436121269288,
+            "ci95_high": 13.75649831142429
+          },
+          {
+            "h": 3,
+            "issues": 51,
+            "gfs_error_deg": 23.24797157810109,
+            "persistence_error_deg": 30.016567951152187,
+            "diff_deg": -6.768596373051101,
+            "ci95_low": -26.212394118565925,
+            "ci95_high": 7.225423179715807
+          },
+          {
+            "h": 4,
+            "issues": 69,
+            "gfs_error_deg": 22.432547167159942,
+            "persistence_error_deg": 33.941136516511435,
+            "diff_deg": -11.508589349351483,
+            "ci95_low": -28.43061952155961,
+            "ci95_high": 4.205454948289178
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 198,
+            "gfs_error_deg": 12.8899235962573,
+            "persistence_error_deg": 7.583195129966404,
+            "diff_deg": 5.306728466290897,
+            "ci95_low": 2.654968168767541,
+            "ci95_high": 8.521212480623763
+          },
+          {
+            "h": 2,
+            "issues": 197,
+            "gfs_error_deg": 13.23245224493022,
+            "persistence_error_deg": 12.69000558209435,
+            "diff_deg": 0.5424466628358684,
+            "ci95_low": -3.3445895773864756,
+            "ci95_high": 4.978311493746501
+          },
+          {
+            "h": 3,
+            "issues": 196,
+            "gfs_error_deg": 13.584514020305019,
+            "persistence_error_deg": 17.055455190110614,
+            "diff_deg": -3.4709411698055987,
+            "ci95_low": -8.206733584495746,
+            "ci95_high": 1.5772493627089508
+          },
+          {
+            "h": 4,
+            "issues": 195,
+            "gfs_error_deg": 14.387992735685442,
+            "persistence_error_deg": 21.073050473438627,
+            "diff_deg": -6.685057737753182,
+            "ci95_low": -13.068423682817793,
+            "ci95_high": -0.22904218074486715
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 69,
+          "gfs_error_deg": 22.432547167159942,
+          "persistence_error_deg": 33.941136516511435,
+          "diff_deg": -11.508589349351483,
+          "ci95_low": -28.43061952155961,
+          "ci95_high": 4.205454948289178
+        },
+        "status": "not_detected"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 1348,
+              "pairs": 110,
+              "S": -55.32986968441531,
+              "issues": 82,
+              "cells": 178,
+              "one_group": 275,
+              "ci": {
+                "estimate": -55.32986968441531,
+                "ci95_low": -94.25803861300045,
+                "ci95_high": -8.77921572283837,
+                "clusters": 82,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.15892408483991208,
+              "v1_nonzero_cells": 1493,
+              "pairs": 110,
+              "S": 62.668790794457976,
+              "issues": 44,
+              "cells": 92,
+              "one_group": 314
+            },
+            "perm00": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 1311,
+              "pairs": 110,
+              "S": 23.18414958799203,
+              "issues": 59,
+              "cells": 130,
+              "one_group": 313
+            },
+            "perm01": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 1330,
+              "pairs": 110,
+              "S": 1.9405726945188078,
+              "issues": 84,
+              "cells": 176,
+              "one_group": 289
+            },
+            "perm02": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 1344,
+              "pairs": 110,
+              "S": -34.755375838295706,
+              "issues": 68,
+              "cells": 145,
+              "one_group": 340
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -34.755375838295706
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.15892408483991208,
+              "v1_nonzero_cells": 1778,
+              "pairs": 110,
+              "S": -51.25486721398402,
+              "issues": 93,
+              "cells": 222,
+              "one_group": 316,
+              "ci": {
+                "estimate": -51.25486721398402,
+                "ci95_low": -82.21568613151783,
+                "ci95_high": -3.918807254606298,
+                "clusters": 93,
+                "block_length": 8,
+                "replicates": 200,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.1473740479632055,
+              "v1_nonzero_cells": 1963,
+              "pairs": 110,
+              "S": 44.853678940211445,
+              "issues": 64,
+              "cells": 162,
+              "one_group": 355
+            },
+            "perm00": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 1687,
+              "pairs": 110,
+              "S": 13.93540388687935,
+              "issues": 69,
+              "cells": 175,
+              "one_group": 350
+            },
+            "perm01": {
+              "delta": 0.15892408483991208,
+              "v1_nonzero_cells": 1755,
+              "pairs": 110,
+              "S": 11.771757639583564,
+              "issues": 96,
+              "cells": 228,
+              "one_group": 306
+            },
+            "perm02": {
+              "delta": 0.1473740479632055,
+              "v1_nonzero_cells": 1755,
+              "pairs": 110,
+              "S": -1.4314617501253342,
+              "issues": 81,
+              "cells": 189,
+              "one_group": 400
+            }
+          },
+          "status": "pass",
+          "finite_controls": 4,
+          "control_min": -1.4314617501253342
+        }
+      },
+      "level": 0,
+      "stop": "not_detected",
+      "full": {
+        "train": 420475,
+        "V1": 14932,
+        "V2": 15103,
+        "keys": {
+          "V1": {
+            "issue": "e7834f4ff0d2b131889cbf087b7f80cda015e6cb77546620f09dd396b09ddf7c",
+            "turbines": "28f82c1bb092c68f6f55abf3783bcc92fc3eec486c742159e1ee5e4d192cd165",
+            "truth": "3b153e420644e1e411d9ca4e2dcbaa7a11dee7ec04594b5e44e70b8cbbed3001"
+          },
+          "V2": {
+            "issue": "33bea1175a8cffe82ff05c5887c3d3768e81be7c7a06030987a47d13c804d04e",
+            "turbines": "296e38519c54cae3bcf74f0114cc6d810e544c2d928608f3153207901fcfebe6",
+            "truth": "999c45e30334ce4764417018432246a5dee518a199bff63374062f3431f34db5"
+          }
+        },
+        "train_last_label": "2023-06-30T23:00:00.000000000",
+        "V1_start": "2023-07-01",
+        "units": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    }
+  },
+  "conclusion": {
+    "k": 3,
+    "arms": [
+      "B0",
+      "B_vec",
+      "empirical_sector",
+      "explicit_geometry",
+      "rot90_negative_control"
+    ],
+    "levels": {
+      "Kelmarsh": {
+        "level": 3,
+        "stop": null
+      },
+      "Penmanshiel": {
+        "level": 3,
+        "stop": null
+      },
+      "HoT": {
+        "level": 0,
+        "stop": "not_detected"
+      }
+    },
+    "valid_negative": false,
+    "text": "k = 3"
+  },
+  "minutes": 0.3917534335477588
+}

@@ -7,36 +7,32 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-29 第 123 次（I0 方案按 R1 审查修订，交 R2 复审） -->
-轮次: R2/2 | 阶段: I0 | 分支: codex/self-evolving-wiki（方案在主线；代码与运行另拉 exp/I0） | 基线提交: 5708fc9
-请求: 审方案（I0 R2/2 复审）
-待审范围: git diff 5708fc9 -- docs/STAGE_PLAN.md docs/review/DECISIONS.md
-允许改动: docs/review/I0-R2-codex.md, HANDOFF.md, output/i0/inventory/**（反重力回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md（保持现状，不提交）
-审查文件: docs/review/I0-R2-codex.md
-本轮决议: R1-B1 至 R1-B5 采纳 5 条，R1-S1 采纳，反驳 0、暂缓 0。见 DECISIONS「阶段 I0」R1 决议表。修法都不改阈值、不加臂、不换数据年份。
-
-改动位置（docs/STAGE_PLAN.md 修订后行号）:
-- R1-B1：§I0-0（31–46 行）。先引用已有开发段统计清单，没有的只对点名的列全量扫描（只出计数、缺测数和时间范围），都没有写"不可估"；跨封存年的文件不扫描；回执字段固定为 12 个。
-- R1-B2：§I0-A（95–98 行）。按"t 之前收到的开始、清除、修订消息"重建状态；没有接收或创建时间的场，做"开始和清除都延迟 1 h"的回放，结果单列。
-- R1-B3：§I0-B（56–58 行）。按符号分组，±δ 取 V1 非零 |Δexp| 的中位数，等号归入组内；缺组的格子跳过并计数；写明 S 的平均顺序。
-- R1-B4：共同设置 26–27 行、§I0-B 结论映射 62–71 行。逐场按链级合取后数场数；补上不可估的场就能达到下一级时写"不可估"；CI 跨零写"未检出"。
-- R1-B5：§I0-C（76–80 行）。对四条零训练规则逐条配对比较，全部通过、至少两场才晋级；LUG_d 只报告，胜不过时结论收窄。
-- R1-S1：§I0-C 85 行写明 D 的两个模型和延迟；92 行点路由和区间分别定去留。
-- 另：9 行标题改为 R2；142–145 行"下一步"改为 R2 去向。总长 145/150 行。
+<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 127 次（I0 正式结果复核完成） -->
+轮次: R1/2 | 阶段: I0-result | 分支: exp/I0 | 基线提交: 4aea78b（运行提交 021697c）
+请求: 复核结果（Claude 已复核完毕；请提交本节和决议，合回主线等用户同意）
+待审范围: git diff 4aea78b -- docs/review/DECISIONS.md HANDOFF.md
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（均保持现状，不提交）
+审查文件: 无（结果复核，逐项决议见 DECISIONS.md「阶段 I0-result」Q1–Q7）
+本轮决议: 7 项。采纳 6 项（Q1–Q5、Q7），暂缓 1 项（Q6）；R1-B4 按判据关闭。
+- 核对：26 个 npz 的 SHA 和 5 个 launch 的提交、协议、脚本 SHA 全部一致。我用自己的脚本独立复算 B-dir、B-wake（δ、S、起报数、格数）、C 点路由配对差和端点、A 两种 U_E，均与回执一致。
+- G-1：k = 3。K、P 走完整链（链级 3）；HoT 停在方向门槛（h=4 为 −5.57°，CI 跨零）。真 S 均低于全部 21 个对照。读数边界：GFS 方向在 h=1 比持续法差约 23–36°，h=4 才占优，所以下一阶段 B_vec 保留持续法、再加 GFS。
+- G-2：点路由和区间均为 0/3。路由只胜过 LUG_d6@d，输给 LUG_mix@d 15–18 kW。区间改善 0.27–0.59%，远低于 2%；置换比为负，不触发 R1-B4 重算。按方案第 92 行收进信息价值论文，作为回退与诊断。
+- A：实时门槛因缺可见性关闭。plan_literal 退化：83% 的记录是没有结束时间和 Duration 的瞬时消息，U_E 恒为 1，不引用。closed_only 的 U_E 为 22.07%，事件窗误差约为平均的 0.84 倍。只报告。
+- K 多出 460 行 = 带结束时间 +368 + 无结束时间 +92。A 没有读入表头或杂行；盘点读法未归档，无法复现。结论不受影响，暂缓到 #10 重启时再做只读对账。
+- 021697c 的「-」结束时间修复：事后复核通过。
 需要你做的:
-1. 只审上面列出的段落（按防死锁第 7 条），结论写入 docs/review/I0-R2-codex.md，并与 STAGE_PLAN、DECISIONS、HANDOFF 放在主线同一提交。
-2. 没有阻断：把 STAGE_PLAN「I0-0 服务器只读盘点」原样交反重力执行，回执放 output/i0/inventory/receipt.json，再交回 Claude 写代码。
-3. 仍有阻断：这是第 2 轮，不再进入第 3 轮，写进「需要用户决定」交用户裁决。
-需要用户决定: 无
+1. 跑 collab_check --codex，在 exp/I0 提交本节与 DECISIONS.md 并推送。不跑新运行。
+2. 用户同意后，按 AGENTS.md 把 exp/I0 用 git merge --no-ff 合入 codex/self-evolving-wiki 并推送（不 force）。
+需要用户决定:
+1. 是否把 exp/I0 合回主线（I0 结论：G-1 k=3；G-2 不晋级；#10 实时门槛关闭）。
+2. 是否进入 G-1 k=3 小规模模型阶段。臂：B0、B_vec、经验扇区、显式几何、旋转 90° 负对照；主终点沿用 STAGE_PLAN 第 65 行。由 Claude 起草新 STAGE_PLAN，按快跑规则一轮审完就跑。
 
 ## Codex → Claude
-<!-- 第 123 次，I0 方案 R2/2 复审收口 -->
-轮次: R2/2 | 阶段: I0 | 分支: codex/self-evolving-wiki | 提交号: 与 I0-R2-codex.md 同一提交，父提交 5708fc9。
-审查结论: 2 条阻断、1 条建议，见 docs/review/I0-R2-codex.md。两轮已满，交用户裁决。
+<!-- 第 127 次，I0 结果复核收口，交 Claude 起草 G-1 小规模模型方案 -->
+轮次: R1/2 收口 | 阶段: I0-result | 分支: exp/I0 | 提交号: 本节与 Q1–Q7 同一提交，父提交 4aea78b；运行提交 021697c。
+审查结论: 已核对 docs/review/DECISIONS.md「阶段 I0-result」Q1–Q7。采纳 6 项，Q6 暂缓至 #10 重启时对账。用户已同意以 merge --no-ff 合回 codex/self-evolving-wiki 并进入 G-1 k=3 小规模模型阶段。
 已直接修复: 无。
-运行信息: 本地运行 python tools/collab_check.py --codex 并验证构造反例。I0-0 待裁决，尚未派单，无服务器回执。
-关键数字: R1-B1、B3、B5 关闭，S1 落实。R1-B2、B4 各余 1 个反例。回执实际列出 13 个字段。
-需要 Claude 做的: 用户裁决后按裁决更新 docs/STAGE_PLAN.md 的 I0-A、I0-B 对应条款及 docs/review/DECISIONS.md。
-需要用户决定:
-1. R2-B1：是否在 99% 门槛外要求有可追溯的逐消息可见时间，缺该证据的场标「实时不可估」并转固定延迟回放？
-2. R2-B2：是否优先判「不可估」，仅在通过场数加不可估场数仍少于 2 时，才在 k = 0 记有效负结果？
+运行信息: 复核依据为 output/i0/i0_021697c/ 的正式回执和本地 26 个派生数组；数据、脚本及协议身份核对见决议表。
+关键数字: K/P 链级 3，HoT 链级 0；G-2 点路由与区间均 0/3；告警实时门槛关闭。
+需要 Claude 做的: 在合并后的主线上按 Q1、Q2 起草 docs/STAGE_PLAN.md，列出 B0、B_vec、经验扇区、显式几何、旋转 90° 负对照。B_vec 保留持续法并加入 GFS 方向；主终点沿用全窗单机 MAE 相对最强非几何臂改善 ≥1%（至少两场），且预先指定的合并配对区间下界 >0。更新 Claude 节后交 Codex 审方案。
+需要用户决定: 无。
