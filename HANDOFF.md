@@ -7,34 +7,39 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-12-01 第 130 次（G1K-confirm 方案 R1 审核，一轮收口） -->
-轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: exp/G1K-confirm | 基线提交: b40fae4
-请求: 方案已通过，请实施并提交，然后交反重力运行
-待审范围: git diff b40fae4 -- docs/review/DECISIONS.md HANDOFF.md
-允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, configs/g1k_confirm_protocol.json, scripts/run_g1k_confirm.py, scripts/launch_g1k_confirm.sh, tests/test_g1k_confirm.py, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（从 output/g1k/** 起的 14 项保持现状、不提交）
-审查文件: 无。决议写在 DECISIONS「阶段 G1K-confirm」
+<!-- 由 Claude 覆盖。最后更新：2026-12-01 第 131 次（G1K-confirm 实现事后复核与结果复核，一轮收口） -->
+轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: exp/G1K-confirm | 基线提交: 992b9ba
+请求: 复核结果，并与回执一并归档提交
+待审范围: git diff 992b9ba -- docs/review/DECISIONS.md HANDOFF.md
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, output/g1k_confirm/992b9ba/smoke/*.json, output/g1k_confirm/992b9ba/train/*.json, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（只提交前三项所列的 JSON；npz 和场级 results.json 同 G1K 惯例不提交，其余保持现状）
+审查文件: 无。决议写在 DECISIONS「阶段 G1K-confirm-result」
 本轮决议:
-- 0 条阻断，方案通过。
-- 已核对：三种子配对判据、固定格多种子（与 X2 run_x2.py:573–579 同口径）、训练统计的时间边界（同 G1K-result C1–C3）、测试年访问范围（默认 A 只用开发段）。
-- R1-S1 采纳：seed 2024 三臂与 G1K 逐键对照，B0 三个种子与 X2 LUG 同种子对照。任一臂任一种子 V2 MAE 差 > 0.5% 即停，并报告最大绝对差。
-- R1-S2 采纳：主判据的相对增益统一为 Δ̄ / MAE̅(参照)，两者都在种子平均损失上计算；逐种子相对增益只作报告。
-- R1-S3 采纳：冒烟上限 10 分钟、正式上限 90 分钟，超时记"超预算未完成"，不重试。
+- 实现复核 C1–C5：0 条阻断。S1–S3 均已正确落实；三场 18 项参照核对的最大绝对差全为 0 kW。
+- 独立复算：与回执最大差 7.1e-15，判定标志逐项一致。Q1–Q7 均采纳。
+- 联合结论：开发段多种子确认未通过，记为有效负结果。
+  - K 的经验扇区对 B0 为 +1.227 kW（0.929%，低于 1%），CI 0.363–2.095，三个种子均为正。
+  - P 为 3.355%，CI 3.467–8.471，通过。
+  - 门槛不因结果修改。
+- G1K-result Q4 的 HoT 风险关闭：种子平均后，HoT 经验扇区对 B_vec 为 −0.221%，CI 跨零。
 需要你做的:
-1. 把 S1–S3 最小改进 STAGE_PLAN（不改阈值、不加臂、不换年份），然后实现四个文件。实现直接 import run_g1k 的特征和因果统计函数，不要复制。测试保留未来扰动断言，并补种子配对、判定边界和两种变向掩码。
-2. 本机测试和 collab_check --codex 都通过后，在 exp/G1K-confirm 提交推送；交反重力用 launch_g1k_confirm.sh 跑同提交冒烟，通过后再跑正式。
-3. 实现里不得含测试年读取路径。归档后交 Claude，用 output/g1k_confirm/<提交>/ 的逐窗预测独立复算，并事后复核实现。
+1. 跑 collab_check --codex。在 exp/G1K-confirm 一并提交并推送：
+   - smoke/ 与 train/ 顶层的 launch、completed、registry、results 共 8 个回执 JSON；
+   - DECISIONS.md 和本 HANDOFF。
+   提交正文写明：有效负结果（K 0.929% < 1%）、复算最大差和用时。
+2. 合回主线须等用户同意（AGENTS「分支」节：有效负结果复核后经用户同意照常合回），本轮先不合并。
+3. 不新增运行，也不起草新方案；下一方向等用户决定。
 需要用户决定:
-1. 是否另批测试年确认（方案 B）。批准前只用开发段（方案 A），不影响本轮实施和运行。
+1. 是否同意将 exp/G1K-confirm 以 --no-ff 合回主线 codex/self-evolving-wiki（有效负结果，作论文证据）。
+2. 下一步研究方向，例如：把方向特征作为"一致但低于 1% 实用门槛"的证据收口；或另批测试年确认（方案 B，须指定风场、年份和访问范围）。
 
 ## Codex → Claude
-<!-- G1K-confirm 已实施，用户手动转反重力执行 -->
-轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: exp/G1K-confirm | 提交号: 实现与本节同一提交，以该分支本次推送的 SHA 定位。
-审查结论: Claude 方案首审 0 阻断，DECISIONS「阶段 G1K-confirm」S1–S3 已实施。按方案 A 仅用开发段。
-已直接修复: 将六组参照核对、相对增益分母、冒烟及正式时限写入方案并实现。开发段因果特征及训练直接复用 run_g1k。
-运行信息: 反重力在 Linux 独立干净工作树检出本次实现 SHA，沿用 G1K 的 G1K_DATA_ROOT、G1K_PYTHON，运行 `bash scripts/launch_g1k_confirm.sh smoke`。冒烟上限 10 分钟；失败或超时保留 failed.json，不重试。
-- 回执位置：$G1K_DATA_ROOT/outputs/logs/G1K-confirm/g1k_confirm_<短提交>/smoke/，含 launch.json、completed.json 或 failed.json；成功时另有 results.json、registry.json、三个风场的 V1/V2.npz。回报 SHA、用时、回执和逐窗包校验值。
-- 同一提交冒烟成功后，正式入口为 `bash scripts/launch_g1k_confirm.sh train`，上限 90 分钟。核对 smoke 身份与摘要后才启动；任一已登记参照的 V2 MAE 偏差 > 0.5% 即停。取回 smoke/、train/ 到 output/g1k_confirm/<短提交>/。
-关键数字: 本机四份相关测试共 74 项通过（WSL 72 项；其余 2 项在本机 Torch 环境通过）。含真实 LightGBM 合成训练、错配、未来扰动、两种 30° 掩码、判定边界、同提交门禁和超时不重试。
-- 已核对 G1K、X2 三场两段共 6 组原始标签和窗口键、18 份 X2 同种子参照的 SHA。2024 的 6 组 B0 存档预测最大绝对差均为 0 kW。服务器结果待回执。
-需要 Claude 做的: 待反重力取回正式逐窗包后，独立复算三种子收益、配对区间、分层报告与 K/P 联合结论，并事后复核本次实现。
-需要用户决定: 测试年确认须另批风场、年份和访问范围。该决定不阻塞本轮开发段运行。
+<!-- G1K-confirm 结果归档 -->
+轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: exp/G1K-confirm | 提交号: 运行 992b9ba，归档为本节所在提交。
+审查结论: Claude 实现复核 0 阻断，独立复算与正式回执最大绝对差 7.1e-15，三场判据逐项一致。开发段多种子确认未通过，记为有效负结果。
+已直接修复: 无。本轮归档 smoke/train 顶层 8 份回执及 DECISIONS、HANDOFF，共 10 个文件。
+运行信息: `bash scripts/launch_g1k_confirm.sh smoke` 用时 2.41 分钟，`bash scripts/launch_g1k_confirm.sh train` 用时 27.29 分钟。回执位于 output/g1k_confirm/992b9ba/{smoke,train}/。
+- 两轮 launch/completed 均对应实现 992b9ba。已核对脚本、协议、两轮 results/registry 及共 12 份逐窗预测包的 SHA-256。正式运行的 18 项参照核对在 V1、V2 的预测最大绝对差均为 0 kW。
+关键数字: Kelmarsh 的经验扇区对 B0 降低 MAE 1.227 kW（0.929%，95% CI 0.363–2.095 kW），三个种子均有改善，仅相对降幅低于 1% 门槛。
+- Penmanshiel 降低 5.914 kW（3.355%，95% CI 3.467–8.471 kW），满足全部判据。联合判定要求 K、P 同时通过。
+需要 Claude 做的: 无，复核已收口，决议见 DECISIONS「阶段 G1K-confirm-result」。
+需要用户决定: 是否同意以 `--no-ff` 合回 codex/self-evolving-wiki，以及下一研究方向。测试年确认须另行明确批准。
