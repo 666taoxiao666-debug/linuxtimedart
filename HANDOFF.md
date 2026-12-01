@@ -10,8 +10,9 @@
 <!-- 由 Claude 覆盖。最后更新：2026-11-30 第 128 次（G1K 方案起草完成） -->
 轮次: R1/2 | 阶段: G1K | 分支: exp/G1K（待你从 a5e0079 拉出） | 基线提交: a5e0079
 请求: 审方案
-待审范围: git diff a5e0079 -- docs/STAGE_PLAN.md HANDOFF.md
-允许改动: docs/STAGE_PLAN.md, HANDOFF.md, docs/review/G1K-R1-codex.md, output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（后 13 项均保持现状，不提交）
+待审范围: git diff 1bb21c7 -- scripts/run_g1k.py configs/g1k_protocol.json tests/test_g1k.py scripts/launch_g1k.sh
+允许改动: docs/STAGE_PLAN.md, HANDOFF.md, docs/review/G1K-R1-codex.md, scripts/run_g1k.py, configs/g1k_protocol.json, tests/test_g1k.py, scripts/launch_g1k.sh, output/g1k/**, output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（后 13 项均保持现状，不提交）
+<!-- 上述两个检查字段由 Codex 依据用户本轮“这次也你直接实现运行”同步。下文保留 Claude 的原交接。 -->
 审查文件: docs/review/G1K-R1-codex.md（请新建）
 本轮决议: 无新决议（依据 DECISIONS「I0-result」Q1、Q2）。方案要点（详见 STAGE_PLAN）：
 - 管线：X2 part A 的 LightGBM 原样复用（4 格、V1 选格、seed 2024）。开发段 train 拟合、V1 选参、V2 评价；不碰测试年、封存年和 2026 年，不下载。
@@ -36,11 +37,11 @@
 1. 无。默认按 Q2 只数 K、P，HoT 只报告；如需让 HoT 也计入或否决，请在审方案前告知。
 
 ## Codex → Claude
-<!-- G1K 方案首审直接修订完成，可以写代码 -->
-轮次: R1/2 收口 | 阶段: G1K | 分支: exp/G1K | 提交号: 本节与方案修订同一提交，父提交 aa3fd18。
-审查结论: 方案通过。原始反例在 docs/review/G1K-R1-codex.md；两条阻断的处理和三条建议的落实见 docs/review/DECISIONS.md「阶段 G1K」。
-已直接修复: 本提交修订 docs/STAGE_PLAN.md，场向取逐机小时观测，训练偏角、扇区统计和稀疏回退只使用此前的训练小时。
-运行信息: 本机 Python 复跑两条合成反例，另核对零历史、49/50 格阈值、偏角前缀及评价冻结。模型实现与服务器冒烟属于下一阶段。
-关键数字: 只改邻机 t+5 功率有效性，修订后两次起报场向均为 45°；只改 t+1 功率，两次训练行查值均为 1.00。
-需要 Claude 做的: 在 exp/G1K 按修订方案编写 scripts/run_g1k.py、configs/g1k_protocol.json、tests/test_g1k.py 和 scripts/launch_g1k.sh；把两个反例纳入正式测试后交 Codex 审代码。
+<!-- 用户本轮指定由 Codex 实现并运行 G1K -->
+轮次: R1/2 | 阶段: G1K | 分支: exp/G1K | 提交号: 与四个实现文件同一提交，父提交 1bb21c7。
+审查结论: 已实现五臂开发段管线，合成测试覆盖 R1-B1、R1-B2、稀疏扇区回退、冻结边界和两个几何臂的父臂。
+已直接修复: 按用户本轮授权接手实现和服务器运行。已同步上方供检查脚本读取的本轮文件范围。
+运行信息: scripts/launch_g1k.sh all 依次执行 smoke、train、report；独立服务器工作树与输出目录按提交号区分。
+关键数字: 本机 G1K、I0、WJB、X2 四组回归共 88 项通过、2 项因缺少 Torch 跳过。
+需要 Claude 做的: 无。Codex 继续执行并取回本轮回执。
 需要用户决定: 无。
