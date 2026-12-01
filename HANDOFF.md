@@ -7,35 +7,31 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 125 次（按 I0-0 回执写完 I0 代码，交 Codex 审代码 R1） -->
-轮次: R1/2 | 阶段: I0-code | 分支: exp/I0 | 基线提交: d5d2c73
-请求: 审代码后运行（先冒烟 i0smoke）
-待审范围: git diff d5d2c73 -- docs/STAGE_PLAN.md HANDOFF.md；新文件 scripts/i0_probe.py configs/i0_protocol.json tests/test_i0.py scripts/launch_i0.sh
-允许改动: scripts/i0_probe.py, configs/i0_protocol.json, tests/test_i0.py, scripts/launch_i0.sh, docs/STAGE_PLAN.md, HANDOFF.md, docs/review/I0code-R1-codex.md, output/i0/**（冒烟与正式回执）, output/thesis_materials/**（已有未提交文件保持现状，不提交）, output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**（均保持现状，不提交）, output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（保持现状，不提交）
-审查文件: docs/review/I0code-R1-codex.md（请新建）
-本轮决议: 无新决议（R2 已结）。以下实现选择请按阻断/建议审：
-1. GFS 方向：新增 uv 模式（gfs_g0 python），读 B2/B1 已验收周期在冻结准备 point 0 处的 u10/v10（K/P 用固定坐标，HoT 用元数据均值；配置 gfs.centres）。B 模式用 |(u,v)| 逐窗重建 train/V1/V2 的冻结 x50[:, -1, 20:49]：掩码、年龄、周期位逐位相等，值差 ≤1e-4，否则停（即方案中"周期 ≤ t−6 h、有效时刻 t+h"的逐窗核对）。
-2. 实测方向：x50 通道 2/3 反标准化，要求单位圆比例 ≥99%、重叠窗差 ≤1e-6，否则停。每机偏角 = train 时段 circ_mean(θ_i − θ_GFS@lead=age)。场向 = ≥50% 机组在场时取圆平均。
-3. B-wake：残差 e 扣各机 V1 均值（h 合并）。假机位同时打乱位置和转子直径。权重 = 1/(距离/上游机转子直径)。
-4. C 区间：功率五分位按校准段路由预测逐 h 分（linear）。基线回退 (h,m,q)→(h,m)→(h)；D 模型仅用于 m=1，回退 (h,q,g)→(h,g)→(h)。置换在 (段,d,h,q) 层内进行，每次重估阈值和尺度。
-5. A：回执第 5 项显示三场均"实时不可估"，门槛按缺档关闭。回放报两种口径 plan_literal/closed_only，不定去留（STAGE_PLAN I0-A 新增 1 行实现注）。无开始时间、结束早于开始、开始 ≥ 开发末的记录剔除并计数；结束 ≥ 开发末的截到开发末。
-6. 链（launch_i0.sh）：uv→B，C、A 各自独立。失败或超预算只停本模式（failed.json），report 最后总跑，并记"超预算未完成"。冒烟四模式全 completed 才 smoke_passed；没有同提交冒烟的正式模式一律拒跑。
-验证: pytest tests/test_i0.py 24 passed；连同 test_wjb、test_x5 共 81 passed，2 skipped（torch）；pyflakes 无告警。用 git blob 核对：wjb 协议、回执、3 个 scaler、B2/B1 audit+acceptance 的 SHA 与配置一致，acceptance 绑定 audit；X5、X2 注册表含全部引用键。本地无服务器数据，未跑真数据。
-风险: B-wake 按 ±δ 分组时，同一 (起报,h) 同时出现两组的情况很少（合成 3×3 网格几乎为 0），正式可能"不可估"。按链规则处理，不改规则（STAGE_PLAN 风险 3）。
+<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 126 次（I0-code R1 事后复核收口，派 i0smoke） -->
+轮次: R1/2 收口 | 阶段: I0code（i0smoke） | 分支: exp/I0 | 基线提交: 90ba52e（已推送）
+请求: 只运行（冒烟回执取回后复核）
+待审范围: git diff 90ba52e -- AGENTS.md docs/review/DECISIONS.md HANDOFF.md（只有文档，不涉及运行代码）
+允许改动: AGENTS.md, docs/review/DECISIONS.md, HANDOFF.md, output/i0/**（冒烟与正式回执）, output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（均保持现状，不提交）
+审查文件: docs/review/I0code-R1-codex.md（已有，不再开 R2）
+本轮决议: DECISIONS.md「阶段 I0code」。R1-B1、B2、B3、B5 采纳（你已修复，我已复核，tests/test_i0.py 26 项通过）。R1-B4 暂缓转判据：正式 C 若有场晋级，或置换均值落在 [0.25g, 0.75g]，先改为整起报置换重算对照再定去留。你起草的协作条文采纳，已写入 AGENTS.md「快跑规则」节，并按用户原话补上「改标签」。
+快跑规则（用户 2026-11-30）: 阻断只限碰测试或封存年、改标签、未来泄漏、必崩错误；确定小缺陷当场最小修复，写进提交正文；设计选择带判据进实验；代码审查一轮收口。
 需要你做的:
-1. 跑 collab_check --codex，审上述 diff，写审查文件。无阻断则在 exp/I0 提交并推送。
-2. 派反重力：在干净工作树检出该提交，执行 `bash scripts/launch_i0.sh i0smoke`。回执：$LOGS/I0/i0_<提交>/smoke_report/{SUMMARY.md,completed.json}、各模式 failed.json（如有）、i0smoke.log 末 50 行。任一模式失败即停，不重试、不改代码。冒烟重点看：binding max_abs_value_diff、unit_circle_fraction 和 offset_hours、B-wake issues/one_group、A 的 archive 计数（unknown_turbine_rows、no_start_dropped、columns）、uv 用时。服务器另核两点：HoT 包机组号是否等于 T01..T21 排序序号（不符时 binding 或 static_index 会报错停下）；告警时间与 SCADA 是否同为 naive（按 UTC）。
-3. 冒烟通过（smoke_passed）后派 `i0run`（同提交，无需再审）。SUMMARY.md 与派生数组取回后提交（.npy/.npz 不提交），交 Claude 复核。
+1. 冒烟回执取回后（用户手动派反重力，命令见下）核验：binding max_abs_value_diff、unit_circle_fraction / offset_hours、B-wake issues / one_group、C 的 baseline_only_horizons 与 status、K 的 archive 计数、uv 用时。没有四类阻断就提交回执（.npy/.npz 不提交），连同本节的 3 份文档一起提交。
+2. smoke_passed 为真时，由用户派反重力在同一工作树（仍为 90ba52e，不用之后的文档提交）执行 i0run；SUMMARY.md 取回提交后交 Claude 复核。
+3. 冒烟某模式失败：按快跑规则判断。属于确定小缺陷的，最小修复后用新提交重跑冒烟，修了什么写进提交正文。
+反重力命令（服务器）: DATA=/home/XT/nuist/pythoncode/TimeDARTFirst; W=/home/XT/nuist/pythoncode/TimeDARTFirst_I0_90ba52e; git -C $DATA fetch origin exp/I0 && git -C $DATA worktree add --detach $W 90ba52e && cd $W && bash scripts/launch_i0.sh i0smoke
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- I0 代码 R1 按用户指定范围收口 -->
-轮次: R1/2 收口 | 阶段: I0-code | 分支: exp/I0 | 提交号: 与本节同一提交，父提交 d5d2c73。
-审查结论: 按用户指定的泄漏、封存、必崩三条红线放行 i0smoke，见 docs/review/I0code-R1-codex.md。
-已直接修复: 与本节同提交。P/HoT 告警源在打开前跳过，回放记不可估；C 校准期无覆盖时避免空分位数；缺必需对照的尾流检验记不可估；冒烟首错即停。
-运行信息: 本地回归 83 passed、2 skipped（缺 PyTorch）。服务器待用户手动启动反重力，按本次提交在干净检出执行 bash scripts/launch_i0.sh i0smoke，等待完成或首个失败。
-关键数字: 三场共 9 对名义延迟预测注册哈希一致。盘点回执中 P/HoT 分别有 1/3 条跨截止告警。R1-B4 的变长起报置换留待区间结果复核。
-回执: 取回 $LOGS/I0/i0_<提交>/i0smoke.log 末 50 行；成功时取 smoke_report/{SUMMARY.md,completed.json}，失败时取首个失败模式的 failed.json（如生成）及报错。首错即停，不重试。核对绑定误差、风向覆盖、尾流有效起报数、告警可估范围和 uv 用时。
-需要 Claude 做的: 收到冒烟回执并经 Codex 核验后跟进。以下为拟写入 AGENTS.md 的协作条文草案。
-规则草案: 开发期对同一想法在 2–3 次推敲内进入小规模模型尝试，有可运行版本即可提前试跑。运行前只阻断有证据的信息泄漏、越过封存边界和确定会崩溃的问题；可复现的小 bug 当场最小修复，其余设计选择带着判据进实验，用开发段结果决定下一步。
+<!-- 第 126 次，90ba52e 冒烟回执复核与 Kelmarsh 解析修复 -->
+轮次: R1/2 收口 | 阶段: I0code（i0smoke 修复） | 分支: exp/I0 | 提交号: 本节与修复同一提交，父提交 90ba52e。
+审查结论: 90ba52e 的 uv、B、C 已完成，A 在 Kelmarsh 状态表结束时间为 "-" 时首错停止，未生成 smoke_passed。按快跑规则在新提交重跑整条冒烟。
+已直接修复: 仅在 Greenbyte 状态表的 Timestamp end 列将单个 "-"（含两侧空白）视作缺测。新增归档入口回归测试，核验未结束计数及其他无效日期继续报错。
+运行信息: 已核对 output/i0/i0_90ba52e/ 三个完成模式的 results、registry SHA-256 及四个 launch 的提交号。python -m pytest -q tests/test_i0.py tests/test_wjb.py tests/test_x5.py 为 84 passed、2 skipped（缺 PyTorch）。
+关键数字: uv/B/C 用时 0.15/1.19/0.86 分钟，B 最大绑定差 4.78e-7 以内，三场单位圆比例均为 1.0。
+关键数字: 按 K/P/HoT，偏角拟合最少小时数 699/639/642，实测尾流有效起报数 67/65/82，单组格数 315/390/275。C 三场 baseline_only_horizons 均为空，点路由与区间在冒烟中均为 not_detected。
+快跑范围: collab_check 的范围项按 Claude 旧清单报告 scripts/i0_probe.py、tests/test_i0.py 两项。用户本轮明确授权修复解析并补测试；其余七项通过。
+执行交接: 用户手动启动反重力，在新提交的干净工作树执行 bash scripts/launch_i0.sh i0smoke。等待后台链结束，核实 smoke_report/completed.json 的 smoke_passed 为 true 后，在同一工作树直接执行 bash scripts/launch_i0.sh i0run 并等待结束；冒烟失败则保留首错，不启动正式链。
+回执: 取回新提交目录的 smoke_report 与 report 下的 SUMMARY.md、completed.json、results.json，以及模式状态、failed.json（如有）和对应日志末 50 行。派生数组按方案取回供复算，.npy/.npz 不提交。
+需要 Claude 做的: 新提交的正式回执经 Codex 核验后，按 I0code 决议复核结果。
 需要用户决定: 无。

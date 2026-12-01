@@ -1074,8 +1074,12 @@ def read_status_csv(raw, cols):
     if head is None:
         raise ValueError('Status header not found')
     names = [n.strip() for n in next(csv.reader([lines[head].lstrip('#').strip()]))]
-    return pd.read_csv(io.StringIO('\n'.join(lines[head + 1:])), names=names, header=None, dtype=str,
-                       keep_default_na=False, na_values=[''])
+    df = pd.read_csv(io.StringIO('\n'.join(lines[head + 1:])), names=names, header=None, dtype=str,
+                     keep_default_na=False, na_values=[''])
+    if cols['end'] in df:
+        end = df[cols['end']].astype('string')
+        df[cols['end']] = end.mask(end.str.strip().eq('-'))
+    return df
 
 
 def read_alarmlog_csv(raw):

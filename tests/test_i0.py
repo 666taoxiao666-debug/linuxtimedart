@@ -417,6 +417,18 @@ class Alarms(unittest.TestCase):
         np.testing.assert_array_equal(recs['tid'], 2)
         self.assertEqual(int(recs['end'].max()), self.dev_end)
 
+    def test_kelmarsh_dash_end_is_an_unfinished_event(self):
+        text = '# ' + STATUS_HEADER + '\n2021-01-01 10:00:00, - ,,Warning,200,m,,c,i\n'
+        static = dict(station=None, number=np.array([2]), ids=np.array([2]))
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = self.cfg(tmp, {'Status_Kelmarsh_2_a.csv': text})
+            recs, info = i0.alarm_records(tmp, 'Kelmarsh', cfg, static, self.dev_end, None)
+            self.assertEqual((info['records'], info['with_end'], info['without_end']), (1, 0, 1))
+            np.testing.assert_array_equal(recs['has_end'], [False])
+            cfg = self.cfg(tmp, {'Status_Kelmarsh_2_a.csv': text.replace(' - ', 'not-a-date')})
+            with self.assertRaises(ValueError):
+                i0.alarm_records(tmp, 'Kelmarsh', cfg, static, self.dev_end, None)
+
     def test_forbidden_receive_column_and_alarmlog(self):
         text = '# ' + STATUS_HEADER + ',Time received\n2021-01-01 10:00:00,,,,1,,,,,2021-01-01 10:01:00\n'
         static = dict(station=None, number=np.array([1]), ids=np.array([1]))
