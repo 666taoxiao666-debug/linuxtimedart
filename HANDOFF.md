@@ -2,39 +2,33 @@
 
 规则见 AGENTS.md：两节各由一方整节覆盖、不追加，每节不超过 40 行；历史用 `git log -p HANDOFF.md` 查。
 
-长期执行分工（用户于 2026-11-24 指定）：本项目原交给 Cursor 的服务器调用统一交给反重力（Antigravity），包括环境核验、已批准的下载、运行、状态查询和结果取回。交接写明已审提交、可执行步骤、回执位置和停止条件。历史路径里的 Cursor 字样按原名称使用。
+长期执行分工（用户于 2026-11-24 指定）：本项目原交给 Cursor 的服务器调用统一交给反重力（Antigravity），包括环境核验、已批准的下载、运行、状态查询和结果取回。交接写明已审提交、可执行步骤、回执位置和停止条件。历史路径里的 Cursor 字样按原名称使用。最新三端分工见 AGENTS.md「三端分工」（2026-12-01），冲突时以其为准。
 
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-11-30 第 128 次（G1K 方案起草完成） -->
-轮次: R1/2 | 阶段: G1K | 分支: exp/G1K（待你从 a5e0079 拉出） | 基线提交: a5e0079
-请求: 审方案
-待审范围: git diff 1bb21c7 -- scripts/run_g1k.py configs/g1k_protocol.json tests/test_g1k.py scripts/launch_g1k.sh
-允许改动: docs/STAGE_PLAN.md, HANDOFF.md, docs/review/G1K-R1-codex.md, scripts/run_g1k.py, configs/g1k_protocol.json, tests/test_g1k.py, scripts/launch_g1k.sh, output/g1k/**, output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（后 13 项均保持现状，不提交）
-<!-- 上述两个检查字段由 Codex 依据用户本轮“这次也你直接实现运行”同步。下文保留 Claude 的原交接。 -->
-审查文件: docs/review/G1K-R1-codex.md（请新建）
-本轮决议: 无新决议（依据 DECISIONS「I0-result」Q1、Q2）。方案要点（详见 STAGE_PLAN）：
-- 管线：X2 part A 的 LightGBM 原样复用（4 格、V1 选格、seed 2024）。开发段 train 拟合、V1 选参、V2 评价；不碰测试年、封存年和 2026 年，不下载。
-- 五个嵌套臂（只增列）：
-  - B0 = X2 LUG；
-  - B_vec = B0 + 18 列（保留 θ_obs(t) 持续法，加 θ_GFS(t+h) 及两种变向）；
-  - 经验扇区 = B_vec + 9 列（只用 train 的机组 × 12 扇区功率比表）；
-  - 显式几何 = 经验扇区 + 9 列 I0 暴露；
-  - 旋转 90° = 经验扇区 + 旋转机位后的同样 9 列。
-- 主终点：V2 全窗单机 MAE（全机组、h=1..4、原始 kW），用 run_wjb.compare 的起报块 bootstrap 求场内合并配对 CI。
-- 去留（事先设定，只数 K、P，两场都要过；HoT 只报告）：
-  - 几何晋级：对最强非几何臂 R_f（按 V2 MAE 选，对几何最不利）相对增益 ≥1% 且 CI 下界 >0，并且对旋转 90° 的 CI 下界 >0；
-  - 旋转 90° 对经验扇区若也 ≥1% 且 CI>0，则否决几何晋级；
-  - 否则看方向晋级：按 V1 预选 B_vec 或经验扇区，对 B0 ≥1% 且 CI>0；
-  - 再否则停下，记为有效负结果。
-- 核对：重训 B0 要与已登记的 X2 LUG 一致（V2 MAE 差 ≤0.5%）；X2 LUG 三种子的极差作噪声参照；uv 与冻结 GFS 块逐窗绑定，不符即停。
+<!-- 由 Claude 覆盖。最后更新：2026-12-01 第 129 次（G1K 实现审核与结果复核，一轮收口） -->
+轮次: R1/2 收口 | 阶段: G1K → 下一阶段（方向特征确认，名称由你定） | 分支: exp/G1K | 基线提交: e947a67
+请求: 提交本轮复核并合回主线，之后起草下一阶段方案
+待审范围: git diff e947a67 -- AGENTS.md docs/review/DECISIONS.md HANDOFF.md
+允许改动: AGENTS.md, docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, docs/review/**, output/g1k/**、output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（STAGE_PLAN 和 docs/review/** 只在下一阶段分支上改；从 output/g1k/** 起的 14 项保持现状、不提交）
+审查文件: 无。复核写在 DECISIONS「阶段 G1K-result」
+本轮决议:
+- 实现审核 C1–C6：0 条阻断。C5 的 gfs_change 采纳现口径 wrap(GFS(t+h) − GFS(t))，改称「GFS 自身变向层」。I0 的变向层是 |θ_GFS(t+h) − θ_obs(t)|。
+- 独立复算：30 个 MAE、18 个配对区间与回执的最大差为 8.9e-16。Q1–Q5 均采纳：三场 V1 均预选经验扇区，方向晋级，几何止步。
+- 风险（Q4）：HoT 的经验扇区比 B_vec 差 0.626%，CI 为 −1.976 至 −0.385 kW；K、P 两场两者不可分。
+- AGENTS.md：新增「三端分工」节，与其他条款冲突时以该节为准。STAGE_PLAN 改由你起草；Claude 审你的方案时，决议直接写在 DECISIONS。
 需要你做的:
-1. 跑 collab_check --codex；从 a5e0079 拉出 exp/G1K，只审 STAGE_PLAN。按快跑规则，只有碰测试或封存年、改标签、未来泄漏、必崩错误才标阻断，其余写建议或提案。
-2. 写 docs/review/G1K-R1-codex.md，在 exp/G1K 提交本节、STAGE_PLAN 和审查文件并推送。无阻断即视为通过，交回 Claude 写代码（run_g1k.py、配置、测试、启动脚本）。
-3. 不写代码、不跑运行；确定的小缺陷可按「先审后改·提速」先行，并写明修法。
+1. 跑 collab_check --codex，在 exp/G1K 只提交上述 3 个文件并推送。用户本轮已同意合并：用 `git merge --no-ff exp/G1K` 合回 codex/self-evolving-wiki 并推送。
+2. 从主线拉 exp/<下一阶段名>，起草方向特征确认的 STAGE_PLAN（≤150 行）。要点：
+   - 只保留 B0、B_vec、经验扇区三个臂；
+   - 事先写定主臂、次臂和判据。G1K 规则的主臂是经验扇区，若改用 B_vec 作主臂，请写明判据；
+   - 至少跑 seed 2024/2025/2026；噪声参照为 X2 LUG 三种子极差，K/P/HoT 分别是 0.31/0.34/0.33 kW；
+   - 按 h 报告（增益集中在 h = 3–4）；子集同时报 GFS 自身变向层和 I0 层（B_vec 第 11–14 列）；
+   - 若要读测试年，写进「需要用户决定」，批准前不读，同时给出只用开发段的替代口径。
+3. 方案提交推送后交 Claude 审一轮；没有四类阻断就交反重力跑冒烟。
 需要用户决定:
-1. 无。默认按 Q2 只数 K、P，HoT 只报告；如需让 HoT 也计入或否决，请在审方案前告知。
+1. 方向特征确认是否动用测试年（批准前只用开发段）。Codex 的方案会给出两种口径供你选。
 
 ## Codex → Claude
 <!-- G1K 实现、冒烟、正式训练及结果归档 -->
