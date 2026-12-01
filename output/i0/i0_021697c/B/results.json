@@ -1,0 +1,1925 @@
+{
+  "statistics": {
+    "block_length": 8,
+    "replicates": 2000,
+    "seed": 2024,
+    "min_issues": 200
+  },
+  "permutations": 20,
+  "guard": {
+    "run_x1.paths": "refused",
+    "run_x2.load_farm": "refused",
+    "run_x5.farm_caches": "refused",
+    "load_pack(sealed_prep)": "refused"
+  },
+  "farms": {
+    "Kelmarsh": {
+      "binding": {
+        "train": {
+          "windows": 75024,
+          "issues": 12737,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 4.951393535179704e-07,
+          "valid_target_fraction": 0.999360204734485
+        },
+        "V1": {
+          "windows": 7431,
+          "issues": 1257,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.9746840529986116e-07,
+          "valid_target_fraction": 0.9903108599111828
+        },
+        "V2": {
+          "windows": 8249,
+          "issues": 1405,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 3.750562598270335e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 284688,
+        "window_steps": 2176896,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 49638,
+        "offsets_deg": [
+          358.58440955462356,
+          358.94486722338917,
+          0.9863884843839182,
+          358.62131453744627,
+          354.8133170831065,
+          356.9983829148684
+        ],
+        "offset_hours": [
+          39013,
+          39463,
+          39325,
+          39358,
+          39250,
+          39259
+        ],
+        "farm_hours": 47712,
+        "v2_issues": 1405
+      },
+      "static": {
+        "n_turbines": 6,
+        "rotor_m": [
+          92.0
+        ],
+        "path": "datasets/wind_public_v31/resampled_hourly_scada/kelmarsh_multiyear/raw/Kelmarsh_WT_static.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 158,
+            "gfs_error_deg": 47.63743000206629,
+            "persistence_error_deg": 23.666783693167666,
+            "diff_deg": 23.970646308898615,
+            "ci95_low": 14.888337142641351,
+            "ci95_high": 35.469642069172785
+          },
+          {
+            "h": 2,
+            "issues": 227,
+            "gfs_error_deg": 38.381861843421014,
+            "persistence_error_deg": 34.573508758399925,
+            "diff_deg": 3.8083530850210914,
+            "ci95_low": -3.71384061738994,
+            "ci95_high": 12.814262282056546
+          },
+          {
+            "h": 3,
+            "issues": 320,
+            "gfs_error_deg": 31.941556388737972,
+            "persistence_error_deg": 41.08221327598277,
+            "diff_deg": -9.140656887244798,
+            "ci95_low": -15.378455085394869,
+            "ci95_high": -2.383954893436128
+          },
+          {
+            "h": 4,
+            "issues": 347,
+            "gfs_error_deg": 26.27674452574964,
+            "persistence_error_deg": 49.39392584366618,
+            "diff_deg": -23.117181317916547,
+            "ci95_low": -28.532634744488227,
+            "ci95_high": -16.823436219283778
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 1401,
+            "gfs_error_deg": 13.674966414052946,
+            "persistence_error_deg": 8.586384436478314,
+            "diff_deg": 5.0885819775746315,
+            "ci95_low": 3.7116359630586437,
+            "ci95_high": 6.69043885636949
+          },
+          {
+            "h": 2,
+            "issues": 1401,
+            "gfs_error_deg": 14.599415714778116,
+            "persistence_error_deg": 13.638623199898616,
+            "diff_deg": 0.9607925148795008,
+            "ci95_low": -0.3852311242580346,
+            "ci95_high": 2.4485001809874873
+          },
+          {
+            "h": 3,
+            "issues": 1401,
+            "gfs_error_deg": 14.754401595061015,
+            "persistence_error_deg": 17.86647904539446,
+            "diff_deg": -3.112077450333446,
+            "ci95_low": -4.555266032485986,
+            "ci95_high": -1.5656667600280465
+          },
+          {
+            "h": 4,
+            "issues": 1398,
+            "gfs_error_deg": 14.038818422093602,
+            "persistence_error_deg": 21.666550634133827,
+            "diff_deg": -7.627732212040229,
+            "ci95_low": -9.383397611443659,
+            "ci95_high": -5.922229251592656
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 347,
+          "gfs_error_deg": 26.27674452574964,
+          "persistence_error_deg": 49.39392584366618,
+          "diff_deg": -23.117181317916547,
+          "ci95_low": -28.532634744488227,
+          "ci95_high": -16.823436219283778
+        },
+        "status": "pass"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6763,
+              "pairs": 28,
+              "S": -151.2836452472255,
+              "issues": 341,
+              "cells": 629,
+              "one_group": 2037,
+              "ci": {
+                "estimate": -151.2836452472255,
+                "ci95_low": -186.24290932616623,
+                "ci95_high": -119.63611068046364,
+                "clusters": 341,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.22388421043673,
+              "v1_nonzero_cells": 6923,
+              "pairs": 28,
+              "S": 67.44350141739436,
+              "issues": 304,
+              "cells": 578,
+              "one_group": 2170
+            },
+            "perm00": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6807,
+              "pairs": 28,
+              "S": 23.15509778687743,
+              "issues": 348,
+              "cells": 642,
+              "one_group": 2049
+            },
+            "perm01": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6789,
+              "pairs": 28,
+              "S": 3.866152923411119,
+              "issues": 351,
+              "cells": 646,
+              "one_group": 2053
+            },
+            "perm02": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6778,
+              "pairs": 28,
+              "S": 7.436809338925161,
+              "issues": 342,
+              "cells": 630,
+              "one_group": 2063
+            },
+            "perm03": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6753,
+              "pairs": 28,
+              "S": -12.251259690738511,
+              "issues": 342,
+              "cells": 630,
+              "one_group": 2063
+            },
+            "perm04": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6784,
+              "pairs": 28,
+              "S": 12.129072644971664,
+              "issues": 350,
+              "cells": 645,
+              "one_group": 2043
+            },
+            "perm05": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6784,
+              "pairs": 28,
+              "S": 42.497336396705364,
+              "issues": 351,
+              "cells": 646,
+              "one_group": 2052
+            },
+            "perm06": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6779,
+              "pairs": 28,
+              "S": -24.703234928154668,
+              "issues": 339,
+              "cells": 626,
+              "one_group": 2028
+            },
+            "perm07": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6769,
+              "pairs": 28,
+              "S": 14.374410890274598,
+              "issues": 348,
+              "cells": 640,
+              "one_group": 2045
+            },
+            "perm08": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6790,
+              "pairs": 28,
+              "S": 31.136443515823018,
+              "issues": 345,
+              "cells": 639,
+              "one_group": 2044
+            },
+            "perm09": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6823,
+              "pairs": 28,
+              "S": -43.17402830630589,
+              "issues": 349,
+              "cells": 645,
+              "one_group": 2046
+            },
+            "perm10": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6787,
+              "pairs": 28,
+              "S": -84.91029306500685,
+              "issues": 342,
+              "cells": 630,
+              "one_group": 2031
+            },
+            "perm11": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6756,
+              "pairs": 28,
+              "S": -106.8138625974533,
+              "issues": 338,
+              "cells": 626,
+              "one_group": 2046
+            },
+            "perm12": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6727,
+              "pairs": 28,
+              "S": -2.4035193420316485,
+              "issues": 352,
+              "cells": 650,
+              "one_group": 2051
+            },
+            "perm13": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6753,
+              "pairs": 28,
+              "S": -6.969798902222116,
+              "issues": 344,
+              "cells": 633,
+              "one_group": 2059
+            },
+            "perm14": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6774,
+              "pairs": 28,
+              "S": 23.240107679609963,
+              "issues": 345,
+              "cells": 634,
+              "one_group": 2055
+            },
+            "perm15": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6741,
+              "pairs": 28,
+              "S": -3.4423561564342258,
+              "issues": 346,
+              "cells": 641,
+              "one_group": 2046
+            },
+            "perm16": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6790,
+              "pairs": 28,
+              "S": 39.367134517439546,
+              "issues": 347,
+              "cells": 637,
+              "one_group": 2052
+            },
+            "perm17": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6786,
+              "pairs": 28,
+              "S": 30.001563607089953,
+              "issues": 349,
+              "cells": 645,
+              "one_group": 2044
+            },
+            "perm18": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6826,
+              "pairs": 28,
+              "S": 57.05998712155497,
+              "issues": 349,
+              "cells": 641,
+              "one_group": 2045
+            },
+            "perm19": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 6807,
+              "pairs": 28,
+              "S": 43.72224210881172,
+              "issues": 356,
+              "cells": 654,
+              "one_group": 2049
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -106.8138625974533
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8421,
+              "pairs": 28,
+              "S": -73.90542406601818,
+              "issues": 352,
+              "cells": 773,
+              "one_group": 2390,
+              "ci": {
+                "estimate": -73.90542406601818,
+                "ci95_low": -101.87633609909871,
+                "ci95_high": -51.175839890490224,
+                "clusters": 352,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.22388421043673,
+              "v1_nonzero_cells": 8454,
+              "pairs": 28,
+              "S": 31.34330387895134,
+              "issues": 330,
+              "cells": 762,
+              "one_group": 2484
+            },
+            "perm00": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8461,
+              "pairs": 28,
+              "S": 9.623520984735801,
+              "issues": 359,
+              "cells": 791,
+              "one_group": 2376
+            },
+            "perm01": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8453,
+              "pairs": 28,
+              "S": 2.1175434022708473,
+              "issues": 361,
+              "cells": 797,
+              "one_group": 2396
+            },
+            "perm02": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8437,
+              "pairs": 28,
+              "S": -0.47533123308537956,
+              "issues": 356,
+              "cells": 781,
+              "one_group": 2407
+            },
+            "perm03": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8408,
+              "pairs": 28,
+              "S": -10.285609799682122,
+              "issues": 356,
+              "cells": 781,
+              "one_group": 2407
+            },
+            "perm04": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8441,
+              "pairs": 28,
+              "S": 7.385420568816231,
+              "issues": 361,
+              "cells": 793,
+              "one_group": 2382
+            },
+            "perm05": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8446,
+              "pairs": 28,
+              "S": 22.94354298394365,
+              "issues": 359,
+              "cells": 793,
+              "one_group": 2398
+            },
+            "perm06": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8420,
+              "pairs": 28,
+              "S": -10.348670576330232,
+              "issues": 352,
+              "cells": 774,
+              "one_group": 2377
+            },
+            "perm07": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8434,
+              "pairs": 28,
+              "S": 5.823084576541939,
+              "issues": 358,
+              "cells": 785,
+              "one_group": 2385
+            },
+            "perm08": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8463,
+              "pairs": 28,
+              "S": 16.116984564747888,
+              "issues": 357,
+              "cells": 789,
+              "one_group": 2387
+            },
+            "perm09": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8476,
+              "pairs": 28,
+              "S": -13.970611921717035,
+              "issues": 358,
+              "cells": 797,
+              "one_group": 2381
+            },
+            "perm10": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8460,
+              "pairs": 28,
+              "S": -36.9981858977995,
+              "issues": 355,
+              "cells": 779,
+              "one_group": 2378
+            },
+            "perm11": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8411,
+              "pairs": 28,
+              "S": -58.43449688206287,
+              "issues": 351,
+              "cells": 774,
+              "one_group": 2393
+            },
+            "perm12": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8386,
+              "pairs": 28,
+              "S": 4.945816836863634,
+              "issues": 363,
+              "cells": 803,
+              "one_group": 2391
+            },
+            "perm13": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8400,
+              "pairs": 28,
+              "S": -4.237277626797163,
+              "issues": 352,
+              "cells": 776,
+              "one_group": 2399
+            },
+            "perm14": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8420,
+              "pairs": 28,
+              "S": 15.755142986208062,
+              "issues": 355,
+              "cells": 783,
+              "one_group": 2396
+            },
+            "perm15": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8406,
+              "pairs": 28,
+              "S": 0.5309060634095628,
+              "issues": 359,
+              "cells": 792,
+              "one_group": 2394
+            },
+            "perm16": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8438,
+              "pairs": 28,
+              "S": 22.318366492815365,
+              "issues": 357,
+              "cells": 786,
+              "one_group": 2390
+            },
+            "perm17": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8432,
+              "pairs": 28,
+              "S": 25.910648980483927,
+              "issues": 356,
+              "cells": 792,
+              "one_group": 2384
+            },
+            "perm18": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8482,
+              "pairs": 28,
+              "S": 27.97913728884783,
+              "issues": 359,
+              "cells": 788,
+              "one_group": 2379
+            },
+            "perm19": {
+              "delta": 0.22388421043672999,
+              "v1_nonzero_cells": 8474,
+              "pairs": 28,
+              "S": 16.244024221631516,
+              "issues": 364,
+              "cells": 804,
+              "one_group": 2380
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -58.43449688206287
+        }
+      },
+      "level": 3,
+      "stop": null,
+      "full": {
+        "train": 75024,
+        "V1": 7431,
+        "V2": 8249,
+        "keys": {
+          "V1": {
+            "issue": "7810d46cd81d30cb9c9666da0f70433a235c6f46b2af1d8f927dff47af9dff8c",
+            "turbines": "aea065485b99528ad273ada03c574f05c8e86dc2bb29faa252c07c5f01314823",
+            "truth": "80146c1901d66056db94585024cdde5ef8a3ac7a378505dac99750b8d8659189"
+          },
+          "V2": {
+            "issue": "2094b2ebd4ca402c48593cfca39752955bc033345ec36c07e847283ed89073a9",
+            "turbines": "23c911e507fa9eb897e73a795ff52e4a9431d833d8f6371093ae7e7e354a13e0",
+            "truth": "b123f412699802b42f1252a7e70a351b16093195f7d31b70505f337acad2f10f"
+          }
+        },
+        "train_last_label": "2020-12-31T21:00:00.000000000",
+        "V1_start": "2021-01-01",
+        "units": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "Penmanshiel": {
+      "binding": {
+        "train": {
+          "windows": 64771,
+          "issues": 4749,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 7.718337271533926e-07,
+          "valid_target_fraction": 0.999598585786849
+        },
+        "V1": {
+          "windows": 19413,
+          "issues": 1400,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 8.378018456767222e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V2": {
+          "windows": 16176,
+          "issues": 1256,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 4.7011926085360756e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 313113,
+        "window_steps": 2408640,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 24027,
+        "offsets_deg": [
+          355.2216758613003,
+          354.35153626042484,
+          353.0194848170205,
+          352.4326664879056,
+          353.00473971980847,
+          354.55629433125483,
+          352.3819501282786,
+          354.3890797414751,
+          354.2634642050774,
+          353.3190136781077,
+          354.03374597853497,
+          353.99437984736164,
+          355.2448895694043,
+          356.0842339113928
+        ],
+        "offset_hours": [
+          13962,
+          14394,
+          14361,
+          14337,
+          14310,
+          14097,
+          14400,
+          14385,
+          14232,
+          14376,
+          14373,
+          14391,
+          14361,
+          14346
+        ],
+        "farm_hours": 22569,
+        "v2_issues": 1256
+      },
+      "static": {
+        "n_turbines": 14,
+        "rotor_m": [
+          82.0
+        ],
+        "path": "datasets/external_validation/sealed/penmanshiel_16807304/Penmanshiel_WT_static.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 163,
+            "gfs_error_deg": 43.852658477507674,
+            "persistence_error_deg": 20.410393273283145,
+            "diff_deg": 23.442265204224526,
+            "ci95_low": 15.432791617260552,
+            "ci95_high": 32.493737475395044
+          },
+          {
+            "h": 2,
+            "issues": 227,
+            "gfs_error_deg": 38.34446944968769,
+            "persistence_error_deg": 33.30226866506582,
+            "diff_deg": 5.042200784621867,
+            "ci95_low": -2.1301729223684447,
+            "ci95_high": 11.968070361941871
+          },
+          {
+            "h": 3,
+            "issues": 289,
+            "gfs_error_deg": 33.63282759559459,
+            "persistence_error_deg": 40.20085503554258,
+            "diff_deg": -6.568027439947993,
+            "ci95_low": -12.060630906352529,
+            "ci95_high": 0.11072566977026051
+          },
+          {
+            "h": 4,
+            "issues": 320,
+            "gfs_error_deg": 26.155330564969233,
+            "persistence_error_deg": 46.75469977239341,
+            "diff_deg": -20.599369207424168,
+            "ci95_low": -26.193697235203363,
+            "ci95_high": -14.354231501380845
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 1214,
+            "gfs_error_deg": 14.581428087350217,
+            "persistence_error_deg": 8.81216537345104,
+            "diff_deg": 5.769262713899179,
+            "ci95_low": 4.429265456359592,
+            "ci95_high": 7.146400950657412
+          },
+          {
+            "h": 2,
+            "issues": 1214,
+            "gfs_error_deg": 15.930753747674443,
+            "persistence_error_deg": 14.653927450767183,
+            "diff_deg": 1.276826296907257,
+            "ci95_low": -0.16479877938741982,
+            "ci95_high": 2.706377290323199
+          },
+          {
+            "h": 3,
+            "issues": 1214,
+            "gfs_error_deg": 16.03954901901565,
+            "persistence_error_deg": 18.640383238395618,
+            "diff_deg": -2.600834219379973,
+            "ci95_low": -4.043459354183126,
+            "ci95_high": -0.9890065175396817
+          },
+          {
+            "h": 4,
+            "issues": 1201,
+            "gfs_error_deg": 14.97630796685333,
+            "persistence_error_deg": 22.687278237815228,
+            "diff_deg": -7.7109702709618935,
+            "ci95_low": -9.25178980870721,
+            "ci95_high": -5.885208115973064
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 320,
+          "gfs_error_deg": 26.155330564969233,
+          "persistence_error_deg": 46.75469977239341,
+          "diff_deg": -20.599369207424168,
+          "ci95_low": -26.193697235203363,
+          "ci95_high": -14.354231501380845
+        },
+        "status": "pass"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24684,
+              "pairs": 100,
+              "S": -118.27301448385009,
+              "issues": 438,
+              "cells": 962,
+              "one_group": 2397,
+              "ci": {
+                "estimate": -118.27301448385009,
+                "ci95_low": -143.140984192637,
+                "ci95_high": -96.56856111789708,
+                "clusters": 438,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.17338610474661595,
+              "v1_nonzero_cells": 24833,
+              "pairs": 100,
+              "S": 5.036311821948241,
+              "issues": 340,
+              "cells": 652,
+              "one_group": 2581
+            },
+            "perm00": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24657,
+              "pairs": 100,
+              "S": 25.84543759611711,
+              "issues": 431,
+              "cells": 952,
+              "one_group": 2413
+            },
+            "perm01": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24667,
+              "pairs": 100,
+              "S": -2.812391952983352,
+              "issues": 444,
+              "cells": 979,
+              "one_group": 2404
+            },
+            "perm02": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24690,
+              "pairs": 100,
+              "S": 23.52741777873281,
+              "issues": 430,
+              "cells": 947,
+              "one_group": 2396
+            },
+            "perm03": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24607,
+              "pairs": 100,
+              "S": -1.4087663361746252,
+              "issues": 439,
+              "cells": 960,
+              "one_group": 2384
+            },
+            "perm04": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24684,
+              "pairs": 100,
+              "S": 23.596657743893438,
+              "issues": 437,
+              "cells": 961,
+              "one_group": 2412
+            },
+            "perm05": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24663,
+              "pairs": 100,
+              "S": 15.244681451240748,
+              "issues": 438,
+              "cells": 960,
+              "one_group": 2381
+            },
+            "perm06": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24643,
+              "pairs": 100,
+              "S": -16.31140617960752,
+              "issues": 440,
+              "cells": 960,
+              "one_group": 2413
+            },
+            "perm07": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24595,
+              "pairs": 100,
+              "S": -0.7893037202345137,
+              "issues": 438,
+              "cells": 966,
+              "one_group": 2391
+            },
+            "perm08": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24669,
+              "pairs": 100,
+              "S": -3.8376322591272833,
+              "issues": 443,
+              "cells": 982,
+              "one_group": 2352
+            },
+            "perm09": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24642,
+              "pairs": 100,
+              "S": -26.01172850315839,
+              "issues": 438,
+              "cells": 966,
+              "one_group": 2420
+            },
+            "perm10": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24648,
+              "pairs": 100,
+              "S": -69.46422233176042,
+              "issues": 438,
+              "cells": 967,
+              "one_group": 2414
+            },
+            "perm11": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24676,
+              "pairs": 100,
+              "S": -3.3995444825924594,
+              "issues": 430,
+              "cells": 955,
+              "one_group": 2406
+            },
+            "perm12": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24658,
+              "pairs": 100,
+              "S": 15.768526192093553,
+              "issues": 443,
+              "cells": 969,
+              "one_group": 2419
+            },
+            "perm13": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24685,
+              "pairs": 100,
+              "S": -20.31039683697931,
+              "issues": 441,
+              "cells": 970,
+              "one_group": 2386
+            },
+            "perm14": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24662,
+              "pairs": 100,
+              "S": -10.08110150279687,
+              "issues": 443,
+              "cells": 972,
+              "one_group": 2384
+            },
+            "perm15": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24673,
+              "pairs": 100,
+              "S": 25.28306334220408,
+              "issues": 440,
+              "cells": 964,
+              "one_group": 2392
+            },
+            "perm16": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24662,
+              "pairs": 100,
+              "S": 31.265502388809427,
+              "issues": 439,
+              "cells": 966,
+              "one_group": 2375
+            },
+            "perm17": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24626,
+              "pairs": 100,
+              "S": 33.77967248605129,
+              "issues": 439,
+              "cells": 966,
+              "one_group": 2375
+            },
+            "perm18": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24654,
+              "pairs": 100,
+              "S": 0.399293428350032,
+              "issues": 437,
+              "cells": 959,
+              "one_group": 2404
+            },
+            "perm19": {
+              "delta": 0.16475951723631246,
+              "v1_nonzero_cells": 24659,
+              "pairs": 100,
+              "S": -12.375340343841078,
+              "issues": 447,
+              "cells": 983,
+              "one_group": 2397
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -69.46422233176042
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29608,
+              "pairs": 100,
+              "S": -49.51423400239606,
+              "issues": 496,
+              "cells": 1328,
+              "one_group": 2505,
+              "ci": {
+                "estimate": -49.51423400239606,
+                "ci95_low": -65.1388643598959,
+                "ci95_high": -35.38980056151052,
+                "clusters": 496,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.17338610474661595,
+              "v1_nonzero_cells": 29032,
+              "pairs": 100,
+              "S": 1.1427546557216264,
+              "issues": 346,
+              "cells": 826,
+              "one_group": 2771
+            },
+            "perm00": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29585,
+              "pairs": 100,
+              "S": 3.282801798310457,
+              "issues": 486,
+              "cells": 1311,
+              "one_group": 2518
+            },
+            "perm01": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29586,
+              "pairs": 100,
+              "S": 2.724802490424481,
+              "issues": 496,
+              "cells": 1338,
+              "one_group": 2520
+            },
+            "perm02": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29625,
+              "pairs": 100,
+              "S": 4.098272303657098,
+              "issues": 492,
+              "cells": 1319,
+              "one_group": 2483
+            },
+            "perm03": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29509,
+              "pairs": 100,
+              "S": 14.096308262472315,
+              "issues": 497,
+              "cells": 1339,
+              "one_group": 2487
+            },
+            "perm04": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29608,
+              "pairs": 100,
+              "S": -2.7265695369938614,
+              "issues": 489,
+              "cells": 1322,
+              "one_group": 2493
+            },
+            "perm05": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29577,
+              "pairs": 100,
+              "S": 3.3878093470608066,
+              "issues": 490,
+              "cells": 1306,
+              "one_group": 2506
+            },
+            "perm06": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29564,
+              "pairs": 100,
+              "S": -0.04764921887515032,
+              "issues": 498,
+              "cells": 1341,
+              "one_group": 2488
+            },
+            "perm07": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29508,
+              "pairs": 100,
+              "S": 2.2890937924378747,
+              "issues": 489,
+              "cells": 1317,
+              "one_group": 2515
+            },
+            "perm08": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29585,
+              "pairs": 100,
+              "S": -8.771830910905285,
+              "issues": 504,
+              "cells": 1355,
+              "one_group": 2459
+            },
+            "perm09": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29557,
+              "pairs": 100,
+              "S": -8.506922224259098,
+              "issues": 494,
+              "cells": 1333,
+              "one_group": 2523
+            },
+            "perm10": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29555,
+              "pairs": 100,
+              "S": -31.26581437205883,
+              "issues": 498,
+              "cells": 1338,
+              "one_group": 2519
+            },
+            "perm11": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29605,
+              "pairs": 100,
+              "S": -2.475966684518054,
+              "issues": 483,
+              "cells": 1305,
+              "one_group": 2520
+            },
+            "perm12": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29582,
+              "pairs": 100,
+              "S": -0.6074257366291412,
+              "issues": 493,
+              "cells": 1326,
+              "one_group": 2535
+            },
+            "perm13": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29598,
+              "pairs": 100,
+              "S": -7.304573607070099,
+              "issues": 502,
+              "cells": 1352,
+              "one_group": 2504
+            },
+            "perm14": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29601,
+              "pairs": 100,
+              "S": 7.1037094362913,
+              "issues": 498,
+              "cells": 1338,
+              "one_group": 2491
+            },
+            "perm15": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29615,
+              "pairs": 100,
+              "S": 14.493001310745427,
+              "issues": 494,
+              "cells": 1333,
+              "one_group": 2496
+            },
+            "perm16": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29583,
+              "pairs": 100,
+              "S": 18.1941315571468,
+              "issues": 496,
+              "cells": 1335,
+              "one_group": 2482
+            },
+            "perm17": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29537,
+              "pairs": 100,
+              "S": 16.20869340646495,
+              "issues": 496,
+              "cells": 1342,
+              "one_group": 2463
+            },
+            "perm18": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29575,
+              "pairs": 100,
+              "S": -8.008519683438978,
+              "issues": 491,
+              "cells": 1323,
+              "one_group": 2517
+            },
+            "perm19": {
+              "delta": 0.16149926682038768,
+              "v1_nonzero_cells": 29575,
+              "pairs": 100,
+              "S": -3.1649676724638915,
+              "issues": 501,
+              "cells": 1350,
+              "one_group": 2506
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -31.26581437205883
+        }
+      },
+      "level": 3,
+      "stop": null,
+      "full": {
+        "train": 64771,
+        "V1": 19413,
+        "V2": 16176,
+        "keys": {
+          "V1": {
+            "issue": "c37bbde3aec2de949d3b4a02bbc7a97d74077bb0e2f89f1002e1f5bfaec8f739",
+            "turbines": "dc224f87eb3dc2de2ebb4a3f52cea570125e50979cb6d73a7006a26fecb41619",
+            "truth": "e02de90c967167ff4f685842033d690bd701ad7d5c41bb6ded886b63b3c375e0"
+          },
+          "V2": {
+            "issue": "4c235a58761df138e051c10a3f0f853c1d4faa3f138ed94e00b2de698d40d993",
+            "turbines": "56304f1aacef759b99ceee899e9a1d5ff998fb6e2fbacc8fc927b14e9a1634ca",
+            "truth": "30ca0c85b4efa19ae4c03f7d233ce228f8f76426d629bb84190eac5a2fc1704a"
+          }
+        },
+        "train_last_label": "2019-12-31T21:00:00.000000000",
+        "V1_start": "2020-01-01",
+        "units": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "HoT": {
+      "binding": {
+        "train": {
+          "windows": 420475,
+          "issues": 64244,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 8.543231633240111e-07,
+          "valid_target_fraction": 0.9984113205303525
+        },
+        "V1": {
+          "windows": 14932,
+          "issues": 2175,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 2.815910620235229e-07,
+          "valid_target_fraction": 1.0
+        },
+        "V2": {
+          "windows": 15103,
+          "issues": 2196,
+          "mask_age_flag_mismatch": 0,
+          "max_abs_value_diff": 5.754885341602289e-07,
+          "valid_target_fraction": 1.0
+        }
+      },
+      "direction": {
+        "turbine_hours": 1381959,
+        "window_steps": 10812240,
+        "max_duplicate_diff": 0.0,
+        "unit_circle_fraction": 1.0,
+        "hours": 70112,
+        "offsets_deg": [
+          26.15055016785259,
+          352.45590768188714,
+          3.5799646429926515,
+          10.109327133799912,
+          349.6249373018405,
+          10.255801625078458,
+          18.297013726116678,
+          5.355054638723787,
+          348.03183237216837,
+          23.247253295087226,
+          26.266376638952437,
+          134.69101069866664,
+          1.2823452180432597,
+          13.681579374844238,
+          18.949905720104034,
+          296.50904661971515,
+          16.683782381622414,
+          3.7472664596131073,
+          359.78647791759875,
+          3.025044099752408,
+          356.94523258872397
+        ],
+        "offset_hours": [
+          63742,
+          63854,
+          63663,
+          63181,
+          63974,
+          56631,
+          58255,
+          63236,
+          63564,
+          58138,
+          58061,
+          58278,
+          63712,
+          63050,
+          56772,
+          58635,
+          63671,
+          63363,
+          63838,
+          56858,
+          63876
+        ],
+        "farm_hours": 68575,
+        "v2_issues": 2196
+      },
+      "static": {
+        "n_turbines": 21,
+        "rotor_m": [
+          82.0
+        ],
+        "path": "datasets/external_validation/sealed/hill_of_towie/Hill_of_Towie_turbine_metadata.csv"
+      },
+      "dir": {
+        "stratum": [
+          {
+            "h": 1,
+            "issues": 448,
+            "gfs_error_deg": 52.77618845405386,
+            "persistence_error_deg": 17.00312340176563,
+            "diff_deg": 35.77306505228823,
+            "ci95_low": 29.227137437386443,
+            "ci95_high": 42.88268177570687
+          },
+          {
+            "h": 2,
+            "issues": 547,
+            "gfs_error_deg": 45.444600056597814,
+            "persistence_error_deg": 28.954189777001677,
+            "diff_deg": 16.49041027959614,
+            "ci95_low": 9.846128156579237,
+            "ci95_high": 23.526760757645846
+          },
+          {
+            "h": 3,
+            "issues": 624,
+            "gfs_error_deg": 40.94060920965813,
+            "persistence_error_deg": 37.37908615617508,
+            "diff_deg": 3.561523053483045,
+            "ci95_low": -3.4624087563279486,
+            "ci95_high": 10.779361128925114
+          },
+          {
+            "h": 4,
+            "issues": 712,
+            "gfs_error_deg": 37.90795831525567,
+            "persistence_error_deg": 43.47888687981055,
+            "diff_deg": -5.570928564554882,
+            "ci95_low": -12.256997154587065,
+            "ci95_high": 1.742063085902498
+          }
+        ],
+        "all": [
+          {
+            "h": 1,
+            "issues": 2194,
+            "gfs_error_deg": 18.97273233007478,
+            "persistence_error_deg": 8.334285374285564,
+            "diff_deg": 10.638446955789213,
+            "ci95_low": 8.68274330610533,
+            "ci95_high": 12.779143557795667
+          },
+          {
+            "h": 2,
+            "issues": 2193,
+            "gfs_error_deg": 19.1201001092522,
+            "persistence_error_deg": 13.579653212588445,
+            "diff_deg": 5.540446896663757,
+            "ci95_low": 3.6457493587761576,
+            "ci95_high": 7.579111025352193
+          },
+          {
+            "h": 3,
+            "issues": 2192,
+            "gfs_error_deg": 19.196583514707207,
+            "persistence_error_deg": 17.71736994452415,
+            "diff_deg": 1.4792135701830593,
+            "ci95_low": -0.6267914144966851,
+            "ci95_high": 3.5902301346750565
+          },
+          {
+            "h": 4,
+            "issues": 2191,
+            "gfs_error_deg": 19.39977038086479,
+            "persistence_error_deg": 21.377675323365708,
+            "diff_deg": -1.977904942500919,
+            "ci95_low": -4.31475888129366,
+            "ci95_high": 0.35036145213963926
+          }
+        ],
+        "gate": {
+          "h": 4,
+          "issues": 712,
+          "gfs_error_deg": 37.90795831525567,
+          "persistence_error_deg": 43.47888687981055,
+          "diff_deg": -5.570928564554882,
+          "ci95_low": -12.256997154587065,
+          "ci95_high": 1.742063085902498
+        },
+        "status": "not_detected"
+      },
+      "wake": {
+        "obs": {
+          "geometries": {
+            "true": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17407,
+              "pairs": 110,
+              "S": -80.28203940864722,
+              "issues": 661,
+              "cells": 1371,
+              "one_group": 3156,
+              "ci": {
+                "estimate": -80.28203940864722,
+                "ci95_low": -102.47945449198339,
+                "ci95_high": -58.60662082105192,
+                "clusters": 661,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.1589240848399121,
+              "v1_nonzero_cells": 17896,
+              "pairs": 110,
+              "S": 20.00882242320362,
+              "issues": 562,
+              "cells": 1157,
+              "one_group": 3084
+            },
+            "perm00": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17408,
+              "pairs": 110,
+              "S": 14.606429964757968,
+              "issues": 640,
+              "cells": 1364,
+              "one_group": 2915
+            },
+            "perm01": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17269,
+              "pairs": 110,
+              "S": 4.992322738484836,
+              "issues": 797,
+              "cells": 1665,
+              "one_group": 2833
+            },
+            "perm02": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17352,
+              "pairs": 110,
+              "S": -28.319040483200396,
+              "issues": 618,
+              "cells": 1277,
+              "one_group": 3415
+            },
+            "perm03": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17409,
+              "pairs": 110,
+              "S": 28.623509041998247,
+              "issues": 834,
+              "cells": 1737,
+              "one_group": 2800
+            },
+            "perm04": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17340,
+              "pairs": 110,
+              "S": 0.7795309029508981,
+              "issues": 655,
+              "cells": 1356,
+              "one_group": 3319
+            },
+            "perm05": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17466,
+              "pairs": 110,
+              "S": -6.997144366722926,
+              "issues": 605,
+              "cells": 1198,
+              "one_group": 3424
+            },
+            "perm06": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17308,
+              "pairs": 110,
+              "S": -18.920622394150474,
+              "issues": 806,
+              "cells": 1684,
+              "one_group": 2989
+            },
+            "perm07": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17488,
+              "pairs": 110,
+              "S": -12.228822932744126,
+              "issues": 782,
+              "cells": 1698,
+              "one_group": 2891
+            },
+            "perm08": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17205,
+              "pairs": 110,
+              "S": -11.40982512298156,
+              "issues": 553,
+              "cells": 1057,
+              "one_group": 3432
+            },
+            "perm09": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17478,
+              "pairs": 110,
+              "S": 2.64555532327939,
+              "issues": 726,
+              "cells": 1502,
+              "one_group": 3432
+            },
+            "perm10": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17390,
+              "pairs": 110,
+              "S": -17.88800061343606,
+              "issues": 844,
+              "cells": 1720,
+              "one_group": 2905
+            },
+            "perm11": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17321,
+              "pairs": 110,
+              "S": -3.5540136708089487,
+              "issues": 768,
+              "cells": 1612,
+              "one_group": 2979
+            },
+            "perm12": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17321,
+              "pairs": 110,
+              "S": -12.875976493693408,
+              "issues": 852,
+              "cells": 1802,
+              "one_group": 2798
+            },
+            "perm13": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17381,
+              "pairs": 110,
+              "S": -18.99020590951725,
+              "issues": 789,
+              "cells": 1687,
+              "one_group": 2989
+            },
+            "perm14": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17405,
+              "pairs": 110,
+              "S": 20.884686326337953,
+              "issues": 786,
+              "cells": 1646,
+              "one_group": 2620
+            },
+            "perm15": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17439,
+              "pairs": 110,
+              "S": 3.214906408848148,
+              "issues": 797,
+              "cells": 1717,
+              "one_group": 2992
+            },
+            "perm16": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17365,
+              "pairs": 110,
+              "S": 2.7865368101126813,
+              "issues": 635,
+              "cells": 1276,
+              "one_group": 3159
+            },
+            "perm17": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17369,
+              "pairs": 110,
+              "S": -1.8957406867652082,
+              "issues": 806,
+              "cells": 1751,
+              "one_group": 2741
+            },
+            "perm18": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17343,
+              "pairs": 110,
+              "S": -4.438447877552691,
+              "issues": 792,
+              "cells": 1599,
+              "one_group": 3193
+            },
+            "perm19": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 17317,
+              "pairs": 110,
+              "S": -17.279162922027794,
+              "issues": 689,
+              "cells": 1398,
+              "one_group": 3142
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -28.319040483200396
+        },
+        "gfs": {
+          "geometries": {
+            "true": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22232,
+              "pairs": 110,
+              "S": -19.5730956861774,
+              "issues": 875,
+              "cells": 2269,
+              "one_group": 3439,
+              "ci": {
+                "estimate": -19.5730956861774,
+                "ci95_low": -33.51331584237974,
+                "ci95_high": -5.898988173677775,
+                "clusters": 875,
+                "block_length": 8,
+                "replicates": 2000,
+                "seed": 2024
+              }
+            },
+            "rot90": {
+              "delta": 0.15892408483991208,
+              "v1_nonzero_cells": 22632,
+              "pairs": 110,
+              "S": 8.683065776832382,
+              "issues": 702,
+              "cells": 1773,
+              "one_group": 3776
+            },
+            "perm00": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22235,
+              "pairs": 110,
+              "S": -2.6324760786535437,
+              "issues": 790,
+              "cells": 2068,
+              "one_group": 3265
+            },
+            "perm01": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22062,
+              "pairs": 110,
+              "S": 0.363478029069493,
+              "issues": 978,
+              "cells": 2484,
+              "one_group": 3301
+            },
+            "perm02": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22139,
+              "pairs": 110,
+              "S": -0.4290914604814524,
+              "issues": 845,
+              "cells": 2187,
+              "one_group": 3717
+            },
+            "perm03": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22131,
+              "pairs": 110,
+              "S": 7.166990485961523,
+              "issues": 988,
+              "cells": 2598,
+              "one_group": 3247
+            },
+            "perm04": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22155,
+              "pairs": 110,
+              "S": 6.765642213522026,
+              "issues": 881,
+              "cells": 2209,
+              "one_group": 3655
+            },
+            "perm05": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22139,
+              "pairs": 110,
+              "S": -3.602742933007719,
+              "issues": 742,
+              "cells": 1763,
+              "one_group": 4068
+            },
+            "perm06": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22174,
+              "pairs": 110,
+              "S": 0.593926792123395,
+              "issues": 969,
+              "cells": 2499,
+              "one_group": 3435
+            },
+            "perm07": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22245,
+              "pairs": 110,
+              "S": -4.679485765109058,
+              "issues": 945,
+              "cells": 2522,
+              "one_group": 3267
+            },
+            "perm08": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22019,
+              "pairs": 110,
+              "S": -9.008322048794739,
+              "issues": 699,
+              "cells": 1700,
+              "one_group": 4000
+            },
+            "perm09": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22210,
+              "pairs": 110,
+              "S": -4.368637016116413,
+              "issues": 924,
+              "cells": 2399,
+              "one_group": 3772
+            },
+            "perm10": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22124,
+              "pairs": 110,
+              "S": -0.22976154811460806,
+              "issues": 991,
+              "cells": 2515,
+              "one_group": 3341
+            },
+            "perm11": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22081,
+              "pairs": 110,
+              "S": -2.325904281105698,
+              "issues": 929,
+              "cells": 2358,
+              "one_group": 3463
+            },
+            "perm12": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22040,
+              "pairs": 110,
+              "S": -9.68305378692303,
+              "issues": 1016,
+              "cells": 2649,
+              "one_group": 3283
+            },
+            "perm13": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22090,
+              "pairs": 110,
+              "S": -6.848318068544923,
+              "issues": 963,
+              "cells": 2519,
+              "one_group": 3360
+            },
+            "perm14": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22271,
+              "pairs": 110,
+              "S": -0.6443036149073513,
+              "issues": 957,
+              "cells": 2515,
+              "one_group": 3042
+            },
+            "perm15": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22111,
+              "pairs": 110,
+              "S": 7.19278744786493,
+              "issues": 960,
+              "cells": 2489,
+              "one_group": 3395
+            },
+            "perm16": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22172,
+              "pairs": 110,
+              "S": 1.0645197036388028,
+              "issues": 736,
+              "cells": 1762,
+              "one_group": 3923
+            },
+            "perm17": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22216,
+              "pairs": 110,
+              "S": 0.7947013900445532,
+              "issues": 968,
+              "cells": 2539,
+              "one_group": 3189
+            },
+            "perm18": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 21985,
+              "pairs": 110,
+              "S": 1.9900150924637083,
+              "issues": 958,
+              "cells": 2442,
+              "one_group": 3560
+            },
+            "perm19": {
+              "delta": 0.1591999579486527,
+              "v1_nonzero_cells": 22159,
+              "pairs": 110,
+              "S": -2.8673567611763144,
+              "issues": 864,
+              "cells": 2128,
+              "one_group": 3683
+            }
+          },
+          "status": "pass",
+          "finite_controls": 21,
+          "control_min": -9.68305378692303
+        }
+      },
+      "level": 0,
+      "stop": "not_detected",
+      "full": {
+        "train": 420475,
+        "V1": 14932,
+        "V2": 15103,
+        "keys": {
+          "V1": {
+            "issue": "e7834f4ff0d2b131889cbf087b7f80cda015e6cb77546620f09dd396b09ddf7c",
+            "turbines": "28f82c1bb092c68f6f55abf3783bcc92fc3eec486c742159e1ee5e4d192cd165",
+            "truth": "3b153e420644e1e411d9ca4e2dcbaa7a11dee7ec04594b5e44e70b8cbbed3001"
+          },
+          "V2": {
+            "issue": "33bea1175a8cffe82ff05c5887c3d3768e81be7c7a06030987a47d13c804d04e",
+            "turbines": "296e38519c54cae3bcf74f0114cc6d810e544c2d928608f3153207901fcfebe6",
+            "truth": "999c45e30334ce4764417018432246a5dee518a199bff63374062f3431f34db5"
+          }
+        },
+        "train_last_label": "2023-06-30T23:00:00.000000000",
+        "V1_start": "2023-07-01",
+        "units": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    }
+  },
+  "conclusion": {
+    "k": 3,
+    "arms": [
+      "B0",
+      "B_vec",
+      "empirical_sector",
+      "explicit_geometry",
+      "rot90_negative_control"
+    ],
+    "levels": {
+      "Kelmarsh": {
+        "level": 3,
+        "stop": null
+      },
+      "Penmanshiel": {
+        "level": 3,
+        "stop": null
+      },
+      "HoT": {
+        "level": 0,
+        "stop": "not_detected"
+      }
+    },
+    "valid_negative": false,
+    "text": "k = 3"
+  },
+  "minutes": 0.5179326126313147
+}

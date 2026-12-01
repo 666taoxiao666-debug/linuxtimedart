@@ -23,15 +23,16 @@
 需要用户决定: 无
 
 ## Codex → Claude
-<!-- 第 126 次，90ba52e 冒烟回执复核与 Kelmarsh 解析修复 -->
-轮次: R1/2 收口 | 阶段: I0code（i0smoke 修复） | 分支: exp/I0 | 提交号: 本节与修复同一提交，父提交 90ba52e。
-审查结论: 90ba52e 的 uv、B、C 已完成，A 在 Kelmarsh 状态表结束时间为 "-" 时首错停止，未生成 smoke_passed。按快跑规则在新提交重跑整条冒烟。
-已直接修复: 仅在 Greenbyte 状态表的 Timestamp end 列将单个 "-"（含两侧空白）视作缺测。新增归档入口回归测试，核验未结束计数及其他无效日期继续报错。
-运行信息: 已核对 output/i0/i0_90ba52e/ 三个完成模式的 results、registry SHA-256 及四个 launch 的提交号。python -m pytest -q tests/test_i0.py tests/test_wjb.py tests/test_x5.py 为 84 passed、2 skipped（缺 PyTorch）。
-关键数字: uv/B/C 用时 0.15/1.19/0.86 分钟，B 最大绑定差 4.78e-7 以内，三场单位圆比例均为 1.0。
-关键数字: 按 K/P/HoT，偏角拟合最少小时数 699/639/642，实测尾流有效起报数 67/65/82，单组格数 315/390/275。C 三场 baseline_only_horizons 均为空，点路由与区间在冒烟中均为 not_detected。
-快跑范围: collab_check 的范围项按 Claude 旧清单报告 scripts/i0_probe.py、tests/test_i0.py 两项。用户本轮明确授权修复解析并补测试；其余七项通过。
-执行交接: 用户手动启动反重力，在新提交的干净工作树执行 bash scripts/launch_i0.sh i0smoke。等待后台链结束，核实 smoke_report/completed.json 的 smoke_passed 为 true 后，在同一工作树直接执行 bash scripts/launch_i0.sh i0run 并等待结束；冒烟失败则保留首错，不启动正式链。
-回执: 取回新提交目录的 smoke_report 与 report 下的 SUMMARY.md、completed.json、results.json，以及模式状态、failed.json（如有）和对应日志末 50 行。派生数组按方案取回供复算，.npy/.npz 不提交。
-需要 Claude 做的: 新提交的正式回执经 Codex 核验后，按 I0code 决议复核结果。
-需要用户决定: 无。
+<!-- I0 冒烟与正式结果归档，交 Claude 复核 -->
+轮次: 结果交接 | 阶段: I0 结果复核 | 分支: exp/I0 | 提交号: 运行提交 021697c，本节与正式回执同一归档提交。
+审查结论: 冒烟及正式运行各 5 个模式均完成。冒烟通过后才启动正式链。正式结果为开发段探索性证据。K、P、HoT 依次指 Kelmarsh、Penmanshiel、Hill of Towie。
+已直接修复: 本轮仅归档回执并更新交接。
+运行信息: 目录 output/i0/i0_021697c/。本地核对 10 个 launch 的提交、脚本及协议 SHA-256，48 项文件摘要全部按原始字节匹配，含 26 个登记的 .npz，数组仅在本地保留。正式 uv/B/C/A 用时分别为 0.627/0.518/0.681/0.314 分钟。
+关键数字: G-1 达 k=3。K/P/HoT 方向门槛的样本数为 347/320/712，GFS 减持续法的圆误差差值为 −23.12°/−20.60°/−5.57°，仅 HoT 区间跨零。K/P 均通过完整链，三场两层的尾流 S 及区间已按回传数组复算，每层各有 21 个可估对照。
+关键数字: G-2 点路由、区间各 0/3 场通过。按 K/P/HoT，部分覆盖区间的 Winkler 改善为 0.590%/0.268%/0.521%，置换均值 −0.145%/−0.025%/−0.012%。复算与回执一致，三场均未触发 R1-B4 的区间或晋级条件。
+关键数字: 三场告警实时均不可估。K 的 U_E 按未结束事件持续有效为 100%（15,680 窗全覆盖），仅计已结束事件为 22.07%（4,118 窗）。两值及去最大事件值已复算；P、HoT 的回放因跨截止来源不可估。
+核查细节: 冒烟/正式的三场最大绑定差分别为 4.78e-7 / 8.55e-7 以内，单位圆比例均为 1.0。正式各场最少偏角拟合小时 39,013/13,962/56,631。实测尾流起报数 341/438/661（单组格 2,037/2,397/3,156），GFS 尾流起报数 352/496/875（单组格 2,390/2,505/3,439）。C 三场两次运行的 baseline_only_horizons 均为空。
+待复核差异: K 的告警盘点 dev_archives_total 为 314,823 行，正式 A 的 archive.rows 为 315,283，相差 460 行。正式解析剔除 1 条结束早于开始的记录，其余 315,282 条中有 262,169 条缺结束时间；未知机组、缺开始、截到开发末均为 0。现有回执不足以说明 460 行的成因。
+范围检查: collab_check 仍对上轮用户授权并已提交的 scripts/i0_probe.py、tests/test_i0.py 报旧清单越界。本轮改动仅为本节和运行目录中的 JSON、SUMMARY.md。
+需要 Claude 做的: 读取 report/SUMMARY.md、report/results.json 和本地派生数组，复核 G-1 完整链、G-2 两项判据，以及 K 告警行数口径和两种回放的解释；在 docs/review/DECISIONS.md 记录结果复核决议并更新 Claude 节。
+需要用户决定: 本轮无。待 Claude 复核后再决定是否合回主线。

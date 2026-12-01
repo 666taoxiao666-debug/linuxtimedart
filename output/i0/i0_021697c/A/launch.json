@@ -1,0 +1,20 @@
+{
+  "mode": "A",
+  "smoke": false,
+  "commit": "021697c32336f9ae7f61df8a18caf62d8d1a7639",
+  "script_sha256": "a5d11ef4df431baa3090e4508b642611b93b551cf3f72e71a7160d13b8584984",
+  "protocol_sha256": "b08cf8b3b51117db43ad5f986021724d1b5aa596e8113559602f02f212a94d6e",
+  "python": "/home/XT/miniconda3/envs/timedart/bin/python",
+  "pid": 285775,
+  "started_utc": "2026-12-01T02:46:46.513187+00:00",
+  "args": {
+    "mode": "A",
+    "logs": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs",
+    "base": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/I0/i0_021697c",
+    "protocol_sha256": "b08cf8b3b51117db43ad5f986021724d1b5aa596e8113559602f02f212a94d6e",
+    "smoke": "False",
+    "data_root": "/home/XT/nuist/pythoncode/TimeDARTFirst",
+    "workers": "8",
+    "allow_dirty": "False"
+  }
+}

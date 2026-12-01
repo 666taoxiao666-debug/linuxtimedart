@@ -1,0 +1,74 @@
+{
+  "centres": {
+    "Kelmarsh": [
+      52.4013,
+      -0.9428
+    ],
+    "Penmanshiel": [
+      55.90367642857142,
+      -2.2919617857142858
+    ],
+    "HoT": [
+      57.505768197619034,
+      -3.0683841857142857
+    ]
+  },
+  "inputs": {
+    "output/gfs_g0/b2/audit_b2.json": "ebea2c9877bc3995456d7e7ed76041ea7c5a4f82559b9bcab294b5d0de4c861d",
+    "output/gfs_g0/b2/acceptance.json": "f37f3437416fa30194146dec6a020c0263d20ecd2f1a84b80677ac15ecb8853c",
+    "output/gfs_g0/b1/audit_b1_corrected.json": "6f2dbba37d8d256a97bd4cc2761173b72409edd9c529a370a735e91ce279d2a7",
+    "output/gfs_g0/b1/acceptance.json": "1cf9022d4a2612d39abf8c5860d9753fa11aed3c80a6453ba83188f86dea1525"
+  },
+  "refused_by_cutoff": 3,
+  "farms": {
+    "Kelmarsh": {
+      "cycles": 609,
+      "first": "2020113000",
+      "last": "2021082918",
+      "dev_end": "2022-01-01",
+      "spans_hours": [
+        [
+          446304,
+          448512
+        ],
+        [
+          451368,
+          452856
+        ]
+      ]
+    },
+    "Penmanshiel": {
+      "cycles": 616,
+      "first": "2019113000",
+      "last": "2020082918",
+      "dev_end": "2021-01-01",
+      "spans_hours": [
+        [
+          437520,
+          439728
+        ],
+        [
+          442608,
+          444096
+        ]
+      ]
+    },
+    "HoT": {
+      "cycles": 616,
+      "first": "2023053000",
+      "last": "2023112918",
+      "dev_end": "2024-01-01",
+      "spans_hours": [
+        [
+          468168,
+          470376
+        ],
+        [
+          471096,
+          472584
+        ]
+      ]
+    }
+  },
+  "minutes": 0.15601452674794322
+}
