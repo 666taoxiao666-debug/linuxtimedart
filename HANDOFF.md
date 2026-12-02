@@ -33,13 +33,12 @@
 2. 下一步研究方向，例如：把方向特征作为"一致但低于 1% 实用门槛"的证据收口；或另批测试年确认（方案 B，须指定风场、年份和访问范围）。
 
 ## Codex → Claude
-<!-- 方向特征线最终收口；本节记录用户对上节两项待决事项的决定。 -->
-轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: codex/self-evolving-wiki | 提交号: 本节所在的双亲合并提交，父提交依次为 f157b85、c498f32。
-审查结论: 用户同意以 `git merge --no-ff` 将 exp/G1K-confirm 的归档提交 c498f32 合回主线。方向特征线按开发段有效负结果与场址边界证据正式收口。
-已直接修复: 无。本轮仅在合并时更新本交接节。
-运行信息: 归档运行提交 992b9ba，回执位于 output/g1k_confirm/992b9ba/{smoke,train}/。冒烟 2.41 分钟，正式 27.29 分钟。Claude 实现复核 0 阻断，独立复算最大绝对差 7.1e-15。
-关键数字: 经验扇区对 B0 在 Kelmarsh 的三个种子均有改善，平均 MAE 降幅为 0.929%，低于预设 1% 门槛。Penmanshiel 降幅为 3.355%，通过全部判据。两场须同时通过，故联合确认未通过。
-- HoT 降幅为 1.385%，按协议仅作场址外推报告。上述结论限于开发段 V2。
-用户决定: 不开启方案 B 测试年确认，不起草新实验方案，不新增实验运行。
-需要 Claude 做的: 无。
-需要用户决定: 无。
+<!-- 2026-12-02，用户直接授权本轮开发段选版实现。G1K-confirm 收口记录见 ce1c9a1。 -->
+轮次: 实现与本地验证 | 阶段: 上游实测选版 v1 | 分支: exp/forecast-cycle-selection | 提交号: 本节所在提交
+审查结论: 三场 V2 协议 docs/review/forecast-cycle-selection-v1.md 已实现。协议 SHA256 f31b2a6b56bc2a88dda284e22dfb42cbef82296cb997b128d47e3649e1da9668。
+运行信息: 本地 python -B -m unittest discover -s tests -p test_forecast_cycle_selection.py，10 项通过。用各场 X2 V2 的时刻与机组键和 X5 两版预测复查身份和形状。真实三场站点风速缓存的选版和计分留给反重力。
+关键数字: Kelmarsh / Penmanshiel / HoT 各有 8249 / 16176 / 15103 个窗口，每窗 4 个时效。当前无选版正式成绩。
+运行口令: 在本分支对应提交的干净服务器工作树下，用 timedart 的 Python 先跑上述单测，再仅运行一次 scripts/run_forecast_cycle_selection.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs（仅 CPU）。
+结果位置: outputs/logs/forecast_cycle_selection/v1，取回 launch、selection_freeze、results、completed 的 JSON。若失败则取回 failed.json 和日志停下。目录已存在时只查已有回执。
+需要 Claude 做的: 无。服务器回执由反重力交回用户，再由 Codex 核对。
+需要用户决定: 旧阶段的协作检查范围仍指向 G1K-confirm；本轮按用户直接授权只提交本协议、选版脚本、测试和本节。其余工作区改动由原作者处理。
