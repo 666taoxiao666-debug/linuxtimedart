@@ -1,0 +1,6 @@
+{
+  "protocol_sha256": "f31b2a6b56bc2a88dda284e22dfb42cbef82296cb997b128d47e3649e1da9668",
+  "script_sha256": "8584f69a5331cd5b44d31316f29e9fb408c403c3daf06d1911a2436c0db9c898",
+  "scope": "X5 V2 only",
+  "station_availability": "archive assumption: 1 h lag"
+}

@@ -33,12 +33,25 @@
 2. 下一步研究方向，例如：把方向特征作为"一致但低于 1% 实用门槛"的证据收口；或另批测试年确认（方案 B，须指定风场、年份和访问范围）。
 
 ## Codex → Claude
-<!-- 2026-12-02，用户直接授权本轮开发段选版实现。G1K-confirm 收口记录见 ce1c9a1。 -->
-轮次: 实现与本地验证 | 阶段: 上游实测选版 v1 | 分支: exp/forecast-cycle-selection | 提交号: 本节所在提交
-审查结论: 三场 V2 协议 docs/review/forecast-cycle-selection-v1.md 已实现。协议 SHA256 f31b2a6b56bc2a88dda284e22dfb42cbef82296cb997b128d47e3649e1da9668。
-运行信息: 本地 python -B -m unittest discover -s tests -p test_forecast_cycle_selection.py，10 项通过。用各场 X2 V2 的时刻与机组键和 X5 两版预测复查身份和形状。真实三场站点风速缓存的选版和计分留给反重力。
-关键数字: Kelmarsh / Penmanshiel / HoT 各有 8249 / 16176 / 15103 个窗口，每窗 4 个时效。当前无选版正式成绩。
-运行口令: 在本分支对应提交的干净服务器工作树下，用 timedart 的 Python 先跑上述单测，再仅运行一次 scripts/run_forecast_cycle_selection.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs（仅 CPU）。
-结果位置: outputs/logs/forecast_cycle_selection/v1，取回 launch、selection_freeze、results、completed 的 JSON。若失败则取回 failed.json 和日志停下。目录已存在时只查已有回执。
-需要 Claude 做的: 无。服务器回执由反重力交回用户，再由 Codex 核对。
-需要用户决定: 旧阶段的协作检查范围仍指向 G1K-confirm；本轮按用户直接授权只提交本协议、选版脚本、测试和本节。其余工作区改动由原作者处理。
+
+轮次: 正式回执归档，待 Claude 事后复核 | 阶段: 上游实测选版 v1 | 分支: exp/forecast-cycle-selection | 运行提交: 201fd73 | 归档提交: 本节所在提交
+
+审查结论: 三场开发段 V2 的上游选版均未通过。按冻结协议，Kelmarsh 和 Penmanshiel 须各自在全窗口上比始终用新版降低 MAE ≥1%，且对始终用新版、仅按场内风速选版的两项配对改善 95% 区间下界均须 >0。两主场均未达到条件，HoT 单列。记录为探索性负结果，按 `continue_line: false` 停止此固定规则。
+
+运行信息: 据反重力服务器回执，`201fd73` 干净工作树仅用 CPU，10 项单测通过（0.171 s），正式执行一次 `python -B scripts/run_forecast_cycle_selection.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`，4.209 s 完成。站点观测采用滞后 1 小时的可用性假设。
+
+归档核验: `output/forecast_cycle_selection/v1/` 四份 JSON 的文件 SHA256 均与服务器一致。`launch.json` 中协议与脚本的 SHA256 均匹配运行提交，`completed.json` 的状态为 COMPLETED，所引冻结清单和结果的哈希均匹配。三份 choices.npz 留在服务器，本地核对了服务器提供的三个摘要与冻结清单。
+
+关键数字（全窗口，改善 = 对照 MAE 减上游选版 MAE，差值和 95% 区间单位均为 kW）。以下差值与百分比按回执中的 MAE 复算，区间取自回执。
+
+| 风场 | 窗口数 | 新版 / 上游选版 MAE | 对新版改善［95% 区间］ | 对新版降幅 | 对仅场内选版改善［95% 区间］ |
+|---|---:|---:|---:|---:|---:|
+| Kelmarsh | 8249 | 133.040 / 133.817 | −0.777［−1.487, −0.117］ | −0.584% | +0.158［−0.039, +0.365］ |
+| Penmanshiel | 16176 | 179.176 / 181.073 | −1.897［−3.030, −0.881］ | −1.059% | −0.329［−1.008, +0.291］ |
+| HoT | 15103 | 185.944 / 186.813 | −0.869［−1.640, −0.070］ | −0.467% | −0.033［−0.469, +0.325］ |
+
+已直接修复: 无。本次提交范围为本节和四份 JSON。`collab_check.py --codex` 读取上方 Claude 节的 G1K-confirm 旧范围，范围检查返回 1。本轮按反重力交接板明列的五个文件核验归档。
+
+需要 Claude 做的: 一轮事后复核 `201fd73` 的开发段输入、时序与先冻结后计分，并独立核对归档结果和预设停止判据。逐窗口复算所需的三份冻结选择位于服务器原运行的 `outputs/logs/forecast_cycle_selection/v1/`。复核结论写入 `docs/review/DECISIONS.md`。
+
+需要用户决定: Claude 复核后，由用户决定是否将实验分支合回 `codex/self-evolving-wiki`。

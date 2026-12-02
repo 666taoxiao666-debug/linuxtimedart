@@ -1,0 +1,125 @@
+{
+  "scope": "exploratory V2",
+  "farms": {
+    "Kelmarsh": {
+      "origins": 1405,
+      "windows": 8249,
+      "mae_kw": {
+        "latest": 133.0401026961476,
+        "farm": 133.97524228941714,
+        "station": 133.81714728559393,
+        "half": 133.11855452639045
+      },
+      "common_target_cells": 28873,
+      "common_target_mae_kw": {
+        "latest": 129.64577850657577,
+        "farm": 130.71445394797524,
+        "station": 130.5337833302299,
+        "half": 129.73543308319407
+      },
+      "gain_kw": {
+        "latest": -0.7770445894463194,
+        "farm": 0.15809500382320607
+      },
+      "gain_vs_latest_pct": -0.5840679416950119,
+      "ci95_gain_kw": {
+        "latest": [
+          -1.4874743720717745,
+          -0.11739172124470576
+        ],
+        "farm": [
+          -0.03884176251450669,
+          0.3649697224851324
+        ]
+      },
+      "station_old_fraction_origin_horizon": 0.4195729537366548,
+      "farm_old_fraction_origin_horizon": 0.4104982206405694,
+      "fallback_fraction_origin_horizon": {
+        "none": 0.8750889679715302,
+        "target_unavailable": 0.12491103202846975
+      },
+      "passes": false
+    },
+    "Penmanshiel": {
+      "origins": 1256,
+      "windows": 16176,
+      "mae_kw": {
+        "latest": 179.17599730277612,
+        "farm": 180.74427043299625,
+        "station": 181.07329432264524,
+        "half": 179.83482420165035
+      },
+      "common_target_cells": 56617,
+      "common_target_mae_kw": {
+        "latest": 173.27243601348056,
+        "farm": 175.06471650551998,
+        "station": 175.4407371663793,
+        "half": 174.02536774184378
+      },
+      "gain_kw": {
+        "latest": -1.8972970198691144,
+        "farm": -0.3290238896489939
+      },
+      "gain_vs_latest_pct": -1.0589013307753572,
+      "ci95_gain_kw": {
+        "latest": [
+          -3.0299515652878095,
+          -0.8809234349089741
+        ],
+        "farm": [
+          -1.0075740526555075,
+          0.291380872516977
+        ]
+      },
+      "station_old_fraction_origin_horizon": 0.4359076433121019,
+      "farm_old_fraction_origin_horizon": 0.42535828025477707,
+      "fallback_fraction_origin_horizon": {
+        "no_upwind_station": 0.06468949044585988,
+        "none": 0.8101114649681529,
+        "target_unavailable": 0.12519904458598727
+      },
+      "passes": false
+    },
+    "HoT": {
+      "origins": 2196,
+      "windows": 15103,
+      "mae_kw": {
+        "latest": 185.94395258425502,
+        "farm": 186.78001454270859,
+        "station": 186.81259933998285,
+        "half": 186.10144950180322
+      },
+      "common_target_cells": 45242,
+      "common_target_mae_kw": {
+        "latest": 175.57187856669185,
+        "farm": 176.68827870448817,
+        "station": 176.73178944169885,
+        "half": 175.7821854448793
+      },
+      "gain_kw": {
+        "latest": -0.8686467557278377,
+        "farm": -0.032584797274267885
+      },
+      "gain_vs_latest_pct": -0.4671551527518681,
+      "ci95_gain_kw": {
+        "latest": [
+          -1.6400528748498953,
+          -0.07020073466401944
+        ],
+        "farm": [
+          -0.46911062151984056,
+          0.32493210612928386
+        ]
+      },
+      "station_old_fraction_origin_horizon": 0.36145264116575593,
+      "farm_old_fraction_origin_horizon": 0.35655737704918034,
+      "fallback_fraction_origin_horizon": {
+        "no_upwind_station": 0.026183970856102003,
+        "none": 0.723816029143898,
+        "target_unavailable": 0.25
+      },
+      "passes": false
+    }
+  },
+  "continue_line": false
+}
