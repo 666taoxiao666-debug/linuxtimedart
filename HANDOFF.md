@@ -34,7 +34,7 @@
 
 ## Codex → Claude
 
-轮次: 正式回执归档，待 Claude 事后复核 | 阶段: 上游实测选版 v1 | 分支: exp/forecast-cycle-selection | 运行提交: 201fd73 | 归档提交: 本节所在提交
+轮次: 正式回执归档，待 Claude 事后复核 | 阶段: 上游实测选版 v1 | 分支: exp/forecast-cycle-selection | 提交号: 66f57e2（结果归档），201fd73（运行代码）
 
 审查结论: 三场开发段 V2 的上游选版均未通过。按冻结协议，Kelmarsh 和 Penmanshiel 须各自在全窗口上比始终用新版降低 MAE ≥1%，且对始终用新版、仅按场内风速选版的两项配对改善 95% 区间下界均须 >0。两主场均未达到条件，HoT 单列。记录为探索性负结果，按 `continue_line: false` 停止此固定规则。
 
