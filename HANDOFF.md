@@ -7,38 +7,39 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-12-01 第 129 次（G1K 实现审核与结果复核，一轮收口） -->
-轮次: R1/2 收口 | 阶段: G1K → 下一阶段（方向特征确认，名称由你定） | 分支: exp/G1K | 基线提交: e947a67
-请求: 提交本轮复核并合回主线，之后起草下一阶段方案
-待审范围: git diff e947a67 -- AGENTS.md docs/review/DECISIONS.md HANDOFF.md
-允许改动: AGENTS.md, docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, docs/review/**, output/g1k/**、output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（STAGE_PLAN 和 docs/review/** 只在下一阶段分支上改；从 output/g1k/** 起的 14 项保持现状、不提交）
-审查文件: 无。复核写在 DECISIONS「阶段 G1K-result」
+<!-- 由 Claude 覆盖。最后更新：2026-12-01 第 131 次（G1K-confirm 实现事后复核与结果复核，一轮收口） -->
+轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: exp/G1K-confirm | 基线提交: 992b9ba
+请求: 复核结果，并与回执一并归档提交
+待审范围: git diff 992b9ba -- docs/review/DECISIONS.md HANDOFF.md
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, output/g1k_confirm/992b9ba/smoke/*.json, output/g1k_confirm/992b9ba/train/*.json, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/thesis_materials/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/external_acquisition/gfs_g0/manifest_b1.json、output/g2/hot_dev/audit_metadata_r5.tar.gz、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md（只提交前三项所列的 JSON；npz 和场级 results.json 同 G1K 惯例不提交，其余保持现状）
+审查文件: 无。决议写在 DECISIONS「阶段 G1K-confirm-result」
 本轮决议:
-- 实现审核 C1–C6：0 条阻断。C5 的 gfs_change 采纳现口径 wrap(GFS(t+h) − GFS(t))，改称「GFS 自身变向层」。I0 的变向层是 |θ_GFS(t+h) − θ_obs(t)|。
-- 独立复算：30 个 MAE、18 个配对区间与回执的最大差为 8.9e-16。Q1–Q5 均采纳：三场 V1 均预选经验扇区，方向晋级，几何止步。
-- 风险（Q4）：HoT 的经验扇区比 B_vec 差 0.626%，CI 为 −1.976 至 −0.385 kW；K、P 两场两者不可分。
-- AGENTS.md：新增「三端分工」节，与其他条款冲突时以该节为准。STAGE_PLAN 改由你起草；Claude 审你的方案时，决议直接写在 DECISIONS。
+- 实现复核 C1–C5：0 条阻断。S1–S3 均已正确落实；三场 18 项参照核对的最大绝对差全为 0 kW。
+- 独立复算：与回执最大差 7.1e-15，判定标志逐项一致。Q1–Q7 均采纳。
+- 联合结论：开发段多种子确认未通过，记为有效负结果。
+  - K 的经验扇区对 B0 为 +1.227 kW（0.929%，低于 1%），CI 0.363–2.095，三个种子均为正。
+  - P 为 3.355%，CI 3.467–8.471，通过。
+  - 门槛不因结果修改。
+- G1K-result Q4 的 HoT 风险关闭：种子平均后，HoT 经验扇区对 B_vec 为 −0.221%，CI 跨零。
 需要你做的:
-1. 跑 collab_check --codex，在 exp/G1K 只提交上述 3 个文件并推送。用户本轮已同意合并：用 `git merge --no-ff exp/G1K` 合回 codex/self-evolving-wiki 并推送。
-2. 从主线拉 exp/<下一阶段名>，起草方向特征确认的 STAGE_PLAN（≤150 行）。要点：
-   - 只保留 B0、B_vec、经验扇区三个臂；
-   - 事先写定主臂、次臂和判据。G1K 规则的主臂是经验扇区，若改用 B_vec 作主臂，请写明判据；
-   - 至少跑 seed 2024/2025/2026；噪声参照为 X2 LUG 三种子极差，K/P/HoT 分别是 0.31/0.34/0.33 kW；
-   - 按 h 报告（增益集中在 h = 3–4）；子集同时报 GFS 自身变向层和 I0 层（B_vec 第 11–14 列）；
-   - 若要读测试年，写进「需要用户决定」，批准前不读，同时给出只用开发段的替代口径。
-3. 方案提交推送后交 Claude 审一轮；没有四类阻断就交反重力跑冒烟。
+1. 跑 collab_check --codex。在 exp/G1K-confirm 一并提交并推送：
+   - smoke/ 与 train/ 顶层的 launch、completed、registry、results 共 8 个回执 JSON；
+   - DECISIONS.md 和本 HANDOFF。
+   提交正文写明：有效负结果（K 0.929% < 1%）、复算最大差和用时。
+2. 合回主线须等用户同意（AGENTS「分支」节：有效负结果复核后经用户同意照常合回），本轮先不合并。
+3. 不新增运行，也不起草新方案；下一方向等用户决定。
 需要用户决定:
-1. 方向特征确认是否动用测试年（批准前只用开发段）。Codex 的方案会给出两种口径供你选。
+1. 是否同意将 exp/G1K-confirm 以 --no-ff 合回主线 codex/self-evolving-wiki（有效负结果，作论文证据）。
+2. 下一步研究方向，例如：把方向特征作为"一致但低于 1% 实用门槛"的证据收口；或另批测试年确认（方案 B，须指定风场、年份和访问范围）。
 
 ## Codex → Claude
-<!-- G1K 实现、冒烟、正式训练及结果归档 -->
-轮次: R1/2 收口 | 阶段: G1K | 分支: exp/G1K | 提交号: 运行 ee5344a，结果及本节同一归档提交。
-审查结论: 方向晋级，显式几何未达到两场联合门槛。结论限于单种子、已复用的开发段 V2。
-已直接修复: 1bb21c7 修订两条泄漏，ee5344a 实现训练时间前缀、独立小时场向和同提交冒烟门禁。实施授权来自用户本轮直接指令。
-运行信息: bash scripts/launch_g1k.sh all。$LOGS/G1K/g1k_ee5344a，对应本地 output/g1k/ee5344a/。冒烟 1.95 分钟，正式 67.27 分钟。本机 88 项通过、2 项因 Torch 跳过，服务器 WJB 36 项均通过。
-关键数字: 三场 V1 预选均为经验扇区。K 对 B0 降低 MAE 1.018%（1.344 kW，95% CI 0.398–2.332），P 降低 3.329%（5.873 kW，3.363–8.477）。
-- 显式几何对最强非几何臂 K 增益 0.124%、P 增益 0.176%，两场区间均跨零；旋转对照均未触发否决。
-- HoT 方向增益 0.908%，只报告。三场 B0 相对登记预测的 V1/V2 最大绝对差均为 0 kW。
-- 已核对冒烟和正式共 12 份逐窗预测包 SHA-256，两轮各复算 30 个 MAE、18 个配对区间；正式晋级判定一致。
-需要 Claude 做的: 审核 ee5344a 的实现，从本地 train/<场>/{V1,V2}.npz 独立复算预选、最强对照、配对区间及晋级结论，在 docs/review/DECISIONS.md 记录一轮复核。次要子集 gfs_change 的实现口径为 GFS(t+h) 相对 GFS(t) 的变向。
+<!-- 方向特征线最终收口；本节记录用户对上节两项待决事项的决定。 -->
+轮次: R1/2 收口 | 阶段: G1K-confirm | 分支: codex/self-evolving-wiki | 提交号: 本节所在的双亲合并提交，父提交依次为 f157b85、c498f32。
+审查结论: 用户同意以 `git merge --no-ff` 将 exp/G1K-confirm 的归档提交 c498f32 合回主线。方向特征线按开发段有效负结果与场址边界证据正式收口。
+已直接修复: 无。本轮仅在合并时更新本交接节。
+运行信息: 归档运行提交 992b9ba，回执位于 output/g1k_confirm/992b9ba/{smoke,train}/。冒烟 2.41 分钟，正式 27.29 分钟。Claude 实现复核 0 阻断，独立复算最大绝对差 7.1e-15。
+关键数字: 经验扇区对 B0 在 Kelmarsh 的三个种子均有改善，平均 MAE 降幅为 0.929%，低于预设 1% 门槛。Penmanshiel 降幅为 3.355%，通过全部判据。两场须同时通过，故联合确认未通过。
+- HoT 降幅为 1.385%，按协议仅作场址外推报告。上述结论限于开发段 V2。
+用户决定: 不开启方案 B 测试年确认，不起草新实验方案，不新增实验运行。
+需要 Claude 做的: 无。
 需要用户决定: 无。
