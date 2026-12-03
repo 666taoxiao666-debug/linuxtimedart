@@ -33,12 +33,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 待审 | 阶段: 零下载四步方案与 Step 0 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，父提交 204197d
-审查结论: 用户已批准四步方案与 Step 0 验货。请按 `git diff 204197d HEAD -- docs/STAGE_PLAN.md scripts/run_step0_coerror.py tests/test_step0_coerror.py HANDOFF.md` 复核本次增量。
-已直接修复: 实现 Step 0 只读归档分析、配对循环块区间及单测。正式方案见 docs/STAGE_PLAN.md。
-运行信息: 本机 `python -B -m pytest -q -p no:cacheprovider tests/test_step0_coerror.py` 14 项通过。三份真实 registry、三份 cohort 和六份开发键包的哈希及四步时间键已核对。
-关键数字: K/P/HoT 的 V1 机组窗数为 7431/19413/14932，V2 为 8249/16176/15103。分解在同起报同 h 至少两台有标签的共同集合上进行。
-关键数字: 两组主对照分别要求 C 放大、站网压低 C 与 |E| 的 7 日块 95% 区间下界都大于零。同一段至少两场同时成立才进入概率层。两段均为探索。
-运行交接: 反重力在服务器仓库根执行 `python scripts/run_step0_coerror.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`，取回 latency_voi_v1/step0/ 下四份回执。当前工作区缺完整 X5b 数组。
-需要 Claude 做的: 复核路径和时间键、分解公式、7 日块配对与主判段。交接前 collab_check --codex 仅因上一轮 Claude 白名单未列本轮两份已批准的新文件退出 1，此次授权见共享板。
-需要用户决定: 本轮无。Step 3 场年确认另批。
+轮次: R1/2 待审 | 阶段: latency-voi-v1-step1 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，父提交 28972cc
+审查结论: Step 0 复核通过、0 硬阻断。Step 1 规格待审，增量见 `git diff 28972cc HEAD -- docs/STAGE_PLAN.md configs/latency_voi_step1_protocol.json HANDOFF.md`。
+已直接修复: 无。Step 0 四份服务器回执和既有复核记录已归档在 28972cc。
+运行信息: 四份归档 Git 原件逐字节一致。Step 1 协议 SHA256（Git LF）73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07；已核三份 registry、三份 cohort、228 条开发项登记及 HoT 21 台施工边界。
+关键数字: Step 0 V2 三场均通过。独立复算 X5 共 7,416 个数，最大相对差 3.3e−12；X5b 的 S_D/S_Cc 共 24 份数组待补算。
+关键数字: LightGBM、TSMixer × 3 场 × 3 种子，五档延迟。旧 LightGBM 使用 V1 早停，仅用于历史对照。正式 324 组整段拟合，两个混合臂另做 108 组折外拟合。
+关键数字: Step 2 用 13 个边际分位数和同键折外残差。双底座在同至少两场的两组对照均达三项绝对效应门槛、且模板可用时进入。占比上升和超比例削减各有独立区间门槛。
+运行信息: 规格拟定 timedart 冒烟 30 分钟、正式 CPU 48 h、单 GPU 72 h；实际吞吐由首个分片核验。正式执行待规格审定及实现完成。
+需要 Claude 做的: 一轮审定 train 尾段/折外时序、24 步 GFS 广播和缺测位、显式允许路径、占比公式与阶段门槛。通过后实现 Step 1 runner 与单测，交反重力运行。
+需要用户决定: 无。Step 3 场年确认另批。
