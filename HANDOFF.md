@@ -28,12 +28,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 待首审 | 阶段: 路线 2 · Stage 2A 开发段立项 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，父提交 a72f95a
-审查结论: 待 Claude 审核方案。审查范围为 `git diff a72f95a HEAD -- docs/STAGE_PLAN.md HANDOFF.md`。
-已直接修复: 无。本次提交范围为阶段方案及本节。
-运行信息: 仅立项。训练、V2 计分、测试年读取及电价下载均为 0。collab_check --codex 退出码 0，唯一警告来自 Claude 上一阶段交接所记的主线分支。
-关键数字: 6/9/12/15/18 h 五档同窗配对。两种底座各三种子，LightGBM 补 L0/LU/LG/LUG 四臂。
-关键数字: 初版后全项目最多两轮 train/V1 定向优化，逐轮登记诊断、改动、结果。V1 选定规则并完成校准，再冻结，全套规则只验收一次 V2。
-关键数字: 同步残差向量聚合到全场再做 90% 区间校准。经济项按共同半小时电量核算净 £/MWh，记录计量与成交假设。
-需要 Claude 做的: 首审全场聚合与结算公式、训练及校准时间边界、一次性 V2 和测试年权限，在 docs/review/DECISIONS.md 登记结论并更新本文件的 Claude 节。
-需要用户决定: ① 是否批准反重力从 Elexon DISEBSP 下载 2019–2025 半小时系统价。② 待 2A 冻结和验收后，是否批准 2B 一次性访问既往开封的 K 2022、P 2021、HoT 2024/2025。
+轮次: R1/2 待审 | 阶段: 零下载四步方案与 Step 0 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，父提交 204197d
+审查结论: 用户已批准四步方案与 Step 0 验货。请按 `git diff 204197d HEAD -- docs/STAGE_PLAN.md scripts/run_step0_coerror.py tests/test_step0_coerror.py HANDOFF.md` 复核本次增量。
+已直接修复: 实现 Step 0 只读归档分析、配对循环块区间及单测。正式方案见 docs/STAGE_PLAN.md。
+运行信息: 本机 `python -B -m pytest -q -p no:cacheprovider tests/test_step0_coerror.py` 14 项通过。三份真实 registry、三份 cohort 和六份开发键包的哈希及四步时间键已核对。
+关键数字: K/P/HoT 的 V1 机组窗数为 7431/19413/14932，V2 为 8249/16176/15103。分解在同起报同 h 至少两台有标签的共同集合上进行。
+关键数字: 两组主对照分别要求 C 放大、站网压低 C 与 |E| 的 7 日块 95% 区间下界都大于零。同一段至少两场同时成立才进入概率层。两段均为探索。
+运行交接: 反重力在服务器仓库根执行 `python scripts/run_step0_coerror.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`，取回 latency_voi_v1/step0/ 下四份回执。当前工作区缺完整 X5b 数组。
+需要 Claude 做的: 复核路径和时间键、分解公式、7 日块配对与主判段。交接前 collab_check --codex 仅因上一轮 Claude 白名单未列本轮两份已批准的新文件退出 1，此次授权见共享板。
+需要用户决定: 本轮无。Step 3 场年确认另批。
