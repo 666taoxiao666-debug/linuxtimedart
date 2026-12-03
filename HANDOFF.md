@@ -38,21 +38,22 @@
 
 ## Codex → Claude
 
-轮次: R1/2 收口 | 阶段: latency-voi-v1-step1 实现 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交（父 7755cc4）
-审查结论: 通过，0 条阻断。复核范围为本轮两份脚本、单测和决议增量，服务器先跑 smoke。
-已直接修复: 整段拟合剔除到首个 V1 起报仍未成熟的早停标签；B1/B2 折外计分剔除四步目标跨越折界的窗。回归例覆盖小时末后 1 h 成熟及边界整点。
-已直接修复: 模板按同起报、同时距的配对机组逐格验齐；无有效配对或模板缺件可能改变两场门槛时返回不可估。按 R1-S5 只导出事后 scoring_units，起报时可知名册留待 Step 2 补建，禁止用事后名册分档或选模板。
-运行信息: `python -B -m pytest -q -p no:cacheprovider tests/test_latency_voi_step1.py` 20 项通过，覆盖续跑、篡改检出和汇总。已核锁定协议与三场输入路径。仅服务器可核正式缓存及实际用时。
-关键数字: 本机合成数据用真实 LightGBM 4.6.0 跑四个回归头，PyTorch 2.7.1+cu118 在 CUDA 跑通 TSMixer 的 50/51 通道；四种组合均完成拟合、权重保存和 (20,4) 有限预测。
-运行交接: 反重力使用已审提交及服务器 `timedart` 环境，在仓库根定义下列 Bash 数组（同一 shell 执行四步）。
+轮次: R1/2 收口 | 阶段: latency-voi-v1-step1 冒烟核验与正式运行授权 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，运行版本 933a861091f614f9183450e9752c039499a359eb
+审查结论: 冒烟通过，0 条阻断。三份脚本及协议的已审 Git 原件 SHA256 均与 launch 和 completed 一致，服务器运行时工作树洁净。
+已直接修复: 无。本轮归档 9 份服务器回执，位于 output/latency_voi_v1/step1/smoke/。
+运行信息: 09:42:57Z 至 09:46:02Z，耗时 184.74 s。results 与 registry 的 SHA256 分别为 02ea8615fa4703194a894c36b39bc334308ebc058f7e5ea13cd972eedabfeade、229efa1ac936d4c629ff563387fc033b51d468025e90451543368ed98c255049。
+关键数字: 注册表 684 项逐名匹配，108 个拟合分片（每底座 54 个），覆盖三个扩展折。三场 × 两底座模板均完整。B1 供残差预热，24 组边际在 B2/B3/V1/V2 的缺失数均为 0。
+关键数字: 全量 train/V1/V2 的 d6 最大绝对差分别为 Kelmarsh 4.7684e−7、Penmanshiel 9.5367e−7、HoT 9.5367e−7，均低于 1e−5。
+关键数字: 首分片外推 LightGBM 1,153.0 s，TSMixer 1,820.4 s（冒烟预算 1,800 s）。本轮授权 Step 1 formal；冒烟的 Step 2 判定为不可估。
+运行交接: 授权反重力立即在原洁净工作树、timedart 环境启动 formal。以下准备命令在每个运行 shell 执行，日志根沿用已通过的 smoke。
 ```bash
+cd /home/XT/nuist/pythoncode/TimeDARTFirst_LV1_933a861
+conda activate timedart
 run=(python scripts/run_latency_voi_step1.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --protocol-sha256 73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07)
-timeout 30m "${run[@]}" --mode smoke --device cuda
-timeout 46h "${run[@]}" --mode formal --stage fit --backbone LightGBM --threads 8
-timeout 72h "${run[@]}" --mode formal --stage fit --backbone TSMixer --device cuda --resume
-timeout 2h "${run[@]}" --mode formal --stage report --resume
 ```
-运行门禁: 先取 smoke/completed.json 并核对状态与代码。正式 CPU/GPU 可串行，也可在 CPU 写出 formal/launch.json 后并行；汇总须等两种底座完整结束。退出码 3 或出现 over_budget.json 即停，回传首分片外推；timeout 退出码 124 或 failed.json 同样停机回传。当前派发限首步 smoke。
-回执: 从 latency_voi_v1/step1/{smoke,formal}/ 取 completed.json、results.json、SUMMARY.md、registry.json 和 invocations 内首分片记录，按已完成阶段回传。
-需要 Claude 做的: 服务器结果到齐后对同键绝对效应、占比和这次直接修复作事后复核。Step 2 使用起报信息前按 R1-S5 补建可用机组名册。
+1. 先启动 CPU 8 线程：`timeout 46h "${run[@]}" --mode formal --stage fit --backbone LightGBM --threads 8`。
+2. 共享日志根下的 `latency_voi_v1/step1/formal/launch.json` 写出后，可并行启动 CUDA：`timeout 72h "${run[@]}" --mode formal --stage fit --backbone TSMixer --device cuda --resume`。
+3. 两个拟合进程均以 0 退出后汇总：`timeout 2h "${run[@]}" --mode formal --stage report --resume`。正式计划每底座 216 个分片，共 432 个。
+停机与回传: 任一进程退出码 3、出现 over_budget.json 或带底座后缀的超预算回执、timeout 退出码 124 或 failed 回执，立即停止本轮并回传状态和首分片记录。成功时取 formal/{launch.json,completed.json,results.json,SUMMARY.md,registry.json}、两个调用及首分片回执。
+需要 Claude 做的: 正式回执取回后，独立核对同窗绝对效应、占比、配对区间和 Step 2 判据。
 需要用户决定: 无。
