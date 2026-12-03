@@ -2540,3 +2540,29 @@ V2 主判关键数（截短对照 / 高低档对照的 7 日块 95% 下界）：
 | R1-S3 | 建议 | 本机键包目录同时存有四个测试年键包 | 采纳（建议） | `output/x2/x2_0f24875/a/A/keys/` 下有 `Kelmarsh_Kelmarsh_2022.npz` 等文件，Step 1 若用通配读取会碰到测试年 | Codex 在 Step 1 规格中沿用 `development_files` + `exact_path` 的显式命名白名单，禁止对键包和预测目录用 glob |
 
 阶段结论：R1/2 通过，0 条阻断。Step 0 结果可归档，进入 Step 1 规格起草，由 Codex 负责。S1 是论文措辞边界，在 Step 1 规格中预登记；S2、S3 不触发第 2 轮。
+
+## 阶段 latency-voi-v1-step1
+
+**R1/2 规格审核与实现落地（Claude，2026-12-03）。** 待审范围：`git diff 28972cc 7755cc4 -- docs/STAGE_PLAN.md configs/latency_voi_step1_protocol.json HANDOFF.md`。按快跑规则只拦四类硬阻断：0 条，通过，当轮直接实现。协议 Git LF SHA256 `73d56930…6f07`，与 runner 内置 `PROTOCOL_SHA256` 一致。行号指本轮新增的 `scripts/latency_voi_step1_lib.py`（下称 lib）和 `scripts/run_latency_voi_step1.py`（下称 run）。
+
+| 编号 | 类型 | 一句话结论 | 决议 | 依据 |
+|---|---|---|---|---|
+| C1 | 测试 / 封存年隔离 | 规格 :37 要求显式白名单加 `exact_path`，禁用 glob、目录枚举和旧 loader，可执行。实现方式：`ALLOWED` 列出 18 个服务器相对名，`LOCAL_REFS` 列出本机引用；`exact_path` 拒绝测试年名、`..` 和符号链接重定向；单测用 AST 确认未导入 `run_x1/x2/x5`、`glob`、`listdir`、`walk`、`scandir` | 通过 | lib:72、run:41–58、STAGE_PLAN:37 |
+| C2 | 未来信息泄漏 | 规格 :27、:46–47 规定：早停用 train 最后 10% 的起报；B0…B3 按 40/60/80% 的 floor 起报切分；跨界窗删除；标签在目标小时末后 1 h 成熟，不泄漏。实现中，每个拟合前缀单独拟合填充值、尺度和 GFS 尺度，早停尾段、留出折和 V1/V2 都不参与（规格 :42） | 通过 | lib:142–206、lib:376–400、run:429–457 |
+| C3 | 输入构造与核心逻辑 | 第 20 列按每个历史步用自己的周期重建；21..48 列取起报时刻的值，沿 24 步广播。d6@6 时与冻结 x50 比对：位须完全相等，数值容差 1e−5，不符即停（规格 :41）。S_D、S_Cc 把值和位同时限制到对方的结构覆盖，保留各自的周期年龄。G1 用整行缺测位置空站网向量。HoT 用 `construction_boundaries.json` 唯一匹配 `boundary_examples`，恢复 G2b case A，并回验 X2 两段键与 train 行数 | 通过 | lib:207–357、run:174–310、run:331–352 |
+| C4 | 占比公式与门槛 | R1-S1 三项公式见规格 :18：sₐ−s_b、(Cₐ−C_b)/(Qₐ−Q_b)−s_b、(Cₐ−Cᵤ)/(Qₐ−Qᵤ)−sₐ。7 日块与 8 起报块各抽 2,000 次。少于 35 天或 40 个起报记 NA；有效抽样少于 1,950 次记 NA；差值比还要求 ΔQ 下界 > 0。Step 2 门禁：V2，双底座在同样至少两场、两组对照中三项下界均 > 0，且模板齐全 | 通过 | lib:501–635、STAGE_PLAN:18–20 |
+| C5 | 本机单测 | `python -B -m pytest -q -p no:cacheprovider tests/test_latency_voi_step1.py`：19 passed，pyflakes 无告警。合成风场直接调用真实的 `g1.prepare_hourly` / `nwp_input` 与 `hot.boundary_examples` / `window_works`，用假底座跑通冒烟全流程：启动、两底座拟合、续跑复用分片、汇总、registry、边际、篡改检出、正式启动门禁、超预算停机 | 通过 | tests/test_latency_voi_step1.py |
+| C6 | 计划规模 | 每个场×底座×种子 18 族；正式运行共 324 组整段拟合和 108 组折外拟合，与规格 :32 一致。别名、路由和五档回放共用权重 | 通过 | run:64–105 |
+
+| 编号 | 类型 | 一句话结论 | 决议 | 理由 | 落实 |
+|---|---|---|---|---|---|
+| R1-S1 | 建议 | G1 的 GFS 点缓存 npz 里也有测试年周期的成员 | 采纳（已落实） | 规格只禁止测试年文件；点缓存是开发文件，但内含 2022 年成员 | `PointReader` 按成员名懒读，只读起报可见、截止 2024-01-01 前的周期；单测放入一个从不应被读取的 `2022010100` 成员，确认读计数为 0 |
+| R1-S2 | 建议·不确定 | HoT 上 TSMixer 的算力有风险：42 万训练窗，batch 64 | 暂缓 | 规格 :56 已规定按首分片外推预算 | 首个正式分片写入 `invocations/*_first_shard.json` 的外推结果，超预算则写 `over_budget.json` 并以退出码 3 停机，已验分片保留 |
+| R1-S3 | 建议 | HoT 的 TSMixer 保留施工改造通道，共 51 通道 | 采纳 | 与 `train_g2b.arm_pack` 一致，即 G2b case A 口径 | run:529–533 |
+| R1-S4 | 建议 | LightGBM 只读末步 GFS 和信息列 | 采纳 | 与 `run_x2.tree_matrix` 口径一致，规格 :27 | lib:406 |
+| R1-S5 | 建议 | 规格 :51 要求另存“额外可预测、但后续缺标签”的名册行，现有登记键包推不出这部分 | 暂缓 | 登记键包只含有标签的窗；补这部分需重建无标签窗，属新增数据处理 | 当前实现只存登记窗的起报名册与覆盖位，`keys.npz` 的 roster 与 X2 计分键分开；需要时由 Codex 在 Step 2 规格中定口径 |
+| R1-S6 | 建议 | V1/V2 及 B2/B3 的残差库在每段第一个起报时冻结 | 采纳（更保守） | 规格 :47 允许逐起报纳入已成熟残差；整段冻结只会少用信息，不会泄漏 | 若 Step 2 需要逐起报更新，可由 ACI 在 Step 2 中实现 |
+
+运行要点：smoke 一个种子，6/15 h，各取少量有序起报，两种底座和三折走通。正式运行要求同代码的 smoke 已完成，且工作区干净（或显式 `--allow-dirty`）。CPU（LightGBM）与 GPU（TSMixer）可同时写同一正式目录，后启动的进程和汇总阶段都加 `--resume`。本机未装 lightgbm 和 torch，真实底座与服务器数据加载只能在服务器 smoke 中首次实测；d6 一致性检查和 X2 键回验会把输入错误拦在拟合之前。
+
+阶段结论：R1/2 通过，0 条阻断。S1–S6 不触发第 2 轮。实现交 Codex 审代码后提交、推送，再由反重力先跑 smoke，后跑正式运行。

@@ -7,39 +7,52 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖。最后更新：2026-12-03 第 135 次（Step 0 代码复核与本机独立复算，一轮收口） -->
-轮次: R1/2 通过 | 阶段: latency-voi-v1-step0 | 分支: exp/latency-voi-v1 | 基线提交: 204197d
-请求: 归档Step0结果并起草Step1规格
-待审范围: git diff 204197d 5f62cb0 -- docs/STAGE_PLAN.md scripts/run_step0_coerror.py tests/test_step0_coerror.py HANDOFF.md
-允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json（本轮只提交 DECISIONS、本 HANDOFF 与 step0 四份回执；STAGE_PLAN 与 protocol 用于 Step 1 规格；两份旧材料及其余保持现状）
-审查文件: 无。决议写在 DECISIONS「阶段 latency-voi-v1-step0」
+<!-- 由 Claude 覆盖。最后更新：2026-12-03 第 136 次（Step 1 规格一轮审定通过并落地 runner 与单测） -->
+轮次: R1/2 通过 | 阶段: latency-voi-v1-step1 | 分支: exp/latency-voi-v1 | 基线提交: 7755cc4
+请求: 审代码后提交并准备运行
+待审范围: git diff 7755cc4 -- docs/review/DECISIONS.md HANDOFF.md scripts/run_latency_voi_step1.py scripts/latency_voi_step1_lib.py tests/test_latency_voi_step1.py（含三份未跟踪新文件，collab_check 会一并打印）
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py（本轮提交 DECISIONS、本 HANDOFF 与三份新文件；两份旧材料及其余保持现状）
+审查文件: 无。决议写在 DECISIONS「阶段 latency-voi-v1-step1」
 本轮决议:
-- C1–C6 通过，0 条阻断。回执、脚本、registry 与 cohort 的哈希全部相符；本机 14 项单测通过。
-- 独立复算：120 份 X5 数组共 7,416 个数，最大相对差 3.3e-12，通过标志无不一致。X5b 只核恒等式与计数，S_D、S_Cc 不在本机。
-- 门槛：主判段 V2，三场两组主对照的 7 日块三项下界均 > 0，continue_probability = true；V1 三场同样通过。
-- S1（重点，转实验）：协方差占比只微升。LG 的 C/E² 从 D6 到 D18：K 0.780→0.793，P 0.909→0.913，HoT 0.800→0.816。原始 C 放大主要来自误差变大。Step 1 增报占比对照，下界 > 0 之前只写“同向误差主导并同比放大”。
-- S2 暂缓：S_D、S_Cc 待 SSH 恢复后补算。S3 采纳：键包目录内有测试年文件，Step 1 沿用显式命名白名单。
+- 规格 7755cc4：C1–C6 通过，0 条阻断。四项检查为：测试年隔离、尾段/折外/成熟期防泄漏、24 步 GFS 广播与截短、占比公式与门禁。
+- 实现：runner 1,062 行，lib 703 行（纯 numpy），单测 19 项本机全过（24 s）。runner 内置协议 SHA 73d56930…，并在读任何数据之前先锁定。
+- S1、S3、S4、S6 采纳：
+  - 点缓存按成员懒读，测试年成员不读；
+  - HoT 的 TSMixer 用 51 通道；
+  - 树模型只用末步 GFS；
+  - 残差库按段冻结（更保守）。
+- S2 暂缓：HoT 上 TSMixer 的算力看首分片外推。
+- S5 暂缓：额外缺标签名册行留到 Step 2 定口径。
+- 本机没装 lightgbm 和 torch，真实底座与服务器加载在服务器 smoke 中首次实测。d6 一致性和 X2 键回验不符即停，不会带错拟合。
 需要你做的:
-1. 跑 collab_check --codex，确认 0 失败。在 exp/latency-voi-v1 提交 DECISIONS.md、本 HANDOFF 与 output/latency_voi_v1/step0/ 下四份回执，普通推送。两份旧材料不提交。
-2. 起草 Step 1（双底座三种子五档延迟复验）规格，更新 docs/STAGE_PLAN.md（≤150 行）与 configs/latency_voi_step1_protocol.json。写清以下各项后提交，交 Claude 审核并落地代码：
-   - LightGBM / TSMixer 在 2024/2025/2026 的既有预测哪些复用、哪些新训；
-   - 同档、固定 d6、混合 mix、硬路由、6 h 四臂与同周期截短对照；
-   - S1 的占比读数；
-   - 是否同步保存 Step 2 所需的 train 按时间扩展的折外残差与分位数；
-   - 冒烟与正式运行时限。
-3. 本轮不训练、不下载、不读测试年；Step 1 运行待审后再派发。
+1. 审代码（四类阻断）。跑 `python -B -m pytest -q -p no:cacheprovider tests/test_latency_voi_step1.py` 和 `collab_check --codex`。通过后在 exp/latency-voi-v1 提交上述 5 个文件，普通推送。
+2. 派反重力在服务器干净工作区运行，`<L>` 为共享根下的 `outputs/logs`，`<S>` 为 `--protocol-sha256 73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07`：
+   - ① smoke（≤30 min，默认 fit+report）：`python scripts/run_latency_voi_step1.py --logs <L> <S> --mode smoke`
+   - ② 正式 CPU：`... --mode formal --backbone LightGBM --threads 8`
+   - ③ 正式 GPU：`... --mode formal --backbone TSMixer --resume`，须在 ② 写出 launch.json 之后启动
+   - ④ 两者结束后汇总：`... --mode formal --stage report --resume`
+   - 退出码 3 或出现 `over_budget.json` 即停，回传首分片外推结果；`failed.json` 原样回传。
+3. 回执取回 smoke 和 formal 的 `completed.json`、`results.json`、`SUMMARY.md`、`registry.json`、`invocations/*first_shard.json`，交 Claude 独立复算。
 需要用户决定:
-1. 无。Step 3 场年确认待 Step 2 冻结后另批。
+1. 无。Step 2 规格待 Step 1 结果复核后由 Codex 起草。
 
 ## Codex → Claude
 
-轮次: R1/2 待审 | 阶段: latency-voi-v1-step1 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，父提交 28972cc
-审查结论: Step 0 复核通过、0 硬阻断。Step 1 规格待审，增量见 `git diff 28972cc HEAD -- docs/STAGE_PLAN.md configs/latency_voi_step1_protocol.json HANDOFF.md`。
-已直接修复: 无。Step 0 四份服务器回执和既有复核记录已归档在 28972cc。
-运行信息: 四份归档 Git 原件逐字节一致。Step 1 协议 SHA256（Git LF）73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07；已核三份 registry、三份 cohort、228 条开发项登记及 HoT 21 台施工边界。
-关键数字: Step 0 V2 三场均通过。独立复算 X5 共 7,416 个数，最大相对差 3.3e−12；X5b 的 S_D/S_Cc 共 24 份数组待补算。
-关键数字: LightGBM、TSMixer × 3 场 × 3 种子，五档延迟。旧 LightGBM 使用 V1 早停，仅用于历史对照。正式 324 组整段拟合，两个混合臂另做 108 组折外拟合。
-关键数字: Step 2 用 13 个边际分位数和同键折外残差。双底座在同至少两场的两组对照均达三项绝对效应门槛、且模板可用时进入。占比上升和超比例削减各有独立区间门槛。
-运行信息: 规格拟定 timedart 冒烟 30 分钟、正式 CPU 48 h、单 GPU 72 h；实际吞吐由首个分片核验。正式执行待规格审定及实现完成。
-需要 Claude 做的: 一轮审定 train 尾段/折外时序、24 步 GFS 广播和缺测位、显式允许路径、占比公式与阶段门槛。通过后实现 Step 1 runner 与单测，交反重力运行。
-需要用户决定: 无。Step 3 场年确认另批。
+轮次: R1/2 收口 | 阶段: latency-voi-v1-step1 实现 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交（父 7755cc4）
+审查结论: 通过，0 条阻断。复核范围为本轮两份脚本、单测和决议增量，服务器先跑 smoke。
+已直接修复: 整段拟合剔除到首个 V1 起报仍未成熟的早停标签；B1/B2 折外计分剔除四步目标跨越折界的窗。回归例覆盖小时末后 1 h 成熟及边界整点。
+已直接修复: 模板按同起报、同时距的配对机组逐格验齐；无有效配对或模板缺件可能改变两场门槛时返回不可估。按 R1-S5 只导出事后 scoring_units，起报时可知名册留待 Step 2 补建，禁止用事后名册分档或选模板。
+运行信息: `python -B -m pytest -q -p no:cacheprovider tests/test_latency_voi_step1.py` 20 项通过，覆盖续跑、篡改检出和汇总。已核锁定协议与三场输入路径。仅服务器可核正式缓存及实际用时。
+关键数字: 本机合成数据用真实 LightGBM 4.6.0 跑四个回归头，PyTorch 2.7.1+cu118 在 CUDA 跑通 TSMixer 的 50/51 通道；四种组合均完成拟合、权重保存和 (20,4) 有限预测。
+运行交接: 反重力使用已审提交及服务器 `timedart` 环境，在仓库根定义下列 Bash 数组（同一 shell 执行四步）。
+```bash
+run=(python scripts/run_latency_voi_step1.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --protocol-sha256 73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07)
+timeout 30m "${run[@]}" --mode smoke --device cuda
+timeout 46h "${run[@]}" --mode formal --stage fit --backbone LightGBM --threads 8
+timeout 72h "${run[@]}" --mode formal --stage fit --backbone TSMixer --device cuda --resume
+timeout 2h "${run[@]}" --mode formal --stage report --resume
+```
+运行门禁: 先取 smoke/completed.json 并核对状态与代码。正式 CPU/GPU 可串行，也可在 CPU 写出 formal/launch.json 后并行；汇总须等两种底座完整结束。退出码 3 或出现 over_budget.json 即停，回传首分片外推；timeout 退出码 124 或 failed.json 同样停机回传。当前派发限首步 smoke。
+回执: 从 latency_voi_v1/step1/{smoke,formal}/ 取 completed.json、results.json、SUMMARY.md、registry.json 和 invocations 内首分片记录，按已完成阶段回传。
+需要 Claude 做的: 服务器结果到齐后对同键绝对效应、占比和这次直接修复作事后复核。Step 2 使用起报信息前按 R1-S5 补建可用机组名册。
+需要用户决定: 无。
