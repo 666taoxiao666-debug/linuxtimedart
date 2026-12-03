@@ -1,0 +1,32 @@
+{
+  "script_sha256": "4c99a6040813f82d38d8da0807a272b846630bb1e9daf09a206c7b7b6df3de1a",
+  "archives": {
+    "keys": [
+      "X2/x2_0f24875/a",
+      "A/registry.json",
+      "cc063f0116fa57f1ab1a979529e3b118a04103f9b6e47bf9427a581f5e7eb5b8"
+    ],
+    "X5": [
+      "X5/x5_e01cc6b/run",
+      "X5/registry.json",
+      "a7acc551a0a3bec40510fdd95379252d77f67cf050698f92cb525ef9cc03b288"
+    ],
+    "X5b": [
+      "X5/x5_b7018c0/mrun",
+      "X5/registry.json",
+      "00c3254de323ce1b58447a11267fb3989c64be4c28d674ef7d484996f1163746"
+    ]
+  },
+  "cohort_sha256": {
+    "Kelmarsh": "3b16371207304de9d5135d5215cc85720149b04413274290e83e7da173a157e2",
+    "Penmanshiel": "38a49513cfebf6b367106b58637e3e034d640b61d51ddaecb10d698b60ceb05a",
+    "HoT": "089708286efb71fc18b91782fdf2e0a85644cc96a70d72ff87a6dfa823bb20ee"
+  },
+  "splits": [
+    "V1",
+    "V2"
+  ],
+  "scope": "previously exposed development only",
+  "replicates": 2000,
+  "seed": 2024
+}

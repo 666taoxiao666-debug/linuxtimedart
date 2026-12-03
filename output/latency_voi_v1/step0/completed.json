@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETED",
+  "decision": {
+    "split": "V2",
+    "passing_farms": [
+      "Kelmarsh",
+      "Penmanshiel",
+      "HoT"
+    ],
+    "continue_probability": true
+  },
+  "results_sha256": "b9b6ed780dcc8c70233ebbdf5e622144e7681c93aaaf6fa3c622bbc7cceb0b82"
+}
