@@ -1,0 +1,204 @@
+{
+  "stage": "latency-voi-v1-step2",
+  "version": 1,
+  "scope": "CPU probability calibration of an announced turbine subset, evaluated on replayable development requests",
+  "step1_commit": "933a861091f614f9183450e9752c039499a359eb",
+  "step1_archive_commit": "398a5ef",
+  "input": {
+    "root": "<logs>/latency_voi_v1/step1/formal",
+    "sha256_raw": {
+      "completed.json": "6eb1de7df121746d132a3d7f5ebaf446cdbdb8d77b2d420939c7b5dd6a518e4c",
+      "results.json": "52afdd2ecf288a9cfb8648148cece5d54df1afab86b05d8f24d5a14d75540c8c",
+      "registry.json": "c492195def6dfcc4af13d135080a97ab28aed9f01ce3c2b6dc1eb1e6cc562ca4"
+    },
+    "step1_protocol_sha256_lf": "73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07",
+    "arrays": [
+      "marginals/{farm}/keys.npz",
+      "marginals/{farm}/{backbone}/{seed}/{info}_mix_d{delay}.npz"
+    ],
+    "verify": "Construct exactly 3 keys and 180 packs from the enumerated axes. Resolve with exact_path before opening, reject links, traversal, globs and other sources. Verify pinned completion/registry/results, status COMPLETED, mode formal, 3474 entries, enter_step2=true and code identity. Check each allowed archive's raw SHA256, size, named members, dtype and shape against registry; check duplicate keys, UTC target=issue+h, availability>=target_end+1h, raw label identity, quantile levels and monotonicity. B1 is warm-up. Stream packs; never enumerate arbitrary registry paths. The admission process may verify the digest of the combined files and inspect ZIP headers; the selection process can access only explicitly allowed development members for its phase, with a trusted admission receipt. Separate immutable issuance and scorer views by event time."
+  },
+  "axes": {
+    "utc_edges": {
+      "Kelmarsh": [
+        "2021-01-01",
+        "2021-07-01",
+        "2022-01-01"
+      ],
+      "Penmanshiel": [
+        "2020-01-01",
+        "2020-07-01",
+        "2021-01-01"
+      ],
+      "HoT": [
+        "2023-07-01",
+        "2023-10-01",
+        "2024-01-01"
+      ]
+    },
+    "backbones": [
+      "LightGBM",
+      "TSMixer"
+    ],
+    "seeds": [
+      2024,
+      2025,
+      2026
+    ],
+    "infos": [
+      "LG",
+      "LUG"
+    ],
+    "delays_h": [
+      6,
+      9,
+      12,
+      15,
+      18
+    ],
+    "horizons_h": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "marginal_levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+    ]
+  },
+  "asof": {
+    "schedule": "Every UTC hour in the requested segment with all four target hours in bounds. Predeclare requests independently of the existence of current forecast rows. Build roster before opening current forecast payload or scoring members.",
+    "rule": "Freeze train-registered units. At issue t request exactly those with a confirmed historical record at t-24h whose four outcome availability timestamps are all <=t. Use the matured (issue,turbine,available) stream only; availabilities reflect Step 1's conservative maturity rule. Do not consult current/future row existence, truth, eval_mask or scoring_units to identify online units. At split start, look back into the previous allowed segment; if historical record absent use empty set. Require at least 2. This defines the announced roster, not live turbine status.",
+    "forecast_features": "For that fixed roster fetch all archived turbine marginals, per-unit q50 and the as-issued m_d{delay} for h. The farm target bit must be identical across requested units (spatially shared GFS); mismatch is input error. Power descriptor=sum(q50)/roster capacity. All three arms share immutable rows, roster, bin features and forecast denominator.",
+    "missing": "A missing requested marginal or bit is an archive gap for the entire fixed request; never infer outages, shrink the roster or impute. Log intended and replayable requests and affected units by farm/h/regime. Score only exact roster sums with all raw truths present at that h. Separate forecast gap, missing truth and template shortfall. Restrict inference to this matched subset; no extrapolation to the plant fleet.",
+    "feedback": "Score only after forecast is recorded. Available time is max of member available times at that h. Maintain distinct prediction and scoring views; as-of roster and issued intervals must be invariant to permuting future truth/masks with forecast inputs fixed. Evidence limited by Step 1's originally label-filtered archive."
+  },
+  "templates": {
+    "source": "Frozen synchronized B2+B3 train OOF only. B1 supplies mature roster history and no marginal template. Per farm, backbone, seed, info, delay and h keep exact historical origins with the requested units co-observed, finite OOF forecasts, raw truth and all responses mature before library freeze. Fixed common cutoff is first V1 calendar issue. Historical membership may be a superset; project onto the requested roster. Cache computations by roster.",
+    "marginal_rank": "Compute historical PIT per unit from its contemporaneous OOF quantile curve at the observed outcome (linear inverse between distinct knots, midpoint probability of ties, boundary 0/1 beyond support). For each request compute historical power descriptors using those same units; fit equal-frequency bin edges on eligible train descriptors, linear quantile, merge duplicates, assign equality to right bin. Current m and historical m for the target h define binary coverage.",
+    "memory": "Take the latest W eligible distinct train origins in chronological order before computing bin edges and selection. Common support needs >=20 such origins for every method. Empty target power bin falls back to the full parent library for both Schaake methods. Report fallback and support.",
+    "power_only": "Uniform weights on power-bin origins, zero elsewhere.",
+    "power_coverage": "Convex mixture of uniform weights on matching power-and-bit origins and parent power weights. Child weight n/(n+k), n distinct child origins. If n=0 use parent exactly.",
+    "scenarios": "Use 51 systematic draws from the chronological cumulative weights at (j+0.5)/51, j=0..50. Use the same sampled historical origin across all turbines. For each turbine rank the selected historical PITs, break ties by selected UTC then draw index; reorder the current turbine marginal on its sorted rank probabilities (rank-0.5)/51. Interpolate at 13 known knots, hold endpoint quantiles outside their range. Sum kW per scenario and then interpolate empirical farm quantiles (linear).",
+    "direct": "Same center sum of current q50. For each of the same W historical projected origins obtain sum(truth-q50) for exactly the requested units. Add its unconditioned empirical residual quantiles to the current center. No joint rank shuffle. Same ACI and maturity policy."
+  },
+  "calibration": {
+    "arms": [
+      "power_only",
+      "power_coverage",
+      "direct"
+    ],
+    "modes": [
+      "static",
+      "ACI"
+    ],
+    "primary_mode": "ACI",
+    "target_miscoverage": 0.1,
+    "gamma": 0.01,
+    "alpha_clip": [
+      0.02,
+      0.4
+    ],
+    "rule": "Maintain separate alpha per method/farm/backbone/seed/info/delay/h. Static alpha=0.10. Forecast at alpha/2 and 1-alpha/2. Before each issue consume only earlier forecast records whose entire matching field truth is available<=issue, ordered by availability then source issue; each once. Miss=1 outside the actually issued closed interval. alpha <- clip(alpha + gamma*(0.10-miss)). No feedback/label for a gap. Same-issue forecasts are emitted before any own feedback. Reset alpha=0.10 and clear pending feedback at the start of each independent V1 replay and V2; retain allowed mature historical roster records. Freeze templates throughout V1/V2."
+  },
+  "selection": {
+    "train_library": [
+      "B2",
+      "B3"
+    ],
+    "selection_split": "V1",
+    "max_rounds": 2,
+    "default": {
+      "power_bins": 3,
+      "shrinkage_k": 40,
+      "memory_W": 256
+    },
+    "round1": {
+      "change": "shrinkage_k",
+      "candidates": [
+        20,
+        40,
+        80
+      ]
+    },
+    "round2": {
+      "one_knob_only": "Use incumbent V1 diagnostics. If >25% of paired primary requests have <20 child origins, try power_bins in [2,3,4]; otherwise try memory_W in [128,256,512]. Never cross grids."
+    },
+    "trigger": "Run a round only if baseline/incumbent power_coverage ACI fails to improve V1 interval score versus both controls or worsens absolute coverage error versus either, on the equal-farm aggregate. Stop early when met. Record candidate, diagnosis, metric and decision before each round.",
+    "objective": "Common keys across candidates and all three arms. Minimize equal-farm mean of power_coverage ACI 90% interval score normalized by issued roster capacity; equal weights for backbones, info, delay, seed and h. Retain a change only for strict improvement >1e-8 with no worsening (>1e-8) in aggregate absolute coverage error or replayable request fraction versus incumbent. Ties retain incumbent, otherwise fewer bins, stronger shrinkage, shorter memory in that order. One common selected configuration for all arms/farms; always retain baseline V1 diagnostics. For V1 aggregate coverage error use the equal-weight mean of farm/backbone absolute deviations computed after cell pooling. If V1 has no comparable support, retain the default and mark selection unestimable; do not choose from V2."
+  },
+  "evaluation": {
+    "metrics": [
+      "90% interval score kW and capacity-normalized",
+      "empirical coverage",
+      "absolute distance to 0.90",
+      "width kW and capacity-normalized",
+      "intended/replayable/scored counts",
+      "roster size and support/fallback by series"
+    ],
+    "score": "U-L+20*max(L-y,0)+20*max(y-U,0). Positive advantage is control minus candidate. Per farm/backbone on common (issue,h) compute score divided by actual issued roster rated kW, equal-weight the 3 seeds x 2 infos x 5 delays at each time cell (require all 30). Pool eligible (t,h) equally; publish all disaggregated results and seed ranges. Coverage error = absolute distance of the pooled hit rate to 0.90. Same paired support for all methods including ACI states used for primary scoring. Use the joint primary mask across both backbones and all primary arms. Build the online replay from archived issuance inputs on that common domain; retrospective truth only gates scoring and matured updates.",
+    "rated_kw_per_turbine": {
+      "Kelmarsh": 2050,
+      "Penmanshiel": 2050,
+      "HoT": 2300
+    },
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 2024,
+      "ci": [
+        0.025,
+        0.975
+      ],
+      "primary_days": 7,
+      "min_populated_days": 35,
+      "sensitivity_issues": 8,
+      "min_distinct_issues": 40,
+      "rule": "Circular overlapping blocks. Calendar spans first through last scheduled day including empties. Sensitivity on sorted distinct scored issues. Preserve co-occurring horizons, masks, both backbones and all methods and settings. Aggregate paired sums/counts within every resample; derive coverage nonlinearities after pooling. Repeat neither model fitting nor ACI within bootstrap; retain chronological issued predictions. Calendar blocks are shared on the same farm timeline across models. For sensitivity use the intersection of the two backbones' scored issue calendars for both."
+    },
+    "v2_gate": "After state/config/input/code/eligible-domain freeze, replay V2 once in order. On the same >=2 farms, BOTH backbones must have positive 7-day 95% lower bounds for BOTH paired interval-score gains (coverage-conditioned ACI vs power-only ACI and direct ACI) AND absolute coverage error must not increase vs either control on the identical keys (point criterion, comparison tolerance 1e-8). Each farm/backbone needs estimable common support. Publish widths and 8-issue sensitivity separately. Complete failure is negative; unestimable farms that could change threshold imply insufficient evidence. A pass permits requesting separate Step 3 authorization."
+  },
+  "v2_isolation": "The formal input integrity pass may hash bytes of combined NPZ containers. Optimization code can only open named B1/B2/B3/V1 arrays. Store an immutable V1 freeze then enable V2 access by member; separate invocation, no candidate iteration. A completed V2 result is read-only. Recover technical interruption only with identical digests and checkpoints, no second selection or scientific look.",
+  "run": {
+    "mode": [
+      "smoke",
+      "formal"
+    ],
+    "formal_phases": [
+      "select",
+      "accept"
+    ],
+    "max_cpu_threads": 8,
+    "smoke_wall_minutes": 30,
+    "gpu": false,
+    "retrain": false,
+    "root": "<logs>/latency_voi_v1/step2/{smoke,formal}",
+    "smoke": "Small chronological train/V1 slices, both backbones, one seed, d6/d15, both info sets and all 3 arms, synthetic delayed/missing/tie controls; V2 sealed. Smoke completeness tests plumbing, no efficacy gate.",
+    "outputs": [
+      "launch.json",
+      "inputs.json",
+      "roster_audit.json",
+      "v1_candidates.json",
+      "freeze.json",
+      "issued_intervals/",
+      "feedback_audit.json",
+      "results.json",
+      "SUMMARY.md",
+      "registry.json",
+      "completed.json"
+    ],
+    "integrity": "Lock LF protocol SHA before data I/O; log commit, runner/lib SHA, package versions, CPU threads, timings, input/member and ordered-key digests. freeze.json pins config, static template indices, tie rules, initial state, code and inputs. Verify identical freeze before accept. Stream chunks, atomic checkpoints; write completed last locking results and registry. Fail closed with failed.json; smoke timeout exit 124; no directory overwrite."
+  },
+  "boundary": "R1-S1: absolute C and |E| reductions across farms, no cross-farm claim of disproportionate reduction. R1-S5: retrospective scoring masks are scoring-only. Step 3 access and any Elexon MID download require separate user authorization."
+}
