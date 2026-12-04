@@ -1,0 +1,20 @@
+{
+  "elapsed_seconds": 31.57069981098175,
+  "gate": "NEGATIVE",
+  "identity": {
+    "code": {
+      "commit": "36aff42f420e18cdcdca77ed52f26f38ffea3c71",
+      "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+      "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+      "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+      "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+    },
+    "inputs": "9a460050ba09027a9f0d426ecb5aa682b8a7449e09e74f0accfdc2ff9ef3af02",
+    "mode": "formal"
+  },
+  "mode": "formal",
+  "registry_sha256": "14313121f66943f83a1aa54a0644e6f4a5df596bf0e5a652daabda36f04e651d",
+  "results_sha256": "75e436ad6605313d1b057f062cc755ff2f586f4f968ca393b9c44d4685bbed79",
+  "status": "COMPLETED",
+  "utc": "2026-12-04T03:00:48.108047+00:00"
+}

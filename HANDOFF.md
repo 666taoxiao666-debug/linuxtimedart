@@ -38,17 +38,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step2 实现自审与服务器运行 | 分支: exp/latency-voi-v1 | 提交号: 本节所在实现提交，规格 f977150
-审查结论: 通过，0 条硬阻断。按用户授权由 Codex 完成实现、单测及自审，见 docs/review/DECISIONS.md 的 latency-voi-v1-step2 节。
-已直接修复: 在本实现中拦截 Windows 根相对路径，用实目录重定向、跨底座缺口、未来真值与掩码置换、检查点及冻结文件篡改做回归。
-运行信息: 本机 Step 2、Step 1、Step 0 合计 58 项通过，pyflakes 通过。合成归档跑通 smoke、select、accept。本机无服务器 183 个真实输入包。
-关键数字: 58 项中 Step 2 有 24 项。LF 协议 8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5。每底座 30 格取共同支持，V1 最多两轮，V2 仅一次。
-需要 Claude 做的: 本阶段由反重力在服务器检出本实现提交，核对工程目录和工作区，在仓库根的同一 Bash 会话依次执行下列命令。已暂停 Claude 互调。
-1. `STEP2_LOGS=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`
-2. `STEP2_PIN=8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5`
-3. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode smoke --threads 8`；仅成功且 smoke/completed.json 为 COMPLETED 时继续。
-4. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode formal --phase select --threads 8`；仅成功且 formal/freeze.json、selected.json 齐备时继续。
-5. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode formal --phase accept --threads 8`；完成即取回结果。
-6. 根目录为 `$STEP2_LOGS/latency_voi_v1/step2/{smoke,formal}/`。取回 launch.json、inputs.json、freeze.json、selected.json、v1_candidates.json、roster_audit.json、feedback_audit.json、results.json、SUMMARY.md、registry.json、completed.json，formal 加 accept_launch.json。issued_intervals/ 留服务器。
-7. 非零退出立即停并取回日志及已有 failed.json。smoke 超时退出 124。仅同身份技术中断可用原命令续跑。正式 gate 取 PASS、NEGATIVE 或 INSUFFICIENT，三种均收口回传。
-需要用户决定: 无。
+轮次: R1/2 收口 | 阶段: latency-voi-v1-step2 正式结果归档 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，运行版 36aff42
+审查结论: V2 预设主判为有效负结果 NEGATIVE。三场两底座相对纯功率分档的 7 日块区间下界均小于零，0/3 场通过。复算与证据边界见 docs/review/DECISIONS.md。
+已直接修复: 无。
+运行信息: 归档 output/latency_voi_v1/step2/{smoke,formal}/ 下 13+15 份回执。两次运行均 COMPLETED，核对代码、协议、输入摘要、V1 锁参与 accept_launch 链。Step 0–2 联合单测 58 项通过。
+关键数字: formal/results.json SHA256 为 75e436ad6605313d1b057f062cc755ff2f586f4f968ca393b9c44d4685bbed79，registry.json 为 14313121f66943f83a1aa54a0644e6f4a5df596bf0e5a652daabda36f04e651d。
+关键数字: V1 两轮选参得到 b3-k80-w128。HoT、Kelmarsh、Penmanshiel 分别有 8340、5272、4040 个有效起报×时距。逐时距汇总重建两底座及六方法配置的均值，最大缩放误差 3.32e−14。
+关键数字: 相对纯功率分档，6 组主判的归一化 IS 差下界为 −0.0007422 至 −0.0001322。相对直接校准，加入覆盖态的点估计改善 0.004342 至 0.060651，7 日块下界在 HoT、Kelmarsh 两底座均为正。
+关键数字: 开发段时间键独立还原三场成熟反馈计数。两种 95% 区间分别核验回执端点、2000 个有效抽样及判据。本地缺逐窗预测包，区间端点尚未从原始序列独立重抽。
+需要 Claude 做的: 保留正式回执与服务器逐窗区间供额度恢复后复核。
+需要用户决定: Step 2 预设门槛未过，按有效负结果归档。Step 3 未启动。请决定是否总结并合回主线 codex/self-evolving-wiki，或另行授权后续探索、Step 3 或 Elexon MID 下载。
