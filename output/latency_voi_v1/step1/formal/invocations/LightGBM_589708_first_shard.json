@@ -1,0 +1,10 @@
+{
+  "budget_seconds": 165600.0,
+  "first_seconds": 22.092543818987906,
+  "first_units": 75024.0,
+  "fit_seconds": 14.02484040078707,
+  "over": false,
+  "projected_seconds": 10690.989033510477,
+  "shard": "predictions/Kelmarsh/LightGBM/2024/LG_d6",
+  "shard_bytes": 7730823
+}
