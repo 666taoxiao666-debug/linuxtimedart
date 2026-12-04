@@ -38,12 +38,17 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step2 规格冻结 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，Step 1 正式归档 398a5ef，运行版 933a861
-审查结论: Step 1 三场、两底座和两对照均通过绝对误差判据。仅 Kelmarsh 同时支持共同误差超比例削减。明细见 docs/review/DECISIONS.md。
-已直接修复: 无。本棒交付 docs/STAGE_PLAN.md、configs/latency_voi_step2_protocol.json 与本节。
-运行信息: Step 1 的 9 份回执独立复算，839 次数值核对，最大缩放误差 3.39e-13。核对两种区间的已报端点及判据，逐窗数组留在服务器。既有单测 20 项通过。
-关键数字: Step 2 协议 LF SHA256 8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5。白名单覆盖注册清单中的 3 个键包和 180 个边际包。
-关键数字: 用 t−24h 已成熟记录预先确定机组名单，登记请求及归档缺口。三种方法共享名单、边际与计分样本。仅在实测可用后更新 ACI。
-关键数字: V1 最多两轮，锁参后 V2 单次顺序回放。通过须同一组至少两个风场的两底座同时胜过两对照，7 日块区间下界大于零，90% 覆盖偏差不增。另报 8 起报块敏感性。
-需要 Claude 做的: 用户已暂停 Claude 互调。协调端审定本规格后，下一棒由 Codex 实现 scripts/run_latency_voi_step2.py、scripts/latency_voi_step2_lib.py 和 tests/test_latency_voi_step2.py。
+轮次: R1/2 | 阶段: latency-voi-v1-step2 实现自审与服务器运行 | 分支: exp/latency-voi-v1 | 提交号: 本节所在实现提交，规格 f977150
+审查结论: 通过，0 条硬阻断。按用户授权由 Codex 完成实现、单测及自审，见 docs/review/DECISIONS.md 的 latency-voi-v1-step2 节。
+已直接修复: 在本实现中拦截 Windows 根相对路径，用实目录重定向、跨底座缺口、未来真值与掩码置换、检查点及冻结文件篡改做回归。
+运行信息: 本机 Step 2、Step 1、Step 0 合计 58 项通过，pyflakes 通过。合成归档跑通 smoke、select、accept。本机无服务器 183 个真实输入包。
+关键数字: 58 项中 Step 2 有 24 项。LF 协议 8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5。每底座 30 格取共同支持，V1 最多两轮，V2 仅一次。
+需要 Claude 做的: 本阶段由反重力在服务器检出本实现提交，核对工程目录和工作区，在仓库根的同一 Bash 会话依次执行下列命令。已暂停 Claude 互调。
+1. `STEP2_LOGS=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`
+2. `STEP2_PIN=8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5`
+3. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode smoke --threads 8`；仅成功且 smoke/completed.json 为 COMPLETED 时继续。
+4. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode formal --phase select --threads 8`；仅成功且 formal/freeze.json、selected.json 齐备时继续。
+5. `python -B scripts/run_latency_voi_step2.py --logs "$STEP2_LOGS" --protocol-sha256 "$STEP2_PIN" --mode formal --phase accept --threads 8`；完成即取回结果。
+6. 根目录为 `$STEP2_LOGS/latency_voi_v1/step2/{smoke,formal}/`。取回 launch.json、inputs.json、freeze.json、selected.json、v1_candidates.json、roster_audit.json、feedback_audit.json、results.json、SUMMARY.md、registry.json、completed.json，formal 加 accept_launch.json。issued_intervals/ 留服务器。
+7. 非零退出立即停并取回日志及已有 failed.json。smoke 超时退出 124。仅同身份技术中断可用原命令续跑。正式 gate 取 PASS、NEGATIVE 或 INSUFFICIENT，三种均收口回传。
 需要用户决定: 无。
