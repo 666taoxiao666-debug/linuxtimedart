@@ -38,12 +38,17 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step2b 规格冻结 | 分支: exp/latency-voi-v1 | 提交号: 本节所在规格提交
-审查结论: 根据总控单种子 V1 诊断起草新规格。Step 2 的有效负结果见 93065cf，排查索引见 66de3f9。
-已直接修复: 无。本轮交付 docs/STAGE_PLAN.md、configs/latency_voi_step2b_protocol.json 与本节。
-运行信息: 规格 LF SHA256 9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e。本轮只核对已有归档身份、白名单及协议一致性。下一棒待总控审定后由 Codex 实现。
-关键数字: B2 截止拟合给 B3 造折外秩；B2+B3 的成熟对齐样本拟合部署门控和功率×覆盖残差分位。预测不硬裁剪，普通 ACI 消费已成熟反馈。
-关键数字: G1 对照为既有 power_only+ACI 的 LG/LUG 逐项等权池，另报两单源；G2 对照为同款异方差 LG，另报 LUG 与仅按延迟拟合权重的双源结果。
-关键数字: V1 至多两轮。V2 验锁后顺序开放一次。同一至少两场、两底座、两主对照均须 7 日块评分改善下界 >0 且覆盖偏差满足 1.5 个百分点容差规则，另报 8 起报块。
-需要 Claude 做的: 用户已暂停 Claude 互调，由协调端审定规格。
+轮次: R1/2 | 阶段: latency-voi-v1-step2b 实现与服务器运行 | 分支: exp/latency-voi-v1 | 提交号: 本节所在实现提交，父规格 4d26a5d
+审查结论: 按已审定协议实现并自审。B2 仅用成熟样本构造 B3 曲线，V1 和 V2 的部署校准使用 V1 前已成熟的 B2+B3 样本。V2 启动前校验所选模型、模板、候选及上游归档身份。
+已直接修复: 实现和测试均在本次新增的 runner、lib、test_latency_voi_step2b.py 内。
+运行信息: 本机 Step 0/1/2/2b 联合单测 66 项通过，pyflakes 通过。合成归档已跑通 smoke、formal/select、formal/accept；三场实包待服务器验证。
+关键数字: G1 为旧 LG/LUG 的逐项等权评分，G2 为同款异方差 LG。保留 LUG、固定父权重、单独旧源及静态区间诊断。逐起报 paired.npz 同存计数及分子以便独立重抽。
+需要 Claude 做的: 已暂停互调。由反重力在本实现提交的干净服务器工作区、仓库根目录依次执行下列 Bash 命令。每步退出码为 0 再继续。
+1. `STEP2B_LOGS=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`
+2. `STEP2B_PIN=9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e`
+3. `timeout -k 5s 30m python -B scripts/run_latency_voi_step2b.py --mode smoke --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。检查 smoke/completed.json。
+4. `python -B scripts/run_latency_voi_step2b.py --mode formal --phase select --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。检查 formal/freeze.json 和 selected.json。
+5. `python -B scripts/run_latency_voi_step2b.py --mode formal --phase accept --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。一次验收，完成后回传门槛结果。
+6. 回执位于 `$STEP2B_LOGS/latency_voi_v1/step2b/{smoke,formal}/`。取回 launch、inputs、fit_audit、v1_candidates、freeze、selected、roster_audit、feedback_audit、results、SUMMARY、registry、completed，formal 另含 accept_launch、accept_inputs 和三场 `issued_intervals/V2/<所选参数>/<风场>/paired.npz`。
+7. 非零退出或超时先停并回传日志及已有 failed.json；中断只在同代码、输入、冻结摘要下续跑。PASS、NEGATIVE、INSUFFICIENT 均按原结论归档。
 需要用户决定: 无。
