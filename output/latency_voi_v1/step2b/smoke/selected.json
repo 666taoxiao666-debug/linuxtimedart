@@ -1,0 +1,32 @@
+{
+  "freeze_sha256": "0c4769f0190c7231063e74427e9577b94e20638bc5ab18ee3c053b80a8513161",
+  "identity": {
+    "code": {
+      "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+      "lib": "ef12128817cacb2b44e6f528535ede501547495880c2b371027ed93da1db8e40",
+      "parent": {
+        "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+        "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+        "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+        "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+        "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+      },
+      "protocol_sha256": "9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e",
+      "runner": "40c855746e82eefa7207c7338ba48a7f5a0a8977e0277042a0e16dcc3d1b583e"
+    },
+    "mode": "smoke",
+    "parents": {
+      "step1": {
+        "completed.json": "6eb1de7df121746d132a3d7f5ebaf446cdbdb8d77b2d420939c7b5dd6a518e4c",
+        "registry.json": "c492195def6dfcc4af13d135080a97ab28aed9f01ce3c2b6dc1eb1e6cc562ca4",
+        "results.json": "52afdd2ecf288a9cfb8648148cece5d54df1afab86b05d8f24d5a14d75540c8c"
+      },
+      "step2": {
+        "completed.json": "3c901f34377f1208601232a8ad57f9e85a49938237c82b81609f1a88587b7563",
+        "freeze.json": "056988fb167cc0ff8eb755770a0c143897d28a4521ee964aeda114929a57a939",
+        "registry.json": "14313121f66943f83a1aa54a0644e6f4a5df596bf0e5a652daabda36f04e651d",
+        "v1_registry.json": "cf92b5f0ef8af772a5e6fa631aa2e7459fe42523fc0bc2231a36be4a75020d07"
+      }
+    }
+  }
+}

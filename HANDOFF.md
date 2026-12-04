@@ -38,17 +38,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step2b 实现与服务器运行 | 分支: exp/latency-voi-v1 | 提交号: 本节所在实现提交，父规格 4d26a5d
-审查结论: 按已审定协议实现并自审。B2 仅用成熟样本构造 B3 曲线，V1 和 V2 的部署校准使用 V1 前已成熟的 B2+B3 样本。V2 启动前校验所选模型、模板、候选及上游归档身份。
-已直接修复: 实现和测试均在本次新增的 runner、lib、test_latency_voi_step2b.py 内。
-运行信息: 本机 Step 0/1/2/2b 联合单测 66 项通过，pyflakes 通过。合成归档已跑通 smoke、formal/select、formal/accept；三场实包待服务器验证。
-关键数字: G1 为旧 LG/LUG 的逐项等权评分，G2 为同款异方差 LG。保留 LUG、固定父权重、单独旧源及静态区间诊断。逐起报 paired.npz 同存计数及分子以便独立重抽。
-需要 Claude 做的: 已暂停互调。由反重力在本实现提交的干净服务器工作区、仓库根目录依次执行下列 Bash 命令。每步退出码为 0 再继续。
-1. `STEP2B_LOGS=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs`
-2. `STEP2B_PIN=9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e`
-3. `timeout -k 5s 30m python -B scripts/run_latency_voi_step2b.py --mode smoke --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。检查 smoke/completed.json。
-4. `python -B scripts/run_latency_voi_step2b.py --mode formal --phase select --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。检查 formal/freeze.json 和 selected.json。
-5. `python -B scripts/run_latency_voi_step2b.py --mode formal --phase accept --logs "$STEP2B_LOGS" --protocol-sha256 "$STEP2B_PIN" --threads 8`。一次验收，完成后回传门槛结果。
-6. 回执位于 `$STEP2B_LOGS/latency_voi_v1/step2b/{smoke,formal}/`。取回 launch、inputs、fit_audit、v1_candidates、freeze、selected、roster_audit、feedback_audit、results、SUMMARY、registry、completed，formal 另含 accept_launch、accept_inputs 和三场 `issued_intervals/V2/<所选参数>/<风场>/paired.npz`。
-7. 非零退出或超时先停并回传日志及已有 failed.json；中断只在同代码、输入、冻结摘要下续跑。PASS、NEGATIVE、INSUFFICIENT 均按原结论归档。
-需要用户决定: 无。
+轮次: R1/2 收口 | 阶段: latency-voi-v1-step2b 正式结果独立复算 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，运行版 6d68657，协议版 4d26a5d
+审查结论: V2 按冻结门槛判定 PASS。Kelmarsh、Penmanshiel 均在两种底座上通过 G1（旧 LG/LUG 等权评分）、G2（异方差单源 LG）与覆盖判据。HoT 的 LightGBM 未通过 G2。
+已直接修复: 无。
+运行信息: 归档 output/latency_voi_v1/step2b/。SHA256SUMS.retrieve 共 39 项，逐文件验真。独立按逐起报 paired.npz 的 sums / count 合计重算，详见 docs/review/DECISIONS.md 的 latency-voi-v1-step2b 节。
+关键数字: V1 默认 m30-l30 直接满足条件，调整轮数 0。V2 的 HoT / Kelmarsh / Penmanshiel 分别有 8340 / 5272 / 4040 个有效起报×时距，每格 15 个种子×延迟组合。
+关键数字: 以 2024 为种子，7 日块、8 起报块各 2000 次。六种对照、两底座的归一化 IS 与覆盖偏差区间端点最大绝对差 3.89e−15。12 项主比较的覆盖判据全过。
+关键数字: formal/results.json SHA256 为 f41c6495535d8afd84cd860f3551fe27465a997ff42e535e7253ba09d7442bd8，formal/registry.json 为 3b9c83676adaf6b381bf6015a7b01466a38371a8f0da055a34faa346e1214bcf。
+需要 Claude 做的: 无。本轮 Codex 单端复算，回执与配对文件留存供后续复核。
+需要用户决定: Step 3 与合回主线另待授权。

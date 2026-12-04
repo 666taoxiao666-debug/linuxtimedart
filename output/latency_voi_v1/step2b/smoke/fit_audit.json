@@ -1,0 +1,30 @@
+{
+  "files": {
+    "HoT/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d15.fit.json",
+    "HoT/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d6.fit.json",
+    "HoT/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d15.fit.json",
+    "HoT/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d6.fit.json",
+    "Kelmarsh/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d15.fit.json",
+    "Kelmarsh/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d6.fit.json",
+    "Kelmarsh/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d15.fit.json",
+    "Kelmarsh/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d6.fit.json",
+    "Penmanshiel/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d15.fit.json",
+    "Penmanshiel/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d6.fit.json",
+    "Penmanshiel/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d15.fit.json",
+    "Penmanshiel/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d6.fit.json"
+  },
+  "hashes": {
+    "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d15.fit.json": "f51aa6929ea42ed600d5d10c0f6f06b22e505350567a8200edd4fabbb1b006b5",
+    "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d6.fit.json": "751cbba0ab722e05a022e3844fae405c142c39f7518e51726e527c824fd03bdc",
+    "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d15.fit.json": "278b813ca31ed12368d06359c2e36bad0e610a4177b272c94a91dcc9383ecf09",
+    "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d6.fit.json": "7cae03d3d149105163c04955ed4ef3b821ccd77cc2b451fc102fad680e62a30c",
+    "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d15.fit.json": "50a11537c418cf1a3c3d2222b24123da749f4514fc8144c5e27b7655b4c1c6fb",
+    "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d6.fit.json": "933f97b31ffe07eecd062a47f01b7362c45fbce64eb78f6d9273f7f8d5b05fb9",
+    "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d15.fit.json": "8a625b4a62b1379b3086f7c727f98c703730af0d98463d6e538f17e177a397b5",
+    "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d6.fit.json": "b57dfbc489e4aa9d278ff264132ac0c1ba602d5e8696d5dbfacffba1a6b4392a",
+    "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d15.fit.json": "fefcd6ee38f6c2b484c1236f7f356024d76cb57b5b5cb82043982a25190bc8ee",
+    "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d6.fit.json": "d0d7255a0bfa2329cf7c0ef3e6ce2d56a3ff74dbd0194eaf0cdc0d258db12cdd",
+    "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d15.fit.json": "1ef80ed09cd31a445e6463f90001dd957913e41c943eefb49aa2037f55992433",
+    "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d6.fit.json": "6fa887bc200d2fa90aa45cb84461e4e73bb0e2adf1752dbcac82453e48ed525c"
+  }
+}

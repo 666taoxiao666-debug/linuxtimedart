@@ -1,0 +1,200 @@
+{
+  "HoT": {
+    "announced": 948,
+    "archive_row_gaps": 124,
+    "archived": 824,
+    "by_cell": {
+      "HoT/LightGBM_2024_d15": {
+        "issued": [
+          824,
+          824,
+          824,
+          824
+        ],
+        "scored": [
+          824,
+          824,
+          824,
+          824
+        ]
+      },
+      "HoT/LightGBM_2024_d6": {
+        "issued": [
+          824,
+          824,
+          824,
+          824
+        ],
+        "scored": [
+          824,
+          824,
+          824,
+          824
+        ]
+      },
+      "HoT/TSMixer_2024_d15": {
+        "issued": [
+          824,
+          824,
+          824,
+          824
+        ],
+        "scored": [
+          824,
+          824,
+          824,
+          824
+        ]
+      },
+      "HoT/TSMixer_2024_d6": {
+        "issued": [
+          824,
+          824,
+          824,
+          824
+        ],
+        "scored": [
+          824,
+          824,
+          824,
+          824
+        ]
+      }
+    },
+    "common_fraction": 0.869198312236287,
+    "common_scored": 824,
+    "planned": 960
+  },
+  "Kelmarsh": {
+    "announced": 240,
+    "archive_row_gaps": 60,
+    "archived": 180,
+    "by_cell": {
+      "Kelmarsh/LightGBM_2024_d15": {
+        "issued": [
+          180,
+          180,
+          180,
+          180
+        ],
+        "scored": [
+          180,
+          180,
+          180,
+          180
+        ]
+      },
+      "Kelmarsh/LightGBM_2024_d6": {
+        "issued": [
+          180,
+          180,
+          180,
+          180
+        ],
+        "scored": [
+          180,
+          180,
+          180,
+          180
+        ]
+      },
+      "Kelmarsh/TSMixer_2024_d15": {
+        "issued": [
+          180,
+          180,
+          180,
+          180
+        ],
+        "scored": [
+          180,
+          180,
+          180,
+          180
+        ]
+      },
+      "Kelmarsh/TSMixer_2024_d6": {
+        "issued": [
+          180,
+          180,
+          180,
+          180
+        ],
+        "scored": [
+          180,
+          180,
+          180,
+          180
+        ]
+      }
+    },
+    "common_fraction": 0.75,
+    "common_scored": 180,
+    "planned": 960
+  },
+  "Penmanshiel": {
+    "announced": 280,
+    "archive_row_gaps": 32,
+    "archived": 248,
+    "by_cell": {
+      "Penmanshiel/LightGBM_2024_d15": {
+        "issued": [
+          248,
+          248,
+          248,
+          248
+        ],
+        "scored": [
+          248,
+          248,
+          248,
+          248
+        ]
+      },
+      "Penmanshiel/LightGBM_2024_d6": {
+        "issued": [
+          248,
+          248,
+          248,
+          248
+        ],
+        "scored": [
+          248,
+          248,
+          248,
+          248
+        ]
+      },
+      "Penmanshiel/TSMixer_2024_d15": {
+        "issued": [
+          248,
+          248,
+          248,
+          248
+        ],
+        "scored": [
+          248,
+          248,
+          248,
+          248
+        ]
+      },
+      "Penmanshiel/TSMixer_2024_d6": {
+        "issued": [
+          248,
+          248,
+          248,
+          248
+        ],
+        "scored": [
+          248,
+          248,
+          248,
+          248
+        ]
+      }
+    },
+    "common_fraction": 0.8857142857142857,
+    "common_scored": 248,
+    "planned": 960
+  }
+}
