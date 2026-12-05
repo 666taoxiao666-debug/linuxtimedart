@@ -90,8 +90,22 @@ class Run:
         self.old = S.Parameters(power_bins=3, shrinkage_k=80, memory_W=128)
         self.new = B.Params(**self.freeze["parameters"])
         self.roots = {"new": out/"issued_new", "old": out/"issued_old"}
-        R.bind(out / "launch.json", dict(cases=CASES, freeze=FREEZE, code=code,
-               adapter_sha256=R.file_sha(Path(__file__)), protocol=spec, historical_opening=True))
+        launch = dict(cases=CASES, freeze=FREEZE, code=code, adapter_sha256=R.file_sha(Path(__file__)),
+                      protocol=spec, historical_opening=True)
+        original = out / "launch.json"
+        if original.exists() and R.read(original) != launch:
+            old = R.read(original)
+            expected = "2d5089dc5f553d9c897370d6e1158e82607bf0b99a6fe77da4b4a729b062cbc4"
+            S.require(old == {**launch,"adapter_sha256":expected}, "Unrelated prior launch")
+            correction = out / "resume.json"
+            if not correction.exists():
+                S.require(not (out/"results.json").exists() and not (out/"HoT_2024").exists(),
+                          "Old comparator correction must precede HoT and joint scoring")
+            R.bind(correction,dict(previous_launch_sha256=R.file_sha(original),launch=launch,
+                   reason="Use the evaluation start as the Step 1 residual maturity cutoff for old LG/LUG. "
+                          "All Kelmarsh and Penmanshiel training residuals matured before both cutoffs."))
+        else:
+            R.bind(original,launch)
 
     def parent(self, name):
         return checked(self.src / name, self.reg[name]["sha256"])
@@ -229,7 +243,16 @@ class Run:
                             bank["residual"] = np.concatenate([z[f"{s}_residual"] for s in splits])
                             train = np.concatenate([z[f"{s}_quantiles"] for s in splits[1:]])
                             b3 = z["B3_point"]
-                        current,_ = L.marginal_quantiles(point,a["unit"],bank,g.cutoff)
+                        # The Step 1 baseline uses the first issue of the evaluation segment.
+                        # Verify that the same frozen bank reproduces its archived V2 quantiles.
+                        with np.load(keys,allow_pickle=False) as z:
+                            ref_unit, ref_issue = z["V2_turbine"], z["V2_issue"]
+                        _, sample = np.unique(ref_unit,return_index=True)
+                        with np.load(parent,allow_pickle=False) as z:
+                            check, _ = L.marginal_quantiles(z["V2_point"][sample],ref_unit[sample],bank,ref_issue.min())
+                            S.require(np.array_equal(check,z["V2_quantiles"][sample],equal_nan=True),
+                                      "Step 1 old residual bank differs from archived V2")
+                        current,_ = L.marginal_quantiles(point,a["unit"],bank,a["issue"].min())
                         finite = np.isfinite(train[...,0]) & np.isfinite(g.hist_truth) & (g.hist_available<=g.cutoff)
                         now_ok = np.isfinite(current[...,0])
                         k = L.key_hash(finite,now_ok)
