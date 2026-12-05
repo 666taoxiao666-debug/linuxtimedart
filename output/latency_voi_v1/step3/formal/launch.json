@@ -1,0 +1,60 @@
+{
+  "adapter_sha256": "2d5089dc5f553d9c897370d6e1158e82607bf0b99a6fe77da4b4a729b062cbc4",
+  "cases": [
+    "Kelmarsh_2022",
+    "Penmanshiel_2021",
+    "HoT_2024",
+    "HoT_2025"
+  ],
+  "code": {
+    "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+    "lib": "ef12128817cacb2b44e6f528535ede501547495880c2b371027ed93da1db8e40",
+    "parent": {
+      "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+      "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+      "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+      "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+      "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+    },
+    "protocol_sha256": "9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e",
+    "runner": "40c855746e82eefa7207c7338ba48a7f5a0a8977e0277042a0e16dcc3d1b583e"
+  },
+  "freeze": "c2502e867daeb85348a77f3ace2b9255d1c9359492635713ecf4fc1832587ab2",
+  "historical_opening": true,
+  "protocol": {
+    "baseline_commit": "34fa69e143e7cdf2f9018e5d44788a22bf524543",
+    "case_scope": {
+      "HoT": [
+        2024,
+        2025
+      ],
+      "Kelmarsh": [
+        2022
+      ],
+      "Penmanshiel": [
+        2021
+      ]
+    },
+    "model_parameters": {
+      "gate_lambda": 30,
+      "shrinkage_m": 30
+    },
+    "stage": "step3-probability-confirmation",
+    "stage_files_sha256": {
+      "build_paired.py": "b48ec3f9a4c34a7eafa7dcb6b6e01db4d11df7728b5772518ec3e5cf61f1821d",
+      "preflight/build_paired.json": "e7819fcb7d85e8d7bbeecc68876fccf61ae54a55964292df2658bfd421748c10",
+      "preflight/check_scoring.json": "4ef71b03360719ccf413e05d75a04f7017496b6cc925369da537df1ef0bf0740",
+      "preflight/check_scoring.py": "3b998485df7f460863d4b6ee14f0390608701a7cd8e7ce4deb0372a3428e0527",
+      "preflight/replay_points.json": "1a791742ca54d2a7649ecab98e6a8f8adfb9c3ced50cda2d25ef01f26700e673",
+      "preflight/replay_points.py": "c313190bc521869faa005392137a7bb3660dfab07af7c3ab0a167bfbded13f20",
+      "preflight/replay_v1.json": "48cfb105175a92428a3487a027a2923a2ed25c10bad05477248ce470ec935559",
+      "preflight/replay_v1.py": "2c7d205294ed441d1990cd89f12253c94d4ec70b2b1ab2c2394a96191d536d1f",
+      "score_years.py": "9651455ead6cb27c1da67345eb53ebc398bc22ae45d4209519988b82cca081e0"
+    },
+    "status": "V1_REHEARSED",
+    "step1_registry_sha256": "c492195def6dfcc4af13d135080a97ab28aed9f01ce3c2b6dc1eb1e6cc562ca4",
+    "step2b_freeze_sha256": "75b37f1c655f9130fa2b17f93bccc1cd54181ab3a258956d02bb152aba0b7ac3",
+    "step2b_v1_registry_sha256": "ec219ff6d1af4cbf0724c352edbd3e1031305b11a6ae6dd288ca9fd52b1d23e9",
+    "test_year_access": "requires named user approval"
+  }
+}

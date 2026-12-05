@@ -1,0 +1,19 @@
+{
+  "cases": [
+    "Kelmarsh_2022",
+    "Penmanshiel_2021",
+    "HoT_2024",
+    "HoT_2025"
+  ],
+  "cases_sha256": {
+    "HoT_2024": "d49d07d87738bb3013c3ea3581dcd8ac6312c33dcf546443dd4b6aa315345bc9",
+    "HoT_2025": "247aad2fc066b07b6c135d8e18cb851a69332f2038e64b2e1c5cbffd5090f381",
+    "Kelmarsh_2022": "c7f554650d4dff48abdb47c0514fe5c3027aa44e58cdeb13982dfeb8d228e4e1",
+    "Penmanshiel_2021": "4b7350b4185d412f0356663d01a6ab94aa33879ddafca298b79837389f66c74d"
+  },
+  "gate": "PASS",
+  "launch_sha256": "023a91d225c4742366b97ddd924aaf765690acf5df3319c34f3e55dff4e17362",
+  "results_sha256": "b7c9fb453687847180f50dfcb7c097cce28675832195442df519055040cc8da8",
+  "status": "COMPLETED",
+  "utc": "2026-12-05T05:01:29.894710+00:00"
+}

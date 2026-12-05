@@ -38,12 +38,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 收口 | 阶段: Step 3 场年复验准备 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，基线 34fa69e
-审查结论: 三场 V1 回放、配对重建与年度评分预演通过。运行者为 Codex。Step 2b 开发结论 PASS（2/3 场）；四个历史场年本轮未开封。
-已直接修复: 无。
-运行信息: output/latency_voi_v1/step3/freeze.json 绑定源码、模型注册表及四份回执。docs/STAGE_PLAN.md 记录判据、服务器输入与复验顺序。
-关键数字: 三场、两底座、两源共 36 套点模型；180 组各抽查 64 个机组窗口。LightGBM 最大误差 0，TSMixer 0.0004883 kW。
-关键数字: V1 全段 90/90 组区间回放逐数组一致；按 Kelmarsh/Penmanshiel/HoT 排列，配对计分数为 4536/5404/7864。
-关键数字: 评分均值最大差 7.89e−15，7 日及 8 起报块区间端点最大差 3.41e−15。HoT 两年等权合成验证通过。
-需要 Claude 做的: 无。本轮由 Codex 直接操作服务器及归档。
-需要用户决定: 按原四步方案逐项批准 Kelmarsh 2022、Penmanshiel 2021、HoT 2024、HoT 2025 的一次性确认，可在当前窗口合并回复。批准后 Codex 绑定年度输入、生成逐起报包、计分、取回及归档。
+轮次: R1/2 收口 | 阶段: Step 3 四个场年正式确认 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，首发 e087976，技术续跑 87e532b
+审查结论: PASS。Kelmarsh 2022、Penmanshiel 2021、HoT 2024、HoT 2025 逐年均通过，HoT 两年各占 1/2 后三场均通过。
+已直接修复: 87e532b 在 HoT 发报与联合计分前修正旧单源边际的训练残差成熟截止。细节见 formal/resume.json 及 DECISIONS 的 latency-voi-v1-step3 节。
+运行信息: 服务器共享日志根下 latency_voi_v1/step3/formal；本机归档 output/latency_voi_v1/step3/formal。按 <场_年>/files.json 可追到每一份服务器原件。
+关键数字: 四年可评分起报×时距依次为 10792、9960、32096、30188，共 83036。双底座对两项主比较的 7 日下界均为正，三场 12 项覆盖判据全过。
+关键数字: 独立重抽两类区间各 2000 次，最大差 5.82e−15。24 份取回原件、616 份服务器登记文件校验通过；256 格原始区间抽查的归一化评分合计差为零。
+运行信息: python -B output/latency_voi_v1/step3/audit_formal.py output/latency_voi_v1/step3/formal。结果、哈希、配对包及独立回执均列于该目录。既有 66 项测试通过。
+需要 Claude 做的: 无。
+需要用户决定: 无。本轮一次性复验在实验分支归档。
