@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "split": "V1",
+  "farms": {
+    "Kelmarsh": {
+      "scored": 4536,
+      "max_sum_diff": 1.1641532182693481e-10
+    },
+    "Penmanshiel": {
+      "scored": 5404,
+      "max_sum_diff": 4.656612873077393e-10
+    },
+    "HoT": {
+      "scored": 7864,
+      "max_sum_diff": 2.3283064365386963e-10
+    }
+  }
+}

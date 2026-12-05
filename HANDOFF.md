@@ -38,12 +38,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 收口 | 阶段: latency-voi-v1-step2b 正式结果独立复算 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，运行版 6d68657，协议版 4d26a5d
-审查结论: V2 按冻结门槛判定 PASS。Kelmarsh、Penmanshiel 均在两种底座上通过 G1（旧 LG/LUG 等权评分）、G2（异方差单源 LG）与覆盖判据。HoT 的 LightGBM 未通过 G2。
+轮次: R1/2 收口 | 阶段: Step 3 场年复验准备 | 分支: exp/latency-voi-v1 | 提交号: 本节所在提交，基线 34fa69e
+审查结论: 三场 V1 回放、配对重建与年度评分预演通过。运行者为 Codex。Step 2b 开发结论 PASS（2/3 场）；四个历史场年本轮未开封。
 已直接修复: 无。
-运行信息: 归档 output/latency_voi_v1/step2b/。SHA256SUMS.retrieve 共 39 项，逐文件验真。独立按逐起报 paired.npz 的 sums / count 合计重算，详见 docs/review/DECISIONS.md 的 latency-voi-v1-step2b 节。
-关键数字: V1 默认 m30-l30 直接满足条件，调整轮数 0。V2 的 HoT / Kelmarsh / Penmanshiel 分别有 8340 / 5272 / 4040 个有效起报×时距，每格 15 个种子×延迟组合。
-关键数字: 以 2024 为种子，7 日块、8 起报块各 2000 次。六种对照、两底座的归一化 IS 与覆盖偏差区间端点最大绝对差 3.89e−15。12 项主比较的覆盖判据全过。
-关键数字: formal/results.json SHA256 为 f41c6495535d8afd84cd860f3551fe27465a997ff42e535e7253ba09d7442bd8，formal/registry.json 为 3b9c83676adaf6b381bf6015a7b01466a38371a8f0da055a34faa346e1214bcf。
-需要 Claude 做的: 无。本轮 Codex 单端复算，回执与配对文件留存供后续复核。
-需要用户决定: Step 3 与合回主线另待授权。
+运行信息: output/latency_voi_v1/step3/freeze.json 绑定源码、模型注册表及四份回执。docs/STAGE_PLAN.md 记录判据、服务器输入与复验顺序。
+关键数字: 三场、两底座、两源共 36 套点模型；180 组各抽查 64 个机组窗口。LightGBM 最大误差 0，TSMixer 0.0004883 kW。
+关键数字: V1 全段 90/90 组区间回放逐数组一致；按 Kelmarsh/Penmanshiel/HoT 排列，配对计分数为 4536/5404/7864。
+关键数字: 评分均值最大差 7.89e−15，7 日及 8 起报块区间端点最大差 3.41e−15。HoT 两年等权合成验证通过。
+需要 Claude 做的: 无。本轮由 Codex 直接操作服务器及归档。
+需要用户决定: 按原四步方案逐项批准 Kelmarsh 2022、Penmanshiel 2021、HoT 2024、HoT 2025 的一次性确认，可在当前窗口合并回复。批准后 Codex 绑定年度输入、生成逐起报包、计分、取回及归档。
