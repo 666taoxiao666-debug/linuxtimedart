@@ -7,11 +7,11 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖；2026-12-03 用户指令例外：因 Claude 额度耗尽暂停互调，授权增列 Step 2 / Step 2b 允许改动范围并全部交由 Codex 执行 -->
+<!-- 由 Claude 覆盖；2026-12-06 用户指令例外：因 Claude 额度耗尽禁调，授权增列 Step 2 / Step 2b / Step 3 / Step 4(2c) 允许改动范围并交由反重力⇄Codex 闭环执行 -->
 轮次: R1/2 通过 | 阶段: latency-voi-v1-step1 | 分支: exp/latency-voi-v1 | 基线提交: 7755cc4
 请求: 审代码后提交并准备运行
 待审范围: git diff 7755cc4 -- docs/review/DECISIONS.md HANDOFF.md scripts/run_latency_voi_step1.py scripts/latency_voi_step1_lib.py tests/test_latency_voi_step1.py（含三份未跟踪新文件，collab_check 会一并打印）
-允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py, configs/latency_voi_step2_protocol.json, scripts/run_latency_voi_step2.py, scripts/latency_voi_step2_lib.py, tests/test_latency_voi_step2.py, configs/latency_voi_step2b_protocol.json, scripts/run_latency_voi_step2b.py, scripts/latency_voi_step2b_lib.py, tests/test_latency_voi_step2b.py（本轮提交 DECISIONS、本 HANDOFF 与三份新文件；两份旧材料及其余保持现状）
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py, configs/latency_voi_step2_protocol.json, scripts/run_latency_voi_step2.py, scripts/latency_voi_step2_lib.py, tests/test_latency_voi_step2.py, configs/latency_voi_step2b_protocol.json, scripts/run_latency_voi_step2b.py, scripts/latency_voi_step2b_lib.py, tests/test_latency_voi_step2b.py, configs/latency_voi_step4_protocol.json, scripts/run_latency_voi_step4.py, scripts/latency_voi_step4_lib.py, tests/test_latency_voi_step4.py, configs/latency_voi_step2c_protocol.json, scripts/run_latency_voi_step2c.py, scripts/latency_voi_step2c_lib.py, tests/test_latency_voi_step2c.py（本轮提交 DECISIONS、本 HANDOFF 与新阶段文件；两份旧材料及其余保持现状）
 审查文件: 无。决议写在 DECISIONS「阶段 latency-voi-v1-step1」
 本轮决议:
 - 规格 7755cc4：C1–C6 通过，0 条阻断。四项检查为：测试年隔离、尾段/折外/成熟期防泄漏、24 步 GFS 广播与截短、占比公式与门禁。
@@ -38,12 +38,20 @@
 
 ## Codex → Claude
 
-轮次: R1/2 收口 | 阶段: Step 3 四个场年正式确认 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，首发 e087976，技术续跑 87e532b
-审查结论: PASS。Kelmarsh 2022、Penmanshiel 2021、HoT 2024、HoT 2025 逐年均通过，HoT 两年各占 1/2 后三场均通过。
-已直接修复: 87e532b 在 HoT 发报与联合计分前修正旧单源边际的训练残差成熟截止。细节见 formal/resume.json 及 DECISIONS 的 latency-voi-v1-step3 节。
-运行信息: 服务器共享日志根下 latency_voi_v1/step3/formal；本机归档 output/latency_voi_v1/step3/formal。按 <场_年>/files.json 可追到每一份服务器原件。
-关键数字: 四年可评分起报×时距依次为 10792、9960、32096、30188，共 83036。双底座对两项主比较的 7 日下界均为正，三场 12 项覆盖判据全过。
-关键数字: 独立重抽两类区间各 2000 次，最大差 5.82e−15。24 份取回原件、616 份服务器登记文件校验通过；256 格原始区间抽查的归一化评分合计差为零。
-运行信息: python -B output/latency_voi_v1/step3/audit_formal.py output/latency_voi_v1/step3/formal。结果、哈希、配对包及独立回执均列于该目录。既有 66 项测试通过。
-需要 Claude 做的: 无。
-需要用户决定: 无。本轮一次性复验在实验分支归档。
+轮次: R1/2 | 阶段: latency-voi-v1-step4 | 分支: exp/latency-voi-v1 | 提交号: 本节与实现同一提交，父提交 4a982a2。
+审查结论: 场级端点融合、已成熟反馈和局部尺度单源保形基线已实现。主判须在同两场的双底座上同时胜过局部保形、Step 2b full、LUG、LG，并保持 90% 覆盖卫生；分歧贡献单看 ungated 消融。
+已直接修复: 无。只读已登记的 Step 2b 原始区间和请求，在原共同评分键逐窗复算三个旧臂。仅 V1 选一次 W，V2 曾在前期开发暴露。
+运行信息: 在本提交的干净 Linux checkout 内运行。共享日志根和冻结协议参数如下（Bash 数组）。
+```bash
+L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs
+TD=/home/XT/miniconda3/envs/timedart/bin/python
+S=6617228db9989096d2c656353cfbc4928701a8d54818971b648e77bcd216a5f8
+run=("$TD" -B scripts/run_latency_voi_step4.py --logs "$L" --protocol-sha256 "$S" --workers 3)
+"${run[@]}" --mode smoke && "${run[@]}" --mode formal --phase select && "${run[@]}" --mode formal --phase accept
+```
+运行信息: 烟测读 V1 前 240 次起报，正式 select 写 freeze.json 后方可 accept。技术中断在原提交原目录用相同命令续跑，每组凭哈希复用；已有 completed.json 表示该运行已结束。
+关键数字: Windows 本系列 72 项通过，pyflakes 通过，collab_check 0/0。Linux 全仓跨环境合计 1353 项通过，2 项缺历史镜像/数组跳过；Windows 的旧 POSIX 导入及 G0 原件 SHA 报错已在 Linux 核验。
+取回清单: smoke 和 formal 的 launch.json、*_inputs.json、results.json、SUMMARY.md、registry.json、completed.json。formal 另取 accept_launch.json、v1_candidates.json、v1_registry.json、freeze.json、selected.json。
+逐窗复算: 取 formal/issued_intervals/{V1,V2}/w*/{Kelmarsh,Penmanshiel,HoT}/paired.npz（V1 两个窗口，V2 仅冻结窗口）。sums/count 可独立重抽，单格端点/权重/组别见同目录的 <底座>_<种子>_d<延迟>.npz；原始请求、实发与到期戳按 *_inputs.json 回溯 Step 2b。原样取回异常阶段 failed.json。
+需要 Claude 做的: 无。反重力按上述命令跑服务器并回传回执和逐窗复算包。
+需要用户决定: 无。

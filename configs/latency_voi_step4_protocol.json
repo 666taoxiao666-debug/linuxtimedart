@@ -1,0 +1,41 @@
+{
+  "stage": "latency-voi-v1-step4",
+  "version": 1,
+  "parent": {
+    "path": "step2b/formal",
+    "tag": "m30-l30",
+    "v1_registry.json": "ec219ff6d1af4cbf0724c352edbd3e1031305b11a6ae6dd288ca9fd52b1d23e9",
+    "registry.json": "3b9c83676adaf6b381bf6015a7b01466a38371a8f0da055a34faa346e1214bcf"
+  },
+  "axes": {
+    "farms": ["Kelmarsh", "Penmanshiel", "HoT"],
+    "rated_kw_per_turbine": {"Kelmarsh": 2050, "Penmanshiel": 2050, "HoT": 2300},
+    "backbones": ["LightGBM", "TSMixer"],
+    "seeds": [2024, 2025, 2026],
+    "delays_h": [6, 9, 12, 15, 18],
+    "horizons_h": [1, 2, 3, 4]
+  },
+  "inputs": "Read only SHA-registered Step 2b requests, paired.npz and as-issued m30-l30 cell bounds for this split. These already incorporate B2/B3, Step 1 points, Step 2 roster, SimSchaake and ACI. Never reopen raw data or historical confirmation years. Select/smoke open only V1 registry and V1 files. V2 is previously exposed development evidence.",
+  "method": {
+    "weights_LUG": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+    "windows": [168, 504],
+    "disagreement_memory": 168,
+    "minimum_history": 20,
+    "pseudo_count": 30,
+    "conformal_memory": 168,
+    "scale_floor_capacity_fraction": 0.0001,
+    "rule": "Mix the two as-issued ACI lower and upper endpoints with the same weight. Each farm/backbone/seed/delay/h has its own state, cold-started identically on V1 and V2. At t compute mean absolute endpoint difference divided by announced capacity. High if strictly above median of previous 168 jointly issued discrepancies, low otherwise. First 20 use pooled weights and keep those feedbacks unclassified. Compute the normalized 90% IS of all eleven virtual blends only when a previously issued truth matures. Last W finite feedbacks in maturity/source-issue order give pooled mean loss for each weight. Minimize (sum of own-regime losses + 30 times pooled mean loss), or just pooled mean for an unclassified issue. Before 20 mature observations issue equal endpoints. For ties within 1e-12 of the minimum prefer closest to 0.5, then larger LUG weight. Missing labels never enter state. All issuance precedes knowledge of its truth.",
+    "baseline": "Local-scale rolling conformal on LUG alone. Center and halfwidth come from its own issued ACI bounds. Scale=max(halfwidth,0.0001*capacity). Use ceil(0.90*(n+1))-th smallest mature absolute standardized error of its own last 168 observations to issue center +/- scale*q. Until 20 scores use original LUG interval. Rolling calibration is empirical under dependence.",
+    "ablations": ["global rolling optimum without disagreement", "fixed equal endpoint mix"],
+    "interpretation": "Disagreement is between issued interval endpoints. Rolling updates act on farm weights, leaving marginal libraries and synchronous rank templates frozen. Endpoint IS is convex piecewise linear. A benefit over either source remains empirical."
+  },
+  "selection": "One global V1 comparison on identical archived scored keys. Default W=168. Change to 504 only if equal-farm/backbone mean normalized IS improves by >1e-8 and mean absolute coverage error does not increase by >1e-8. Empty farm support freezes 168. Smoke only runs 168, first 240 scheduled issues, both backbones, seed 2024 and delays 6/15.",
+  "evaluation": {
+    "primary": ["local_conformal", "step2b_full", "LUG", "LG"],
+    "arms": ["conditional", "local_conformal", "step2b_full", "LUG", "LG", "ungated", "equal"],
+    "metrics": ["normalized_IS", "hit", "normalized_width", "IS_kW", "width_kW"],
+    "bootstrap": {"seed": 2024, "replicates": 2000, "ci": [0.025, 0.975], "primary_days": 7, "min_populated_days": 35, "sensitivity_issues": 8, "min_distinct_issues": 40},
+    "minimum_draws": 1950,
+    "rule": "Reproduce the parent common (t,h) mask and full/LUG/LG sums on both backbones (formal). Equally average 3 seeds x 5 delays per backbone. Contrast=control minus conditional. Same >=2 farms must each have both backbones pass all 4 primary contrasts: strictly positive days7 lower IS bound and absolute coverage error <= max(control absolute error,0.015)+1e-8. Fail overrides unknown within farm. Report issues8 sensitivity, coverage, width, conditional vs ungated/equal, and weight/regime behavior. No claim for the disagreement mechanism without its own positive conditional vs ungated contrast."
+  }
+}
