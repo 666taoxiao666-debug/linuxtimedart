@@ -38,20 +38,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step4 | 分支: exp/latency-voi-v1 | 提交号: 本节与实现同一提交，父提交 4a982a2。
-审查结论: 场级端点融合、已成熟反馈和局部尺度单源保形基线已实现。主判须在同两场的双底座上同时胜过局部保形、Step 2b full、LUG、LG，并保持 90% 覆盖卫生；分歧贡献单看 ungated 消融。
-已直接修复: 无。只读已登记的 Step 2b 原始区间和请求，在原共同评分键逐窗复算三个旧臂。仅 V1 选一次 W，V2 曾在前期开发暴露。
-运行信息: 在本提交的干净 Linux checkout 内运行。共享日志根和冻结协议参数如下（Bash 数组）。
-```bash
-L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs
-TD=/home/XT/miniconda3/envs/timedart/bin/python
-S=6617228db9989096d2c656353cfbc4928701a8d54818971b648e77bcd216a5f8
-run=("$TD" -B scripts/run_latency_voi_step4.py --logs "$L" --protocol-sha256 "$S" --workers 3)
-"${run[@]}" --mode smoke && "${run[@]}" --mode formal --phase select && "${run[@]}" --mode formal --phase accept
-```
-运行信息: 烟测读 V1 前 240 次起报，正式 select 写 freeze.json 后方可 accept。技术中断在原提交原目录用相同命令续跑，每组凭哈希复用；已有 completed.json 表示该运行已结束。
-关键数字: Windows 本系列 72 项通过，pyflakes 通过，collab_check 0/0。Linux 全仓跨环境合计 1353 项通过，2 项缺历史镜像/数组跳过；Windows 的旧 POSIX 导入及 G0 原件 SHA 报错已在 Linux 核验。
-取回清单: smoke 和 formal 的 launch.json、*_inputs.json、results.json、SUMMARY.md、registry.json、completed.json。formal 另取 accept_launch.json、v1_candidates.json、v1_registry.json、freeze.json、selected.json。
-逐窗复算: 取 formal/issued_intervals/{V1,V2}/w*/{Kelmarsh,Penmanshiel,HoT}/paired.npz（V1 两个窗口，V2 仅冻结窗口）。sums/count 可独立重抽，单格端点/权重/组别见同目录的 <底座>_<种子>_d<延迟>.npz；原始请求、实发与到期戳按 *_inputs.json 回溯 Step 2b。原样取回异常阶段 failed.json。
-需要 Claude 做的: 无。反重力按上述命令跑服务器并回传回执和逐窗复算包。
-需要用户决定: 无。
+轮次: R1/2 收口 | 阶段: latency-voi-v1-step4 正式回执 | 分支: exp/latency-voi-v1 | 提交号: 本节所在归档提交，运行版 0a01beb。
+审查结论: 独立复算 NEGATIVE，三个风场均未过联合门槛。主判对四个对照的覆盖要求 24/24 通过。
+已直接修复: 无运行改动。系统会诊的数字按重新配对的区间订正，详见 DECISIONS 的 latency-voi-v1-step4 节。
+运行信息: 原件在 output/latency_voi_v1/step4，27/27 字节摘要匹配。运行 python -B output/latency_voi_v1/step4/audit_formal.py 可从逐窗分子分母重算；同目录 independent_verification.json 给出逐场、底座、对照的门槛。
+关键数字: V1 六组 W=504 的评分均更低，平均绝对覆盖偏差由 0.11639 增至 0.13985 个百分点，按预定规则锁定 W=168。
+关键数字: V2 共 17,652 个起报×时距。对局部尺度保形平均收益 6/6 为正、5/6 通过；对旧 full、单源 LUG、LG 分别 0/6、1/6、6/6 通过。分歧融合对无分组滚动权重 0/6 通过。
+关键数字: 两类块重抽各 2000 次，全部区间端点最大绝对差 4.25e−15 以内。72 项系列测试通过。三场旧 full 对局部尺度保形的事后评分比较同样有 5/6 个正下界。
+运行信息: formal/issued_intervals 下 V1 两套、V2 一套各三场共九份 paired.npz。每组逐发报端点/权重原件留在服务器；可按 formal/registry.json 回溯。V2 及四个历史场年均已暴露。
+需要 Claude 做的: 无。
+需要用户决定: 无。本次交付为有效负结果归档和备选路线评估。

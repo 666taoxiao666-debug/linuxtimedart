@@ -1,0 +1,24 @@
+{
+  "files": {
+    "issued_intervals/V1/HoT/requests.npz": "76299c8af87a893671b2951f8b0b5657e35986938d95065049662bfb849ea7c6",
+    "issued_intervals/V1/Kelmarsh/requests.npz": "89214d03a33dc48b665cb605ed68276c80ce74aca11389afdf04aa60a0a72a27",
+    "issued_intervals/V1/Penmanshiel/requests.npz": "3accb36b0a6ec69e4355a36ee4754ba514a35033571bad4b13cbf4632f1b721c",
+    "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d15.npz": "65c7e628284e6b859514a08aeb4d51fbb494f15630ea0016675feb4dbf57ed1c",
+    "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d6.npz": "b2cdded627b2ee6bb11adaefe36a9266ccbe4e620beb8de07a1162efd6267ff0",
+    "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d15.npz": "e497526b824e55e7d1f7002c9515ef6481a31c9a28501a4886855e0de1498981",
+    "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d6.npz": "07dd0f7f6d00e0e6470975d87889c09e2dd479e856c494287b5f000c17ab7d10",
+    "issued_intervals/V1/m30-l30/HoT/paired.npz": "da4db82579b5451d869f10bb99cad68ab60e6e482c863e6b29953edf983d1ecc",
+    "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d15.npz": "7fb22c728224d7fbf7c4832795bdd68730d77c7d662015eb291558558cbbb4b3",
+    "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d6.npz": "7ba0ecd3efb19a76dfbb7c3ef162049f3152605e585613495dd34d3bfa547244",
+    "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d15.npz": "d5757712910b6a598732a86d4f3929924b8091feaf0a748355cbb81292917696",
+    "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d6.npz": "ef7328cef6a9d37b486b167507512df067da4541977a63a848909f3a74403d33",
+    "issued_intervals/V1/m30-l30/Kelmarsh/paired.npz": "e1c9aa9a0e741db932b8a0dbc81ec71a4d9d034475c93bde5c942871c16693c5",
+    "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d15.npz": "a7c7d7531fbcc28dc77e8742db52f2883faaabe0df5743a2a8c8000e3b50ac7f",
+    "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d6.npz": "45d32d0ddb312440fd596de38f44987b15de33a6ab18dbef56fa045d3079392f",
+    "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d15.npz": "36928542f1306889c49fb3deaab42664e4be8cdbd207f56f5a44a38fc77a390b",
+    "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d6.npz": "efa673ff9717c64228e211a5ac1c3c5b58db32e199351734698aa19053cfce8f",
+    "issued_intervals/V1/m30-l30/Penmanshiel/paired.npz": "045af4a302669772782b55b2d78fd955c68f2e344f546eb7f7b65c83a6d3d437"
+  },
+  "registry_sha256": "ec219ff6d1af4cbf0724c352edbd3e1031305b11a6ae6dd288ca9fd52b1d23e9",
+  "root": "step2b/formal"
+}

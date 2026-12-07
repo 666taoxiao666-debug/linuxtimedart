@@ -1,0 +1,21 @@
+{
+  "SUMMARY.md": "6e370fdbf2761774689df15f6e9623c575a7eeb8fbcdf88aff49d5c2fec2cb5f",
+  "issued_intervals/V1/w168/HoT/LightGBM_2024_d15.npz": "ae07f5864ca7d12d7d80f163980239f7740e23bf1c197115695ac59e23a58102",
+  "issued_intervals/V1/w168/HoT/LightGBM_2024_d6.npz": "5bbfc77dfa8eacfc4d6213223723026048da358a2ba2d6a2f5be944fb0cbc5fb",
+  "issued_intervals/V1/w168/HoT/TSMixer_2024_d15.npz": "8fa1458f5f77ec2bbee1321d4b19b4f363d91bb9390b1dc8cd8314a401fb5af0",
+  "issued_intervals/V1/w168/HoT/TSMixer_2024_d6.npz": "3330179ffb7c00d6f6fede6ab1b9b9eb8c490a4d45337b7cb4cdf675e4962b07",
+  "issued_intervals/V1/w168/HoT/paired.npz": "b438504fd23b3d712d1f21a55fd69eb0f078e19ca240778b89e6e42d7b6ba6ec",
+  "issued_intervals/V1/w168/Kelmarsh/LightGBM_2024_d15.npz": "bcfbc0971337b18a61e1e3881eca1f5f4730c74d902a21a9e93ac500ca8ea429",
+  "issued_intervals/V1/w168/Kelmarsh/LightGBM_2024_d6.npz": "10269a7c4a09ad3ac628a08fd4a5750ce0f93d3d92588c7da78fb425ea11fa3e",
+  "issued_intervals/V1/w168/Kelmarsh/TSMixer_2024_d15.npz": "18ff994fb329926b4dcf08fb73b54cb62e029f01ab446bdd1da3e7843bbc87ee",
+  "issued_intervals/V1/w168/Kelmarsh/TSMixer_2024_d6.npz": "a110845dc180b41d60c12e23f1c565a14a67ec41f2a604b4d18078586151be1d",
+  "issued_intervals/V1/w168/Kelmarsh/paired.npz": "8a0088312c9c862ca1bc475a62c6862522fb107cea55525634ef702aa22f3335",
+  "issued_intervals/V1/w168/Penmanshiel/LightGBM_2024_d15.npz": "c3013677b4c73f6071033cbfb854050bfcb58d58f53b7bb6aea5e0a070f87c3f",
+  "issued_intervals/V1/w168/Penmanshiel/LightGBM_2024_d6.npz": "90bddf289154887ece78377b621709f71d373a400c92185842650a8365606833",
+  "issued_intervals/V1/w168/Penmanshiel/TSMixer_2024_d15.npz": "8be0bdf8b840a9799d4eeac2790c70bb5bb418887d5b17d333bacb766a764161",
+  "issued_intervals/V1/w168/Penmanshiel/TSMixer_2024_d6.npz": "51687c21ab457345c96595ca53da00bd81ebb20dc7b693f33d309260dd803a94",
+  "issued_intervals/V1/w168/Penmanshiel/paired.npz": "f2d6cfb8809e803d174d37e632c138026603423822aa7c440217e41340ca152b",
+  "launch.json": "4ba7d11682d599a25a87441923d365116627280f598224c602295df2f2690771",
+  "results.json": "d7a6e1c13b9dd95503a3712643a20ef4e8ed3645c6570411622ba439300e4d55",
+  "smoke_inputs.json": "3d563dbd3b475f3d6131277c750b391b51c6779d7c687c5d74781eec610eb065"
+}
