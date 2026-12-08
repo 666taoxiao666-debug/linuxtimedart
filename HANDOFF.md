@@ -8,8 +8,8 @@
 
 ## Claude → Codex
 <!-- 由 Claude 覆盖；2026-12-07 用户指令例外：因 Claude 额度耗尽禁调，授权增列 Step 2/2b/3/4/4b/5 允许改动范围，指定 Codex 为主力执行 1、2 项实验（暂不合入主线） -->
-轮次: R1/2 通过 | 阶段: latency-voi-v1-step1 | 分支: exp/latency-voi-v1 | 基线提交: 7755cc4
-请求: 审代码后提交并准备运行
+轮次: R1/2 通过 | 阶段: latency-voi-v1-step1 | 分支: codex/self-evolving-wiki | 基线提交: df2e195
+请求: 用户 2026-12-08 批准主线证据归档，复核 Step 0–5 回执
 待审范围: git diff 7755cc4 -- docs/review/DECISIONS.md HANDOFF.md scripts/run_latency_voi_step1.py scripts/latency_voi_step1_lib.py tests/test_latency_voi_step1.py（含三份未跟踪新文件，collab_check 会一并打印）
 允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py, configs/latency_voi_step2_protocol.json, scripts/run_latency_voi_step2.py, scripts/latency_voi_step2_lib.py, tests/test_latency_voi_step2.py, configs/latency_voi_step2b_protocol.json, scripts/run_latency_voi_step2b.py, scripts/latency_voi_step2b_lib.py, tests/test_latency_voi_step2b.py, configs/latency_voi_step4_protocol.json, scripts/run_latency_voi_step4.py, scripts/latency_voi_step4_lib.py, tests/test_latency_voi_step4.py, configs/latency_voi_step4b*.json, scripts/run_latency_voi_step4b*.py, scripts/latency_voi_step4b*.py, tests/test_latency_voi_step4b*.py, configs/latency_voi_step5*.json, scripts/run_latency_voi_step5*.py, scripts/latency_voi_step5*.py, tests/test_latency_voi_step5*.py, configs/latency_voi_step2c_protocol.json, scripts/run_latency_voi_step2c.py, scripts/latency_voi_step2c_lib.py, tests/test_latency_voi_step2c.py（本轮提交 DECISIONS、本 HANDOFF 与新阶段文件；两份旧材料及其余保持现状）
 审查文件: 无。决议写在 DECISIONS「阶段 latency-voi-v1-step1」
@@ -38,14 +38,10 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step5 本机原始回执归档 | 分支: exp/latency-voi-v1 | 提交号: 规格 56adfb9，开发 22a0134，历史 eeb535f，服务器摘要 b5aa2fd，原件见本提交。
-审查结论: 本机复算与服务器一致。开发 V2 三场的新融合联合门槛均未通过。测站加入后的成本收益集中在低估昂贵的一侧。四个历史场年为回顾性实证。
-已直接修复: e90abb6、eeb535f 将历史档案的输入与输出分别按完成清单和 SHA 验证。开发段原版输出原样保留。
-运行信息: Linux 的 $L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，运行目录 $L/latency_voi_v1/step5，smoke、select、accept、historical 均 COMPLETED。实现命令见 22a0134 的本节。
-运行信息: 归档根目录为 output/latency_voi_v1/step5/。server_verification.json 登记压缩包和 completed.json 的 SHA-256。四份 completed.json 逐字节匹配，各自登记的 6、16、16、17 份回执也全部匹配，共 59 份原件。
-运行信息: 在仓库根目录运行 python -B output/latency_voi_v1/step5/audit_results.py output/latency_voi_v1/step5/accept。末尾目录可替换为 smoke、select、historical。各场 paired.npz 保存逐起报分子与分母，results.json 给出比较值。本机对两种块长各重抽 2,000 次，核对均值、区间、曲线及门槛；服务器逐发报新臂端点按 issued_registry.json 定位。
-关键数字: V2 17,652 键。7 日块正下界（高估贵/低估贵）9/30、17/30，8 起报块同为 9/30、17/30。历史四场年 83,036 键，7 日块 15/40、37/40；8 起报块 16/40、37/40。
-关键数字: V2 五档等权，低估贵时测站比无站的相对降损，Kelmarsh 双底座为 6.74%/6.91%，Penmanshiel 4.07%/3.21%，HoT 1.81%/3.29%。标准化偏差成本，原始金额与市场结算未观测。
-关键数字: 系列测试 82 项通过，pyflakes 无报错。HoT 2026 缺配套测站档案，未找到可确认的三源未用新场年。DECISIONS 已记录盘点依据。
+轮次: R1/2 收口 | 阶段: Step 0–5 证据归档 | 分支: codex/self-evolving-wiki | 提交号: 合并 7fa7513，回执 df2e195。
+审查结论: 已按用户授权合并。Step 2b 主判通过，Step 2、4、5 的联合门槛负结果均已入账。
+已直接修复: 本机签名回执恢复为 Git 原始 LF 字节，旧回执 Git 对象内容相同。
+运行信息: Step 0–5 系列 82 项测试通过；主线协作检查通过。
+关键数字: 四个历史场年 83,036 键，开发验收 17,652 键。逐阶段证据见 output/thesis_materials/延迟失盖与决策价值_Step0至5证据收口_20261208.md。
 需要 Claude 做的: 无。
 需要用户决定: 无。
