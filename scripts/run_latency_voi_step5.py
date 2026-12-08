@@ -105,25 +105,40 @@ def development(base, out, phase, farm, spec, parent, admitted, locked):
 def historical(base, case, spec, axes):
     root = base / "step3/formal"
     completed = R.read(R4.checked(root, "completed.json", spec["step3"]))
-    done = R.read(R4.checked(root, f"{case}/completed.json",
+    S.require(case in completed["cases"], "Unregistered historical case")
+    def checked(root, name, registry):
+        # Only already-issued Step 3 decisions, observations and their signed-off manifests.
+        allowed_prefix = (f"issued_old/{case}/", f"issued_new/{case}/")
+        manifests = {f"{case}/{f}" for f in ("completed.json", "files.json", "paired.npz")}
+        path = root.resolve() / name
+        S.require(name in registry and (name in manifests or name.startswith(allowed_prefix))
+                  and ".." not in Path(name).parts and path.resolve() == path
+                  and R.file_sha(path) == registry[name], f"Unregistered or changed Step 3 receipt: {name}")
+        return path
+
+    def bounds(name):
+        with np.load(checked(root, name, registry), allow_pickle=False) as z:
+            return z["bounds"]
+
+    done = R.read(checked(root, f"{case}/completed.json",
                   {f"{case}/completed.json": completed["cases_sha256"][case]}))
     name = f"{case}/files.json"
-    registry = R.read(R4.checked(root, name, {name: done["files_sha256"]}))
+    registry = R.read(checked(root, name, {name: done["files_sha256"]}))
     farm = case.rsplit("_", 1)[0]
     new = f"issued_new/{case}"
     old = f"issued_old/{case}/{farm}"
     issue, cap, truth, _, issued = R4.read_requests(
-        R4.checked(root, f"{new}/{farm}/requests.npz", registry), None, axes["rated_kw_per_turbine"][farm])
-    with np.load(R4.checked(root, f"{old}/requests.npz", registry), allow_pickle=False) as z:
+        checked(root, f"{new}/{farm}/requests.npz", registry), None, axes["rated_kw_per_turbine"][farm])
+    with np.load(checked(root, f"{old}/requests.npz", registry), allow_pickle=False) as z:
         for k, value in (("issue", issue), ("capacity", cap), ("truth", truth), ("issued", issued)):
             S.require(np.array_equal(z[k], value, equal_nan=True), f"Historical {k} mismatch")
-    valid, expected = reference(R4.checked(root, f"{case}/paired.npz", registry), issue, axes)
+    valid, expected = reference(checked(root, f"{case}/paired.npz", registry), issue, axes)
     S.require((~valid | (issued & np.isfinite(truth))).all(), "Historical scoring mask differs")
     delays = axes["delays_h"]
     sums = np.zeros((len(issue), len(axes["backbones"]), len(delays), 6, len(spec["metrics"])))
     for bb, seed, delay in B.cells(axes, False):
-        original = load_bounds(root, f"{new}/m30-l30/{farm}/{bb}_{seed}_d{delay}.npz", registry)[:, :, :, 1]
-        old_pair = [load_bounds(root, f"{old}/b3-k80-w128/{bb}_{seed}_{info}_d{delay}.npz", registry)[:, :, 0, 1]
+        original = bounds(f"{new}/m30-l30/{farm}/{bb}_{seed}_d{delay}.npz")[:, :, :, 1]
+        old_pair = [bounds(f"{old}/b3-k80-w128/{bb}_{seed}_{info}_d{delay}.npz")[:, :, 0, 1]
                     for info in ("LG", "LUG")]
         values = deposited_scores(original, old_pair, truth, cap, valid)
         sums[:, axes["backbones"].index(bb), delays.index(delay)] += np.stack(values, axis=1) / len(axes["seeds"])

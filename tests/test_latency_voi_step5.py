@@ -116,3 +116,15 @@ def test_independent_archive_audit(tmp_path):
               farms=dict(sample=result["gate"]), files=files))
     audit = runpy.run_path(str(R.ROOT / "output/latency_voi_v1/step5/audit_results.py"))["audit"]
     assert audit(root)["verified_files"] == 2
+
+
+def test_historical_reads_registered_year_receipts(monkeypatch):
+    base = R.ROOT / "output/latency_voi_v1"
+    spec = R.R.read(R.PROTOCOL)
+    axes = R.R.read(R.RB.PROTOCOL)["axes"]
+    # The workstation has archived requests and paired packets. Stop before heavy endpoint files.
+    def reached_cells(axes, smoke):
+        raise RuntimeError("verified historical requests")
+    monkeypatch.setattr(R.B, "cells", reached_cells)
+    with pytest.raises(RuntimeError, match="verified historical requests"):
+        R.historical(base, "Kelmarsh_2022", spec, axes)
