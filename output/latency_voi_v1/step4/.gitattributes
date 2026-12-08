@@ -1,0 +1,3 @@
+formal/** -text
+smoke/** -text
+SHA256SUMS.retrieve -text whitespace=cr-at-eol

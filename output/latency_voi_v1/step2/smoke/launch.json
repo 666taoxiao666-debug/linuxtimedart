@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-04T02:58:32.325849+00:00",
+  "dirty": false,
+  "identity": {
+    "code": {
+      "commit": "36aff42f420e18cdcdca77ed52f26f38ffea3c71",
+      "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+      "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+      "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+      "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+    },
+    "inputs": "9a460050ba09027a9f0d426ecb5aa682b8a7449e09e74f0accfdc2ff9ef3af02",
+    "mode": "smoke"
+  },
+  "numpy": "1.26.4",
+  "python": "3.10.20",
+  "threads": 8
+}

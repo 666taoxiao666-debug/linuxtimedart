@@ -1,0 +1,82 @@
+[
+  {
+    "diagnostics": {
+      "error": [
+        0.007552390173761914,
+        0.007574480069954981,
+        0.012056203164171145
+      ],
+      "fraction": 0.9233775322986516,
+      "is": [
+        0.5633106837791649,
+        0.5637435486125999,
+        0.5661311002661439
+      ],
+      "sparse": 0.0009885419006964726
+    },
+    "grid": [
+      {
+        "memory_W": 256,
+        "power_bins": 3,
+        "shrinkage_k": 20
+      },
+      {
+        "memory_W": 256,
+        "power_bins": 3,
+        "shrinkage_k": 40
+      },
+      {
+        "memory_W": 256,
+        "power_bins": 3,
+        "shrinkage_k": 80
+      }
+    ],
+    "incumbent": {
+      "memory_W": 256,
+      "power_bins": 3,
+      "shrinkage_k": 40
+    },
+    "round": 1,
+    "rule": "Common keys across candidates and all three arms. Minimize equal-farm mean of power_coverage ACI 90% interval score normalized by issued roster capacity; equal weights for backbones, info, delay, seed and h. Retain a change only for strict improvement >1e-8 with no worsening (>1e-8) in aggregate absolute coverage error or replayable request fraction versus incumbent. Ties retain incumbent, otherwise fewer bins, stronger shrinkage, shorter memory in that order. One common selected configuration for all arms/farms; always retain baseline V1 diagnostics. For V1 aggregate coverage error use the equal-weight mean of farm/backbone absolute deviations computed after cell pooling. If V1 has no comparable support, retain the default and mark selection unestimable; do not choose from V2."
+  },
+  {
+    "diagnostics": {
+      "error": [
+        0.007552390173761914,
+        0.0075243591446482365,
+        0.012056203164171145
+      ],
+      "fraction": 0.9233775322986516,
+      "is": [
+        0.5633106837791649,
+        0.5635872605780166,
+        0.5661311002661439
+      ],
+      "sparse": 0.0009885419006964726
+    },
+    "grid": [
+      {
+        "memory_W": 128,
+        "power_bins": 3,
+        "shrinkage_k": 80
+      },
+      {
+        "memory_W": 256,
+        "power_bins": 3,
+        "shrinkage_k": 80
+      },
+      {
+        "memory_W": 512,
+        "power_bins": 3,
+        "shrinkage_k": 80
+      }
+    ],
+    "incumbent": {
+      "memory_W": 256,
+      "power_bins": 3,
+      "shrinkage_k": 80
+    },
+    "round": 2,
+    "rule": "Common keys across candidates and all three arms. Minimize equal-farm mean of power_coverage ACI 90% interval score normalized by issued roster capacity; equal weights for backbones, info, delay, seed and h. Retain a change only for strict improvement >1e-8 with no worsening (>1e-8) in aggregate absolute coverage error or replayable request fraction versus incumbent. Ties retain incumbent, otherwise fewer bins, stronger shrinkage, shorter memory in that order. One common selected configuration for all arms/farms; always retain baseline V1 diagnostics. For V1 aggregate coverage error use the equal-weight mean of farm/backbone absolute deviations computed after cell pooling. If V1 has no comparable support, retain the default and mark selection unestimable; do not choose from V2."
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "stage": "latency-voi-v1-step5",
+  "base": "26206e7",
+  "step2b_protocol": "9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e",
+  "step2b": {
+    "v1_registry.json": "ec219ff6d1af4cbf0724c352edbd3e1031305b11a6ae6dd288ca9fd52b1d23e9",
+    "registry.json": "3b9c83676adaf6b381bf6015a7b01466a38371a8f0da055a34faa346e1214bcf"
+  },
+  "step4": {
+    "v1_registry.json": "8da22afec810e374ddde67786825806c8aa66099df34e30d67dd78e97d3859fc",
+    "registry.json": "1f5d0a3341bba6ea9f2eeaa18d908cb099080ba9e41ce5a694c3427c9cb5744b"
+  },
+  "step3": {
+    "completed.json": "03b74cab3c16de70694fecda347c31670ee97d285053861097f509205efb80d0"
+  },
+  "arms": [
+    "full",
+    "LG",
+    "LUG",
+    "old_LG",
+    "old_LUG",
+    "pool",
+    "pre_static",
+    "pre_equal",
+    "post_equal",
+    "local_conformal"
+  ],
+  "metrics": [
+    "cost05",
+    "cost95",
+    "normalized_IS",
+    "coverage",
+    "normalized_width"
+  ],
+  "costs": "For issued lower/upper endpoints of nominal 90% interval use tau=.05/.95, cost = [tau*(y-a)_+ + (1-tau)*(a-y)_+]/announced kW. Under:over ratios 1:19 and 19:1. Pool is equal mean of losses of old sources. No actual prices or reserves.",
+  "weight": "Within farm/backbone/seed/delay pool all horizons of B2+B3 OOF. For each issue/h average y-LG and LUG-LG over the same finite units with due<=first V1 and issue<first V1; at least two turbines. Normalize both by unit kW. Minimize equal-key squared errors, clip slope to [0,1], fallback .5 for <20 keys or sum x^2<=1e-12. Fixed across evaluation; select records weights, accept loads them. No validation tuning.",
+  "calibration": "Reconstruct frozen Step2b LG/LUG ordered 51 farm scenarios on original B3 templates. Combine matching ranks at static w and .5 before independent single ACI per arm/h/cell, Step2b issue eligibility and maturity rule. Replaying source endpoints must match both originals to 1e-8 kW. Reset by split.",
+  "evaluation": "Common archived paired keys across every seed/delay/arm, equally average seeds. Report per farm/backbone/delay and equal-delay mean. Control minus full/pre_static/pre_equal for all metrics; deterioration each arm(d)-arm(6); station recovery LG(d)-LUG(d), incremental recovery relative to d6. Step3 descriptive four exposed cases use archived policies only, first six arms. No opening raw years or refits. V1 diagnostic, V2 exposed development.",
+  "inference": {
+    "replicates": 2000,
+    "seed": 2024,
+    "days": 7,
+    "issues": 8,
+    "min_days": 35,
+    "min_issues": 40,
+    "ci": [
+      0.025,
+      0.975
+    ]
+  },
+  "criterion": "Pointwise intervals. Per tail station benefit only if day7 lower LG-LUG>0; report issues8. Evidence for static blending requires lower day7 IS gain over post_equal, pre_equal, LUG, full, local_conformal and abs(cov-.9)<=max(.015,control abs error)+1e-8 on equal-delay means, both backbones in same >=2 farms. Report failure and insufficient support separately.",
+  "inventory": "Read only dataset directory names, file names and existing acquisition/coverage manifests. A candidate requires overlapping SCADA, upstream and archived GFS over an unused site/period; unknown coverage remains unknown."
+}

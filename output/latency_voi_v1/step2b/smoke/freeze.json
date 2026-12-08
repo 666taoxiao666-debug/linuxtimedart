@@ -1,0 +1,103 @@
+{
+  "fits": {
+    "files": {
+      "HoT/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d15.fit.json",
+      "HoT/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d6.fit.json",
+      "HoT/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d15.fit.json",
+      "HoT/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d6.fit.json",
+      "Kelmarsh/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d15.fit.json",
+      "Kelmarsh/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d6.fit.json",
+      "Kelmarsh/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d15.fit.json",
+      "Kelmarsh/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d6.fit.json",
+      "Penmanshiel/LightGBM_2024_d15": "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d15.fit.json",
+      "Penmanshiel/LightGBM_2024_d6": "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d6.fit.json",
+      "Penmanshiel/TSMixer_2024_d15": "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d15.fit.json",
+      "Penmanshiel/TSMixer_2024_d6": "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d6.fit.json"
+    },
+    "hashes": {
+      "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d15.fit.json": "f51aa6929ea42ed600d5d10c0f6f06b22e505350567a8200edd4fabbb1b006b5",
+      "issued_intervals/V1/m30-l30/HoT/LightGBM_2024_d6.fit.json": "751cbba0ab722e05a022e3844fae405c142c39f7518e51726e527c824fd03bdc",
+      "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d15.fit.json": "278b813ca31ed12368d06359c2e36bad0e610a4177b272c94a91dcc9383ecf09",
+      "issued_intervals/V1/m30-l30/HoT/TSMixer_2024_d6.fit.json": "7cae03d3d149105163c04955ed4ef3b821ccd77cc2b451fc102fad680e62a30c",
+      "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d15.fit.json": "50a11537c418cf1a3c3d2222b24123da749f4514fc8144c5e27b7655b4c1c6fb",
+      "issued_intervals/V1/m30-l30/Kelmarsh/LightGBM_2024_d6.fit.json": "933f97b31ffe07eecd062a47f01b7362c45fbce64eb78f6d9273f7f8d5b05fb9",
+      "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d15.fit.json": "8a625b4a62b1379b3086f7c727f98c703730af0d98463d6e538f17e177a397b5",
+      "issued_intervals/V1/m30-l30/Kelmarsh/TSMixer_2024_d6.fit.json": "b57dfbc489e4aa9d278ff264132ac0c1ba602d5e8696d5dbfacffba1a6b4392a",
+      "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d15.fit.json": "fefcd6ee38f6c2b484c1236f7f356024d76cb57b5b5cb82043982a25190bc8ee",
+      "issued_intervals/V1/m30-l30/Penmanshiel/LightGBM_2024_d6.fit.json": "d0d7255a0bfa2329cf7c0ef3e6ce2d56a3ff74dbd0194eaf0cdc0d258db12cdd",
+      "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d15.fit.json": "1ef80ed09cd31a445e6463f90001dd957913e41c943eefb49aa2037f55992433",
+      "issued_intervals/V1/m30-l30/Penmanshiel/TSMixer_2024_d6.fit.json": "6fa887bc200d2fa90aa45cb84461e4e73bb0e2adf1752dbcac82453e48ed525c"
+    }
+  },
+  "identity": {
+    "code": {
+      "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+      "lib": "ef12128817cacb2b44e6f528535ede501547495880c2b371027ed93da1db8e40",
+      "parent": {
+        "commit": "6d6865752d829dffcbcd0eeda476f9dae108be47",
+        "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+        "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+        "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+        "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+      },
+      "protocol_sha256": "9e3470f2fa062d94eeec38b8e45fd9787eb7bbc6aced2192068bf0e10dd1852e",
+      "runner": "40c855746e82eefa7207c7338ba48a7f5a0a8977e0277042a0e16dcc3d1b583e"
+    },
+    "mode": "smoke",
+    "parents": {
+      "step1": {
+        "completed.json": "6eb1de7df121746d132a3d7f5ebaf446cdbdb8d77b2d420939c7b5dd6a518e4c",
+        "registry.json": "c492195def6dfcc4af13d135080a97ab28aed9f01ce3c2b6dc1eb1e6cc562ca4",
+        "results.json": "52afdd2ecf288a9cfb8648148cece5d54df1afab86b05d8f24d5a14d75540c8c"
+      },
+      "step2": {
+        "completed.json": "3c901f34377f1208601232a8ad57f9e85a49938237c82b81609f1a88587b7563",
+        "freeze.json": "056988fb167cc0ff8eb755770a0c143897d28a4521ee964aeda114929a57a939",
+        "registry.json": "14313121f66943f83a1aa54a0644e6f4a5df596bf0e5a652daabda36f04e651d",
+        "v1_registry.json": "cf92b5f0ef8af772a5e6fa631aa2e7459fe42523fc0bc2231a36be4a75020d07"
+      }
+    }
+  },
+  "initial_aci": {
+    "alpha": 0.1,
+    "pending": []
+  },
+  "parameters": {
+    "gate_lambda": 30,
+    "shrinkage_m": 30
+  },
+  "receipts": {
+    "fit_audit.json": "28f5d2ceb4467798db635d2abfa43ee7c0d687947e6caaf0c83d7b214792a83c",
+    "inputs.json": "d9a4f0085a333c99bfedbce80c32360fc07dcebe8fba0e4d3b0f2f4df2cf3460",
+    "v1_candidates.json": "a7e5beb8fd7f1e488283bb17d8f02bca846495e54ceef7fe9648979d0f4400a5",
+    "v1_registry.json": "c51376630be38e06b12ece2d4611331f59f00c44db61921c01f4181f5bffea9c"
+  },
+  "rounds": 0,
+  "rules": {
+    "aggregation": {
+      "aci": {
+        "alpha0": 0.1,
+        "clip": [
+          0.02,
+          0.4
+        ],
+        "gamma": 0.01,
+        "rule": "One state per new arm/farm/backbone/seed/delay/h. Reset at segment start; queue earlier issued intervals with full raw roster truth, consume once sorted by (max availability, source issue) before issuing at t. alpha=clip(alpha+gamma*(0.10-miss)). No feedback for missing truth. Keep static 90% intervals as descriptive outputs. Archived controls retain actually issued intervals and feedback histories."
+      },
+      "roster": "Inherit pinned Step 2 asof.schedule/rule/missing: hourly issues with all four targets in bounds, use registered units observed and mature at t-24h, at least two. Freeze roster before inspecting current archive rows. Require exact original units, bit and target alignment. No shrinking or filling gaps. Retrospective truth/masks only score and update matured forecasts.",
+      "schaake": "All new arms use identical power-only template selection. Per roster project B3 train origins with all units present, finite PITs and mature outcomes. Retain latest 128, require >=20. Use 3 equal-frequency bins on summed historical forecast q50 divided by roster capacity; parent Step 2 edge/empty-bin fallback. At the current bin take 51 chronological systematic draws (j+0.5)/51, rank PIT by value/UTC/draw index, interpolate current marginal at rank probabilities with endpoint hold, sum synchronous draws, linear empirical interval. The new arms may differ in PIT values and bin assignment because their centers/curves differ."
+    },
+    "chronology": {
+      "deployment_pass": "For V1 and V2 fit the same construction on B2+B3 OOF pairs available <= first V1 issue; refit each arm's residual bank using its own fitted gate on that training set. Freeze all banks, edges, weights and B3 templates. All timestamps in UTC; available=max member availability for synchronous field feedback. No V1/V2 residual enters a fitted forecast bank.",
+      "fit": "Within each farm/backbone/seed/delay/h, align LG/LUG by original (issue,turbine,h). Check same raw truth, availability and as-issued target bit. Never pool seeds, backbones, delays or horizons. Eligibility uses both finite point forecasts and mature raw labels. B1 warms the roster only.",
+      "template_pass": "For historical B3 templates fit the entire gate, projected residual bank and power edges on B2 records available <= first B3 issue. Produce B3 curves without any B3 outcomes. Compute PITs only after the B3 labels mature; admit B3 origins to the template library only if available <= first V1 issue. Store B3 PITs, centers and bits from this historical fit. Insufficient history counts as missing."
+    },
+    "comparisons": {
+      "G1": "Three paired score contrasts against archived Step 2 power_only ACI: LG, LUG, and equal-source pool. Define pool as arithmetic mean of the two forecast scores/hit indicators/widths at each case, not a new interval. Use the pool as G1 primary and report both individual contrasts with CIs and coverage; a claim of superiority to either source separately needs its own positive lower bound and coverage guard.",
+      "G2": "full vs single LG (w=0) with identical marginal and aggregation recipe. Report single LUG (w=1) identically as prespecified secondary comparator.",
+      "gate_attribution": "Report bit-blind gate using w_parent per delay with otherwise identical calibration, to distinguish gains from adding a second source and from conditioning weights on the bit. Ancillary, no role in selection or accept gate.",
+      "primary": "full: bit-gated fusion + power/bit heteroscedastic marginal + power-only SimSchaake + standard ACI",
+      "support": "One forecast per (farm,backbone,seed,delay,issue,h) for each new arm. Join original roster, issue, h, units and truth, enforcing one-to-one keys. For primary scoring require all 15 seed x delay cells, both archived info arms, full and both single-source arms on both backbones, ordered identical raw roster truth. All new arms share causal issuance opportunities before labels; compare archived controls on matching scored cases, preserving their as-issued trajectories. Report planned, replayed, scored, gaps, common fraction per arm. No duplication of fused forecasts for two sources."
+    }
+  }
+}

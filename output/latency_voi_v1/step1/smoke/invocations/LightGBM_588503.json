@@ -1,0 +1,24 @@
+{
+  "args": {
+    "allow_dirty": "False",
+    "backbone": "all",
+    "device": "cuda",
+    "farms": "None",
+    "logs": "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs",
+    "mode": "smoke",
+    "protocol_sha256": "73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07",
+    "resume": "False",
+    "run_name": "None",
+    "smoke_run": "smoke",
+    "stage": "None",
+    "threads": "8"
+  },
+  "backbone": "LightGBM",
+  "device": "cpu",
+  "numpy": "1.26.4",
+  "pid": 588503,
+  "planned": 54,
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "started_utc": "2026-12-03T09:43:00.208123+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "budget_seconds": 1800.0,
+  "first_seconds": 15.62588112312369,
+  "first_units": 75024.0,
+  "fit_seconds": 10.072205482050776,
+  "over": true,
+  "projected_seconds": 1820.3976554555761,
+  "shard": "predictions/Kelmarsh/TSMixer/2024/LG_d6",
+  "shard_bytes": 158283
+}

@@ -1,0 +1,74 @@
+{
+  "HoT/LightGBM_2024_d15": [
+    205,
+    204,
+    204,
+    203
+  ],
+  "HoT/LightGBM_2024_d6": [
+    205,
+    204,
+    204,
+    203
+  ],
+  "HoT/TSMixer_2024_d15": [
+    205,
+    204,
+    204,
+    203
+  ],
+  "HoT/TSMixer_2024_d6": [
+    205,
+    204,
+    204,
+    203
+  ],
+  "Kelmarsh/LightGBM_2024_d15": [
+    45,
+    44,
+    44,
+    44
+  ],
+  "Kelmarsh/LightGBM_2024_d6": [
+    45,
+    44,
+    44,
+    44
+  ],
+  "Kelmarsh/TSMixer_2024_d15": [
+    45,
+    44,
+    44,
+    44
+  ],
+  "Kelmarsh/TSMixer_2024_d6": [
+    45,
+    44,
+    44,
+    44
+  ],
+  "Penmanshiel/LightGBM_2024_d15": [
+    62,
+    61,
+    61,
+    61
+  ],
+  "Penmanshiel/LightGBM_2024_d6": [
+    62,
+    61,
+    61,
+    61
+  ],
+  "Penmanshiel/TSMixer_2024_d15": [
+    62,
+    61,
+    61,
+    61
+  ],
+  "Penmanshiel/TSMixer_2024_d6": [
+    62,
+    61,
+    61,
+    61
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "Kelmarsh_2022": {
+    "hashes_checked": 154,
+    "sampled_issue_horizon": 64,
+    "max_abs_normalized_IS_sum_diff": 0.0
+  },
+  "Penmanshiel_2021": {
+    "hashes_checked": 154,
+    "sampled_issue_horizon": 64,
+    "max_abs_normalized_IS_sum_diff": 0.0
+  },
+  "HoT_2024": {
+    "hashes_checked": 154,
+    "sampled_issue_horizon": 64,
+    "max_abs_normalized_IS_sum_diff": 0.0
+  },
+  "HoT_2025": {
+    "hashes_checked": 154,
+    "sampled_issue_horizon": 64,
+    "max_abs_normalized_IS_sum_diff": 0.0
+  }
+}

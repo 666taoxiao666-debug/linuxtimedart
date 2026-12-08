@@ -1,0 +1,24 @@
+{
+  "announced": 11464,
+  "archive_complete": 10792,
+  "binding_max_abs": 4.76837158203125e-07,
+  "case": "Kelmarsh_2022",
+  "files_sha256": "9230c58a63242618c41fa5432a15dfa5785a0482338dfe0aa918b54d481bdb0d",
+  "hours": 8757,
+  "inputs": {
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Kelmarsh/points_0.npz": "3c872914e0d92633fe85019ebec3eeee00d75f7722be0660212340bf31bbf236",
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Kelmarsh/points_1.npz": "f47516c3808d10d7f9d3fe578a7ac01333cd3a99a08a7352ac94ec9049793190",
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Kelmarsh/test.npz": "d99e9020dc8deb70197db6d58563ff5e9655ed8e3b1d203fa2999cb3c1ff306d"
+  },
+  "keys": {
+    "issue": "37f98f06894af06bc4a8d0ac85e5861fd5c9de36a04430a477358bce1c5b9353",
+    "truth": "73bcf655b7c8e11e6e48d82a7816ec3be07ca0892e94349e22dcb3666350cd3f",
+    "turbines": "475458f0c0aaee7eed3a71d9548f91b1cc8f34f5f580618d2c38d26599e8aff5"
+  },
+  "observed_keys_sha256": "b2b6ceaf482e7009d84eccc45cada5951f28360c7a889264c85508b779926975",
+  "old_issued": 10792,
+  "paired_sha256": "a9b055e48f4f10d56b884abcce078032f2449b0c61d86adea0e630d2af08b505",
+  "scored": 10792,
+  "status": "COMPLETED",
+  "windows": 16949
+}

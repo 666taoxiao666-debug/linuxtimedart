@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "split": "V1",
+  "farms": {
+    "Kelmarsh": {
+      "scored": 4536,
+      "paired_sha256": "e1c9aa9a0e741db932b8a0dbc81ec71a4d9d034475c93bde5c942871c16693c5",
+      "max_mean_diff": 2.9976021664879227e-15,
+      "max_ci_diff": 1.3877787807814457e-15
+    },
+    "Penmanshiel": {
+      "scored": 5404,
+      "paired_sha256": "045af4a302669772782b55b2d78fd955c68f2e344f546eb7f7b65c83a6d3d437",
+      "max_mean_diff": 4.107825191113079e-15,
+      "max_ci_diff": 3.4061295450804607e-15
+    },
+    "HoT": {
+      "scored": 7864,
+      "paired_sha256": "da4db82579b5451d869f10bb99cad68ab60e6e482c863e6b29953edf983d1ecc",
+      "max_mean_diff": 7.882583474838611e-15,
+      "max_ci_diff": 3.2057689836051395e-15
+    }
+  },
+  "equal_year_fixture_gain": 0.25,
+  "short_year_fixture": "INSUFFICIENT"
+}

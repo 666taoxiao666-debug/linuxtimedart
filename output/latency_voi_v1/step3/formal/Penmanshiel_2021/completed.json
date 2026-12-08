@@ -1,0 +1,24 @@
+{
+  "announced": 11116,
+  "archive_complete": 9960,
+  "binding_max_abs": 9.5367431640625e-07,
+  "case": "Penmanshiel_2021",
+  "files_sha256": "c54d56bb57a0380f92e2ff5e3169fec0bf57aae4d8ff2261e9946be1ba7b4ea3",
+  "hours": 8757,
+  "inputs": {
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Penmanshiel/points_0.npz": "7d8773e6a5e29bb5420a7f7873e3cbd8048bda4679b8f9aa6337a4ff3be87669",
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Penmanshiel/points_1.npz": "84f86d4b749b2c9f16f4887949227d063b69d0dbba015650a7b96df8b8d8a793",
+    "/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs/G1/g1c_27312d7_r2/prepared/Penmanshiel/test.npz": "1dd74158558d939bd1b1cf555ba7aaf46d4b939850437a4b18c30cda1a7164e3"
+  },
+  "keys": {
+    "issue": "dbd20449c5fb771ea62695da8f7011b13d64444dadf1bdc472885049c1b46017",
+    "truth": "b8bd30264f0e2ed3b31ee2253712956bfb6806d0fd8cafe15d823fd1964107ff",
+    "turbines": "0d79e54b5dd06cd03303b12403820c976355f44c6862f2aa5a703dcd0a74aa0a"
+  },
+  "observed_keys_sha256": "7f46d1ca265da54c506d2fd0653df72c6aacc26e4056f53de842844da0c5d3dc",
+  "old_issued": 9960,
+  "paired_sha256": "d90a16172d281baf72004bf78d7b69a2a75ef76ccba2f8c2b1e88c81b47da72d",
+  "scored": 9960,
+  "status": "COMPLETED",
+  "windows": 38147
+}

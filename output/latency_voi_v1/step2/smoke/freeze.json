@@ -1,0 +1,40 @@
+{
+  "candidates_sha256": "139bd7cfde25b850e57aafe4d7638ff0cc4ef77a02f799f9d3f632e623ca402b",
+  "identity": {
+    "code": {
+      "commit": "36aff42f420e18cdcdca77ed52f26f38ffea3c71",
+      "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+      "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+      "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+      "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884"
+    },
+    "inputs": "9a460050ba09027a9f0d426ecb5aa682b8a7449e09e74f0accfdc2ff9ef3af02",
+    "mode": "smoke"
+  },
+  "initial_aci": {
+    "alpha": 0.1,
+    "pending": []
+  },
+  "parameters": {
+    "memory_W": 256,
+    "power_bins": 3,
+    "shrinkage_k": 40
+  },
+  "roster_rule": "Freeze train-registered units. At issue t request exactly those with a confirmed historical record at t-24h whose four outcome availability timestamps are all <=t. Use the matured (issue,turbine,available) stream only; availabilities reflect Step 1's conservative maturity rule. Do not consult current/future row existence, truth, eval_mask or scoring_units to identify online units. At split start, look back into the previous allowed segment; if historical record absent use empty set. Require at least 2. This defines the announced roster, not live turbine status.",
+  "templates": {
+    "direct": "Same center sum of current q50. For each of the same W historical projected origins obtain sum(truth-q50) for exactly the requested units. Add its unconditioned empirical residual quantiles to the current center. No joint rank shuffle. Same ACI and maturity policy.",
+    "marginal_rank": "Compute historical PIT per unit from its contemporaneous OOF quantile curve at the observed outcome (linear inverse between distinct knots, midpoint probability of ties, boundary 0/1 beyond support). For each request compute historical power descriptors using those same units; fit equal-frequency bin edges on eligible train descriptors, linear quantile, merge duplicates, assign equality to right bin. Current m and historical m for the target h define binary coverage.",
+    "memory": "Take the latest W eligible distinct train origins in chronological order before computing bin edges and selection. Common support needs >=20 such origins for every method. Empty target power bin falls back to the full parent library for both Schaake methods. Report fallback and support.",
+    "power_coverage": "Convex mixture of uniform weights on matching power-and-bit origins and parent power weights. Child weight n/(n+k), n distinct child origins. If n=0 use parent exactly.",
+    "power_only": "Uniform weights on power-bin origins, zero elsewhere.",
+    "scenarios": "Use 51 systematic draws from the chronological cumulative weights at (j+0.5)/51, j=0..50. Use the same sampled historical origin across all turbines. For each turbine rank the selected historical PITs, break ties by selected UTC then draw index; reorder the current turbine marginal on its sorted rank probabilities (rank-0.5)/51. Interpolate at 13 known knots, hold endpoint quantiles outside their range. Sum kW per scenario and then interpolate empirical farm quantiles (linear).",
+    "source": "Frozen synchronized B2+B3 train OOF only. B1 supplies mature roster history and no marginal template. Per farm, backbone, seed, info, delay and h keep exact historical origins with the requested units co-observed, finite OOF forecasts, raw truth and all responses mature before library freeze. Fixed common cutoff is first V1 calendar issue. Historical membership may be a superset; project onto the requested roster. Cache computations by roster."
+  },
+  "train_index_digests": {
+    "HoT": "19cdf286796a39113b028e13d28fd9bd8b43d969d2b551892d4da1c8a0208145",
+    "Kelmarsh": "813a83ccc2aa6f986ef609a62f5aee809ec34562549bf3be9ee193c80cd74f1b",
+    "Penmanshiel": "051a28f6cc7e8b05db4c90d7105c7485c465c91c71585c692823d6dc0412a57d"
+  },
+  "v1_registry_sha256": "e7a819df04e5474ce7b69fd1ca64e1a31f79e7b3293df59d337e311e3d152d8c",
+  "v1_roster_sha256": "fc60c551f1ea67587855b601e9a47fc22cba8903d55336fd6b5ffe44bcf334ea"
+}

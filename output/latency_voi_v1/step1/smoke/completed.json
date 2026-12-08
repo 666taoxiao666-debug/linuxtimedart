@@ -1,0 +1,15 @@
+{
+  "code": {
+    "lib_sha256": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884",
+    "protocol_sha256": "73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07",
+    "script_sha256": "9216d1d08b20a2fec04efa03a077ca14ee9cb985f6834b8471ed59dd7bc31ea7",
+    "step0_sha256": "4c99a6040813f82d38d8da0807a272b846630bb1e9daf09a206c7b7b6df3de1a"
+  },
+  "entries": 684,
+  "gate": null,
+  "mode": "smoke",
+  "registry_sha256": "229efa1ac936d4c629ff563387fc033b51d468025e90451543368ed98c255049",
+  "results_sha256": "02ea8615fa4703194a894c36b39bc334308ebc058f7e5ea13cd972eedabfeade",
+  "status": "COMPLETED",
+  "utc": "2026-12-03T09:46:02.069137+00:00"
+}

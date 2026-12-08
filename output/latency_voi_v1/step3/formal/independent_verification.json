@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED",
+  "gate": "PASS",
+  "matched_sha256": 24,
+  "scored": {
+    "HoT_2024": 32096,
+    "HoT_2025": 30188,
+    "Kelmarsh_2022": 10792,
+    "Penmanshiel_2021": 9960
+  },
+  "bootstrap_replicates": 2000,
+  "max_abs_difference": 5.814793091474257e-15
+}

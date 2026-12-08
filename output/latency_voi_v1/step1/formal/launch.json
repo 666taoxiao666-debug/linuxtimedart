@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-03T10:06:12.715891+00:00",
+  "dirty": false,
+  "identity": {
+    "commit": "933a861091f614f9183450e9752c039499a359eb",
+    "lib_sha256": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884",
+    "mode": "formal",
+    "protocol_sha256": "73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07",
+    "script_sha256": "9216d1d08b20a2fec04efa03a077ca14ee9cb985f6834b8471ed59dd7bc31ea7",
+    "settings": {
+      "delays": [
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "mode": "formal",
+      "seeds": [
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "step0_sha256": "4c99a6040813f82d38d8da0807a272b846630bb1e9daf09a206c7b7b6df3de1a"
+  }
+}
