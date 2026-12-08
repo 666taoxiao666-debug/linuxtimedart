@@ -38,14 +38,14 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step5 服务器结果 | 分支: exp/latency-voi-v1 | 提交号: 规格 56adfb9，开发 22a0134，历史 eeb535f。
-审查结论: 开发 V2 三场的新融合联合门槛均未通过。测站加入后的成本收益集中在低估昂贵的一侧。四个历史场年为回顾性实证。
+轮次: R1/2 | 阶段: latency-voi-v1-step5 本机原始回执归档 | 分支: exp/latency-voi-v1 | 提交号: 规格 56adfb9，开发 22a0134，历史 eeb535f，服务器摘要 b5aa2fd，原件见本提交。
+审查结论: 本机复算与服务器一致。开发 V2 三场的新融合联合门槛均未通过。测站加入后的成本收益集中在低估昂贵的一侧。四个历史场年为回顾性实证。
 已直接修复: e90abb6、eeb535f 将历史档案的输入与输出分别按完成清单和 SHA 验证。开发段原版输出原样保留。
 运行信息: Linux 的 $L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，运行目录 $L/latency_voi_v1/step5，smoke、select、accept、historical 均 COMPLETED。实现命令见 22a0134 的本节。
-运行信息: 独立审计在服务器以显式循环块索引重抽，对齐均值、逐点区间、两类曲线与门槛，并验证 6+16+16+17 份清单文件。压缩包和完成记录的 SHA256 见 output/latency_voi_v1/step5/server_verification.json。
-运行信息: 反重力接力断点取回上述目录的 {smoke,select,accept,historical}_receipts.tgz，逐包验 SHA，解入 output/latency_voi_v1/step5 对应分目录，运行 python -B output/latency_voi_v1/step5/audit_results.py <阶段目录>。原始逐发报新臂端点在服务器 issued/，按 issued_registry.json 寻址。
+运行信息: 归档根目录为 output/latency_voi_v1/step5/。server_verification.json 登记压缩包和 completed.json 的 SHA-256。四份 completed.json 逐字节匹配，各自登记的 6、16、16、17 份回执也全部匹配，共 59 份原件。
+运行信息: 在仓库根目录运行 python -B output/latency_voi_v1/step5/audit_results.py output/latency_voi_v1/step5/accept。末尾目录可替换为 smoke、select、historical。各场 paired.npz 保存逐起报分子与分母，results.json 给出比较值。本机对两种块长各重抽 2,000 次，核对均值、区间、曲线及门槛；服务器逐发报新臂端点按 issued_registry.json 定位。
 关键数字: V2 17,652 键。7 日块正下界（高估贵/低估贵）9/30、17/30，8 起报块同为 9/30、17/30。历史四场年 83,036 键，7 日块 15/40、37/40；8 起报块 16/40、37/40。
 关键数字: V2 五档等权，低估贵时测站比无站的相对降损，Kelmarsh 双底座为 6.74%/6.91%，Penmanshiel 4.07%/3.21%，HoT 1.81%/3.29%。标准化偏差成本，原始金额与市场结算未观测。
 关键数字: 系列测试 82 项通过，pyflakes 无报错。HoT 2026 缺配套测站档案，未找到可确认的三源未用新场年。DECISIONS 已记录盘点依据。
 需要 Claude 做的: 无。
-需要用户决定: 无。接续事项仅为四包本机验真与原件归档。
+需要用户决定: 无。

@@ -1,0 +1,42 @@
+{
+  "farms": {
+    "HoT": false,
+    "Kelmarsh": false,
+    "Penmanshiel": false
+  },
+  "files": {
+    "HoT/checkpoint.json": "e38bf7d0a4136af7a3ccd59ae9c51d7164f1aff78adaaf7c2f2ade3f654e1f51",
+    "HoT/issued_registry.json": "c23e5467255f8a2a0333d37e4ce3b60ce5735f6b832009c3c55cfa0a76a374e1",
+    "HoT/paired.npz": "6b256088839f466f699024dfc979ff9b38c1e5b9ad5b7636df3f5f7a05caaf44",
+    "HoT/results.json": "0359ee7435ad578d27d7c7ff8ef99c034926097566724fd83a28059ddf60de1b",
+    "HoT/weights.json": "e6e13ea4308da7216625cd35c3b01e221cddf0b33ba8546e3e2881efe7800c09",
+    "Kelmarsh/checkpoint.json": "3eb9abe3e9ebe43a1a89362b1cba98e9897b54cc8ec9d44dc8ca194f60b128d4",
+    "Kelmarsh/issued_registry.json": "3c92fea0df9c0d6e74ad6eb4102d865622fac3373ec862b48738f7aec1d26406",
+    "Kelmarsh/paired.npz": "5b7f7bbcc5cabbbb6606e01173983842a3f783f0556da1116336b0a49b42aaa7",
+    "Kelmarsh/results.json": "ba2ac2cf482a7d6b2dbe86884f4e2b34ac6dcc7d23b8cb97a1692a94a7c209c7",
+    "Kelmarsh/weights.json": "cb6efcb21eb026e24bd163df248cea5e5cc75ced995a5c7e3bdfb03b8ae8d829",
+    "Penmanshiel/checkpoint.json": "e1eeec2aed31013a2722fee879aa6f926ee78cf4aa5b90996d60e068cdd6d406",
+    "Penmanshiel/issued_registry.json": "8e6bec9be56893b6f2716bfc26b98e876bd2f1020015dc42f968dc678e7de035",
+    "Penmanshiel/paired.npz": "38772a9278f771cf6e1a72685eab0740c99a64d30a4deab161ea21b920d04d91",
+    "Penmanshiel/results.json": "910f1f290a47359b74571e5f13327da8f2a52e4ead095f86463a294722f7a800",
+    "Penmanshiel/weights.json": "6b99b800afe10c70bb463fdd2da05f45835dc1a2fd266dc52aea86e3d6006287",
+    "launch.json": "ca4b29c3c018c43ce1fa4ebd137b58f81ba9b98eca9bd1e5d7d3ace96fc16dfa"
+  },
+  "gate": "NEGATIVE",
+  "identity": {
+    "commit": "22a01349c1a957482174acddff7e59a9785e1422",
+    "dependencies": {
+      "latency_voi_step2b_lib.py": "ef12128817cacb2b44e6f528535ede501547495880c2b371027ed93da1db8e40",
+      "latency_voi_step5_lib.py": "14184aaacd783f97477b226d427848e49c4fdad80e5e11b661fc32a1957a15cc",
+      "run_latency_voi_step2b.py": "40c855746e82eefa7207c7338ba48a7f5a0a8977e0277042a0e16dcc3d1b583e",
+      "run_latency_voi_step4.py": "5b7521b52fa380e3a16ced5200660de3b95a41d0401722660bcbcb2850014c10",
+      "run_latency_voi_step5.py": "8dbafff979ab8d95151d8b05b19944a9f31acc23b05ec55101b5410f14943745"
+    },
+    "lib": "b2b8067fce7e7dc3a23ab2ef5b6eb77538e2360e3173f3f1c9b1ca0524046eef",
+    "protocol_sha256": "8713b2fb524222037dd95ae86d02fbbd9f4bb6007b6dc3abec29c923c0588fe5",
+    "runner": "5972be90b71a17022623d880299488da49acd72afe19f619478b5e61939c1692",
+    "shared_lib": "31b9ac0f3c4178d7de9d882eb2945f7e570284ed98e6939c310d6d3d0089f884",
+    "step5_protocol": "3440f7a5befbd8cad6c6b994bfdcc86617e58f047d4dc535d59fb7304f1a684b"
+  },
+  "status": "COMPLETED"
+}
