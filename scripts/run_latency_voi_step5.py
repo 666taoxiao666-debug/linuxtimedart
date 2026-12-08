@@ -146,11 +146,18 @@ def historical(base, case, spec, axes):
     return issue, valid, sums, delays, {}
 
 
+def checked_output(out, name, digest):
+    root = out.resolve()
+    path = root / name
+    S.require(root in path.parents and ".." not in Path(name).parts and not Path(name).is_absolute()
+              and path == path.resolve() and R.file_sha(path) == digest, f"Changed output: {name}")
+
+
 def verify_run(out, identity):
     done = R.read(out / "completed.json")
     S.require(done["identity"] == identity and done["status"] == "COMPLETED", "Run identity changed")
     for name, digest in done["files"].items():
-        R4.checked(out, name, {name: digest})
+        checked_output(out, name, digest)
     return done
 
 
@@ -212,7 +219,7 @@ def execute(logs, phase):
             stamp = R.read(checkpoint)
             S.require(stamp["identity"] == code, "Stale case checkpoint")
             for n, digest in stamp["files"].items():
-                R4.checked(dest, n, {n: digest})
+                checked_output(dest, n, digest)
                 files[f"{case}/{n}"] = digest
             files[f"{case}/checkpoint.json"] = R.file_sha(checkpoint)
             gates[case] = R.read(dest / "results.json")["gate"]

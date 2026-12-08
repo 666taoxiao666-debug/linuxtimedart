@@ -128,3 +128,17 @@ def test_historical_reads_registered_year_receipts(monkeypatch):
     monkeypatch.setattr(R.B, "cells", reached_cells)
     with pytest.raises(RuntimeError, match="verified historical requests"):
         R.historical(base, "Kelmarsh_2022", spec, axes)
+
+
+def test_historical_output_can_finish_and_resume(tmp_path):
+    case = tmp_path / "Kelmarsh_2022"
+    case.mkdir()
+    receipt = case / "weights.json"
+    R.R.write(receipt, {})
+    digest = R.R.file_sha(receipt)
+    R.checked_output(case, receipt.name, digest)
+    R.R.write(tmp_path / "completed.json", dict(identity={}, status="COMPLETED",
+              files={"Kelmarsh_2022/weights.json": digest}))
+    assert R.verify_run(tmp_path, {})["status"] == "COMPLETED"
+    with pytest.raises(ValueError):
+        R.checked_output(case, "../Kelmarsh_2022/weights.json", digest)
