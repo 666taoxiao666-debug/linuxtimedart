@@ -38,14 +38,14 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: latency-voi-v1-step5 | 分支: exp/latency-voi-v1 | 提交号: 规格 56adfb9，运行版本见本节所在实现提交。
-审查结论: 两个尾部成本比、B2+B3 静态权重与单次 ACI、共同支持及双块区间已在运行前冻结。
-已直接修复: 无旧版文件修改。归档还原校验将两侧损失相加乘 20，对齐原区间评分。
-运行信息: Linux 在本提交 checkout，L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，使用 timedart 环境；建议 OPENBLAS_NUM_THREADS=1、OMP_NUM_THREADS=1。
-运行信息: 依次执行 `python -B scripts/run_latency_voi_step5.py --logs "$L" --phase smoke`，同命令依次替换为 select、accept。另以 historical 复算四个历史场年已发端点，不重训。
-运行信息: 同命令可恢复已完成的分场。回传 $L/latency_voi_v1/step5/{smoke,select,accept,historical}/completed.json 及各自 files 清单中的全部文件；新臂逐条端点由每场 issued_registry.json 定位在服务器，paired.npz 已压缩。
-运行信息: 独立复算入口 `python -B output/latency_voi_v1/step5/audit_results.py output/latency_voi_v1/step5/accept`，其余三个阶段替换末尾参数。两种成本比、各延迟及每个尾部独立列示。
-关键数字: 协议 SHA256 3440f7a5befbd8cad6c6b994bfdcc86617e58f047d4dc535d59fb7304f1a684b。
-关键数字: 盘点见 DECISIONS 的 Step 5 节。HoT 2026 有 SCADA 与部分 GFS，配套 MIDAS 仅查到 2024–2025。未确认干净的第四场或新时段。
+轮次: R1/2 | 阶段: latency-voi-v1-step5 服务器结果 | 分支: exp/latency-voi-v1 | 提交号: 规格 56adfb9，开发 22a0134，历史 eeb535f。
+审查结论: 开发 V2 三场的新融合联合门槛均未通过。测站加入后的成本收益集中在低估昂贵的一侧。四个历史场年为回顾性实证。
+已直接修复: e90abb6、eeb535f 将历史档案的输入与输出分别按完成清单和 SHA 验证。开发段原版输出原样保留。
+运行信息: Linux 的 $L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，运行目录 $L/latency_voi_v1/step5，smoke、select、accept、historical 均 COMPLETED。实现命令见 22a0134 的本节。
+运行信息: 独立审计在服务器以显式循环块索引重抽，对齐均值、逐点区间、两类曲线与门槛，并验证 6+16+16+17 份清单文件。压缩包和完成记录的 SHA256 见 output/latency_voi_v1/step5/server_verification.json。
+运行信息: 反重力接力断点取回上述目录的 {smoke,select,accept,historical}_receipts.tgz，逐包验 SHA，解入 output/latency_voi_v1/step5 对应分目录，运行 python -B output/latency_voi_v1/step5/audit_results.py <阶段目录>。原始逐发报新臂端点在服务器 issued/，按 issued_registry.json 寻址。
+关键数字: V2 17,652 键。7 日块正下界（高估贵/低估贵）9/30、17/30，8 起报块同为 9/30、17/30。历史四场年 83,036 键，7 日块 15/40、37/40；8 起报块 16/40、37/40。
+关键数字: V2 五档等权，低估贵时测站比无站的相对降损，Kelmarsh 双底座为 6.74%/6.91%，Penmanshiel 4.07%/3.21%，HoT 1.81%/3.29%。标准化偏差成本，原始金额与市场结算未观测。
+关键数字: 系列测试 82 项通过，pyflakes 无报错。HoT 2026 缺配套测站档案，未找到可确认的三源未用新场年。DECISIONS 已记录盘点依据。
 需要 Claude 做的: 无。
-需要用户决定: 无。本轮使用现有资料；新场外部采集另议。
+需要用户决定: 无。接续事项仅为四包本机验真与原件归档。
