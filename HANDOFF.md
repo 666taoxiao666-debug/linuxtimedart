@@ -19,29 +19,15 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: exp/elexon-market-voi-v1 | 提交号: 运行代码 39d2378，协议 533e37a。
-审查结论: Elexon 10 项与 Step 0–5 回归 82 项全部通过，pyflakes 通过，协作检查 0 失败、0 警告。正式货币结果待服务器回执。
-已直接修复: 合成档案使用连续逐小时时钟。动态臂在全组回退时标记 NOT_IDENTIFIABLE，独立审计复核此判定、对照区间和文件清单。
-运行信息: 从本分支的代码根目录执行下列 Bash。冻结协议 SHA256 为 f7588bd8012d478589f1b1c745057eac23e86ec848c0eeafbc3c28218c1a1305。
-```bash
-set -e
-P=/home/XT/miniconda3/envs/timedart/bin/python
-L=/home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs
-C="$L/elexon_market_voi_v1/prices"
-O="$L/elexon_market_voi_v1/results"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-"$P" -B scripts/elexon_market_voi_prices.py --cache "$C" --case HoT_V2
-"$P" -B scripts/run_elexon_market_voi.py --logs "$L" --cache "$C" --out "$O" --case HoT_V2
-"$P" -B scripts/audit_elexon_market_voi.py "$O/HoT_V2" > "$O/HoT_V2/audit.json"
-"$P" -B scripts/elexon_market_voi_prices.py --cache "$C"
-"$P" -B scripts/run_elexon_market_voi.py --logs "$L" --cache "$C" --out "$O"
-for k in Kelmarsh_V2 Penmanshiel_V2 Kelmarsh_2022 Penmanshiel_2021 HoT_2024 HoT_2025; do
-  "$P" -B scripts/audit_elexon_market_voi.py "$O/$k" > "$O/$k/audit.json"
-done
-(cd "$L/elexon_market_voi_v1" && find prices results -type f \( -name "*.json" -o -name "*.npz" \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
-```
-若服务器受限，在本机从同一提交执行价格脚本，`--cache` 指向 `%TEMP%\elexon-market-voi-v1-prices`，可复用已完成的日期。同步每日原始 JSON 与 receipt.json 到 `$C`，回放会逐份验 SHA。
-取回归档至 `output/elexon_market_voi_v1/`，保留 `SHA256SUMS`、`prices/<日期>/{sp,mid}{,.receipt}.json`、`results/<case>/{completed,inputs,results,audit}.json` 和全部逐半小时 `*.npz`。从归档根运行 `sha256sum -c SHA256SUMS`。
-关键数字: 七组共 100,688 个原始小时预测键。核对 h3 的 priced、missing_price、price_history_ready、fallback 及七份 audit。NO_MATCHED_PRICES 表示主时距无共同价格。
-需要 Claude 做的: 无。反重力负责服务器运行和回传。
-需要用户决定: 无。
+轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: exp/elexon-market-voi-v1 | 提交号: 运行 39d2378，服务器检出 717aa1e。
+审查结论: 七组市场结算回执已独立复算，数值一致；主时距的测站收益因场年和模型设置而异。
+已直接修复: 本轮仅归档证据。SHA256SUMS 与核心 JSON 按原始字节入库。
+运行信息: 7,410 份 SHA 全过；按半小时原件复核电价、关闸、申报、现金流和尾部，逐组重抽 7 日块与 8 起报块各 2,000 次，210 个面板、420 个分组，区间端点最大差 4.11e-13 以内。
+本机测试: Elexon 10 项与 Step 0–5 的 82 项通过。额外全仓 pytest 在 Windows 收集历史测试时缺少 Unix fcntl 和 xarray；WSL 启动报 ERROR_NO_SYSTEM_RESOURCES。
+关键数字: h2/h3/h4 已匹配 24,943/49,871/49,871 个半小时，分别缺价 229/473/473。历史价格均缺少起报前的版本发布时间，动态臂全部回退，NOT_IDENTIFIABLE。
+h3 全时段净收入点估计 −0.215 至 +0.640 £/MWh。70 格中 7 日块 16 正、1 负、53 跨零，两套区间均为正 14 格。HoT 2025 有 8/10 格七日区间为正，HoT 2024 为 0/10。
+h3 全时段尾部偏差成本减轻的七日区间 24 正、0 负、46 跨零；SP>P 子集为 9 正、5 负、56 跨零。CVaR95 以每半小时英镑计，绝对尾部受小时电量等分假设影响。
+排查入口: output/elexon_market_voi_v1/panel_summary.csv 含每场年、底座、延迟、时距与子集的点估计及两套区间。results/<case>/inputs.json 追溯价格和预测来源，completed.json 登记面板 SHA。
+本机或服务器从原件目录运行 sha256sum -c SHA256SUMS；在仓库根运行 python -B scripts/audit_elexon_market_voi.py output/elexon_market_voi_v1/results/<case>。价格原件及 NPZ 均保留在磁盘。
+需要 Claude 做的: 无。
+需要用户决定: 建议批准将实验分支合入 codex/self-evolving-wiki，以局部经济收益与尾部结果收官。
