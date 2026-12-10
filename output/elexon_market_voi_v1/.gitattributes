@@ -1,0 +1,3 @@
+SHA256SUMS -text
+results/*/*.json -text
+panel_summary.csv text eol=lf

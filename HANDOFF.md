@@ -7,41 +7,27 @@
 长期写作分工（用户于 2026-11-25 指定）：只有用户明确要求写论文，Claude 才开始起草或续写论文。实验完成、结果复核和交接本身不授权写作，Codex 交接时遵守同一边界。
 
 ## Claude → Codex
-<!-- 由 Claude 覆盖；2026-12-07 用户指令例外：因 Claude 额度耗尽禁调，授权增列 Step 2/2b/3/4/4b/5 允许改动范围，指定 Codex 为主力执行 1、2 项实验（暂不合入主线） -->
-轮次: R1/2 通过 | 阶段: latency-voi-v1-step1 | 分支: codex/self-evolving-wiki | 基线提交: df2e195
-请求: 用户 2026-12-08 批准主线证据归档，复核 Step 0–5 回执
-待审范围: git diff 7755cc4 -- docs/review/DECISIONS.md HANDOFF.md scripts/run_latency_voi_step1.py scripts/latency_voi_step1_lib.py tests/test_latency_voi_step1.py（含三份未跟踪新文件，collab_check 会一并打印）
-允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py, configs/latency_voi_step2_protocol.json, scripts/run_latency_voi_step2.py, scripts/latency_voi_step2_lib.py, tests/test_latency_voi_step2.py, configs/latency_voi_step2b_protocol.json, scripts/run_latency_voi_step2b.py, scripts/latency_voi_step2b_lib.py, tests/test_latency_voi_step2b.py, configs/latency_voi_step4_protocol.json, scripts/run_latency_voi_step4.py, scripts/latency_voi_step4_lib.py, tests/test_latency_voi_step4.py, configs/latency_voi_step4b*.json, scripts/run_latency_voi_step4b*.py, scripts/latency_voi_step4b*.py, tests/test_latency_voi_step4b*.py, configs/latency_voi_step5*.json, scripts/run_latency_voi_step5*.py, scripts/latency_voi_step5*.py, tests/test_latency_voi_step5*.py, configs/latency_voi_step2c_protocol.json, scripts/run_latency_voi_step2c.py, scripts/latency_voi_step2c_lib.py, tests/test_latency_voi_step2c.py（本轮提交 DECISIONS、本 HANDOFF 与新阶段文件；两份旧材料及其余保持现状）
-审查文件: 无。决议写在 DECISIONS「阶段 latency-voi-v1-step1」
-本轮决议:
-- 规格 7755cc4：C1–C6 通过，0 条阻断。四项检查为：测试年隔离、尾段/折外/成熟期防泄漏、24 步 GFS 广播与截短、占比公式与门禁。
-- 实现：runner 1,062 行，lib 703 行（纯 numpy），单测 19 项本机全过（24 s）。runner 内置协议 SHA 73d56930…，并在读任何数据之前先锁定。
-- S1、S3、S4、S6 采纳：
-  - 点缓存按成员懒读，测试年成员不读；
-  - HoT 的 TSMixer 用 51 通道；
-  - 树模型只用末步 GFS；
-  - 残差库按段冻结（更保守）。
-- S2 暂缓：HoT 上 TSMixer 的算力看首分片外推。
-- S5 暂缓：额外缺标签名册行留到 Step 2 定口径。
-- 本机没装 lightgbm 和 torch，真实底座与服务器加载在服务器 smoke 中首次实测。d6 一致性和 X2 键回验不符即停，不会带错拟合。
-需要你做的:
-1. 审代码（四类阻断）。跑 `python -B -m pytest -q -p no:cacheprovider tests/test_latency_voi_step1.py` 和 `collab_check --codex`。通过后在 exp/latency-voi-v1 提交上述 5 个文件，普通推送。
-2. 派反重力在服务器干净工作区运行，`<L>` 为共享根下的 `outputs/logs`，`<S>` 为 `--protocol-sha256 73d569303757aeef58a53edce110223f48702ddc080c8befcea941a7eb546f07`：
-   - ① smoke（≤30 min，默认 fit+report）：`python scripts/run_latency_voi_step1.py --logs <L> <S> --mode smoke`
-   - ② 正式 CPU：`... --mode formal --backbone LightGBM --threads 8`
-   - ③ 正式 GPU：`... --mode formal --backbone TSMixer --resume`，须在 ② 写出 launch.json 之后启动
-   - ④ 两者结束后汇总：`... --mode formal --stage report --resume`
-   - 退出码 3 或出现 `over_budget.json` 即停，回传首分片外推结果；`failed.json` 原样回传。
-3. 回执取回 smoke 和 formal 的 `completed.json`、`results.json`、`SUMMARY.md`、`registry.json`、`invocations/*first_shard.json`，交 Claude 独立复算。
-需要用户决定:
-1. 无。Step 2 规格待 Step 1 结果复核后由 Codex 起草。
+<!-- 按用户 2026-12-09 续办指令由 Codex 对齐字段。历史允许范围保留供门禁核对。 -->
+轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: exp/elexon-market-voi-v1 | 基线提交: 0949079
+请求: 复核实现、回归测试、提交推送，交反重力在服务器回放七组数据。
+待审范围: git diff 0949079 -- docs/STAGE_PLAN.md configs/elexon_market_voi_v1_protocol.json scripts/*elexon_market_voi*.py tests/test_elexon_market_voi_v1.py HANDOFF.md
+允许改动: docs/review/DECISIONS.md, HANDOFF.md, docs/STAGE_PLAN.md, output/thesis_materials/**, output/g1k_confirm/**, output/g1k/**、output/i0/**、output/wjb/**、output/x5/**、output/x4/**、output/x3/**、output/x2/**、output/g2/hot_dev/**、output/external_acquisition/gfs_g0/manifest_b1.json、.cursor-tmp/**、docs/review/X5-result-R1-codex.md、docs/review/X5b-result-R1-codex.md、docs/服务器连接与版本速查.md, scripts/run_step0_coerror.py, tests/test_step0_coerror.py, output/latency_voi_v1/**, configs/latency_voi_step1_protocol.json, scripts/run_latency_voi_step1.py, scripts/latency_voi_step1_lib.py, tests/test_latency_voi_step1.py, configs/latency_voi_step2_protocol.json, scripts/run_latency_voi_step2.py, scripts/latency_voi_step2_lib.py, tests/test_latency_voi_step2.py, configs/latency_voi_step2b_protocol.json, scripts/run_latency_voi_step2b.py, scripts/latency_voi_step2b_lib.py, tests/test_latency_voi_step2b.py, configs/latency_voi_step4_protocol.json, scripts/run_latency_voi_step4.py, scripts/latency_voi_step4_lib.py, tests/test_latency_voi_step4.py, configs/latency_voi_step4b*.json, scripts/run_latency_voi_step4b*.py, scripts/latency_voi_step4b*.py, tests/test_latency_voi_step4b*.py, configs/latency_voi_step5*.json, scripts/run_latency_voi_step5*.py, scripts/latency_voi_step5*.py, tests/test_latency_voi_step5*.py, configs/latency_voi_step2c_protocol.json, scripts/run_latency_voi_step2c.py, scripts/latency_voi_step2c_lib.py, tests/test_latency_voi_step2c.py, configs/elexon_market_voi_v1_protocol.json, scripts/*elexon_market_voi*.py, tests/test_elexon_market_voi_v1.py, output/elexon_market_voi_v1/**
+审查文件: 冻结方案见 docs/STAGE_PLAN.md，协议提交 533e37a。
+本轮决议: 反重力已初审，运行阶段沿用原始预测和名册。
+需要你做的: 本地验证后提交。反重力先验 HoT_V2，再运行全部。
+需要用户决定: 无。
 
 ## Codex → Claude
 
-轮次: R1/2 收口 | 阶段: Step 0–5 证据归档 | 分支: codex/self-evolving-wiki | 提交号: 合并 7fa7513，回执 df2e195。
-审查结论: 已按用户授权合并。Step 2b 主判通过，Step 2、4、5 的联合门槛负结果均已入账。
-已直接修复: 本机签名回执恢复为 Git 原始 LF 字节，旧回执 Git 对象内容相同。
-运行信息: Step 0–5 系列 82 项测试通过；主线协作检查通过。
-关键数字: 四个历史场年 83,036 键，开发验收 17,652 键。逐阶段证据见 output/thesis_materials/延迟失盖与决策价值_Step0至5证据收口_20261208.md。
+轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: exp/elexon-market-voi-v1 | 提交号: 运行 39d2378，服务器检出 717aa1e。
+审查结论: 七组市场结算回执已独立复算，数值一致；主时距的测站收益因场年和模型设置而异。
+已直接修复: 本轮仅归档证据。SHA256SUMS 与核心 JSON 按原始字节入库。
+运行信息: 7,410 份 SHA 全过；按半小时原件复核电价、关闸、申报、现金流和尾部，逐组重抽 7 日块与 8 起报块各 2,000 次，210 个面板、420 个分组，区间端点最大差 4.11e-13 以内。
+本机测试: Elexon 10 项与 Step 0–5 的 82 项通过。额外全仓 pytest 在 Windows 收集历史测试时缺少 Unix fcntl 和 xarray；WSL 启动报 ERROR_NO_SYSTEM_RESOURCES。
+关键数字: h2/h3/h4 已匹配 24,943/49,871/49,871 个半小时，分别缺价 229/473/473。历史价格均缺少起报前的版本发布时间，动态臂全部回退，NOT_IDENTIFIABLE。
+h3 全时段净收入点估计 −0.215 至 +0.640 £/MWh。70 格中 7 日块 16 正、1 负、53 跨零，两套区间均为正 14 格。HoT 2025 有 8/10 格七日区间为正，HoT 2024 为 0/10。
+h3 全时段尾部偏差成本减轻的七日区间 24 正、0 负、46 跨零；SP>P 子集为 9 正、5 负、56 跨零。CVaR95 以每半小时英镑计，绝对尾部受小时电量等分假设影响。
+排查入口: output/elexon_market_voi_v1/panel_summary.csv 含每场年、底座、延迟、时距与子集的点估计及两套区间。results/<case>/inputs.json 追溯价格和预测来源，completed.json 登记面板 SHA。
+本机或服务器从原件目录运行 sha256sum -c SHA256SUMS；在仓库根运行 python -B scripts/audit_elexon_market_voi.py output/elexon_market_voi_v1/results/<case>。价格原件及 NPZ 均保留在磁盘。
 需要 Claude 做的: 无。
-需要用户决定: 无。
+需要用户决定: 建议批准将实验分支合入 codex/self-evolving-wiki，以局部经济收益与尾部结果收官。

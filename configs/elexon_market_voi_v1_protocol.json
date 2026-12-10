@@ -1,0 +1,88 @@
+{
+  "stage": "elexon-market-voi-v1",
+  "base": "0949079",
+  "api": "https://data.elexon.co.uk/bmrs/api/v1",
+  "sp": "balancing/settlement/system-prices/{date}",
+  "mid": "datasets/MID",
+  "provider": "APXMIDP",
+  "cases": {
+    "Kelmarsh_V2": [
+      "2021-07-01",
+      "2022-01-01",
+      5272
+    ],
+    "Penmanshiel_V2": [
+      "2020-07-01",
+      "2021-01-01",
+      4040
+    ],
+    "HoT_V2": [
+      "2023-10-01",
+      "2024-01-01",
+      8340
+    ],
+    "Kelmarsh_2022": [
+      "2022-01-01",
+      "2023-01-01",
+      10792
+    ],
+    "Penmanshiel_2021": [
+      "2021-01-01",
+      "2022-01-01",
+      9960
+    ],
+    "HoT_2024": [
+      "2024-01-01",
+      "2025-01-01",
+      32096
+    ],
+    "HoT_2025": [
+      "2025-01-01",
+      "2026-01-01",
+      30188
+    ]
+  },
+  "anchors": {
+    "step1": "c492195def6dfcc4af13d135080a97ab28aed9f01ce3c2b6dc1eb1e6cc562ca4",
+    "step2b": "3b9c83676adaf6b381bf6015a7b01466a38371a8f0da055a34faa346e1214bcf",
+    "step3": "03b74cab3c16de70694fecda347c31670ee97d285053861097f509205efb80d0"
+  },
+  "backbones": [
+    "LightGBM",
+    "TSMixer"
+  ],
+  "delays": [
+    6,
+    9,
+    12,
+    15,
+    18
+  ],
+  "seeds": [
+    2024,
+    2025,
+    2026
+  ],
+  "arms": [
+    "LG_point",
+    "LUG_point",
+    "LG_quantile",
+    "LUG_quantile"
+  ],
+  "h_primary": 3,
+  "history_days": 28,
+  "minimum_periods": 336,
+  "bootstrap": {
+    "seed": 2024,
+    "replicates": 2000,
+    "day_block": 7,
+    "issue_block": 8,
+    "min_days": 35,
+    "min_issues": 40
+  },
+  "settlement": "hour-ending kW; strict issue < half-hour start - 1h. Score h=2,3,4 separately; h1 cannot clear. Equal split of hourly energy into two half-hours is a proxy for absolute revenue, IC and CVaR; paired revenue change cancels realized energy exactly. Do not sum across horizons, delays or backbones.",
+  "bids": "Sum parent point forecasts over announced roster, and use as-issued LG/LUG ACI limits for nominal .05/.95 bids. Average three seeds per policy. Bound bids to [0,announced capacity]; keep raw measured generation. Forecasts within an issue do not consume its outcomes.",
+  "causal": "Use trailing 28 days of complete settled half-hours with both published prices strictly before issue. Tau=sum positive(P-SP)/sum abs(P-SP), optimal fractile for the auxiliary asymmetric loss under separable marginal costs; nearest nominal endpoint (.05/.95), at .5 use point. Below 336 records or zero denominator use point and mark insufficient. Auditable publication time for a specific price vintage required; missing timestamps can only enter history after original cache retrieval. Single-price expected cash flow is linear, not optimized by the surrogate quantile.",
+  "prices": "Benchmark P is positive-volume APXMIDP MID; SP requires equal buy/sell prices. Allow negative prices, exclude absent/zero volume or unmatched SP. Duplicates with identical fields collapse, conflicting versions fail unless ordered by publication. Latest snapshot is evaluation-only; causal input uses a single frozen observed vintage per period, with verified availability. Price gaps and policy fallback counted.",
+  "metrics": "For each case, backbone, delay, horizon, all and SP>P report sum net/sum MWh, sum IC/sum MWh, empirical upper 5% CVaR of half-hour IC in GBP (fractional tail), paired LUG minus LG net and control minus candidate IC/CVaR. All-time primary h3 by delay; 7-day lower>0 supports a local advantage, upper<0 adverse, crossing zero inconclusive valid result. 8-issue sensitivity. CVaR and shortage secondary. Pointwise intervals; descriptive if insufficient. No cross-case pooled trading profit."
+}

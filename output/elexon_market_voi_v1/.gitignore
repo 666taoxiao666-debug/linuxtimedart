@@ -1,0 +1,3 @@
+/prices/
+/results/*/*.npz
+/results/*/run.lock
