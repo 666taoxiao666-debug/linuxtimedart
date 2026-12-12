@@ -19,12 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: peer-power-v1 | 分支: exp/peer-power-v1 | 提交号: 起点 c2ad81e
+轮次: R1/2 | 阶段: peer-power-v1 | 分支: exp/peer-power-v1 | 提交号: 0101bdb（起点 c2ad81e）
 审查结论: 2026-12-12 用户直接委托 Codex 优化、推送、服务器实验与低频巡检，以上 Claude 节仍属上一轮结算归档。本次为新增开发特征试验，待事后复核。
 已直接修复: 无。复用已核验的 G1K-confirm 风向向量参照，新增同场其他机组的功率分布和一致变化。
-运行信息: 见 docs/STAGE_PLAN.md。先单测和冒烟，再在原三场开发段正式拟合。目标路径 outputs/logs/peer_power_v1/。
+运行信息: 服务器 TimeDARTFirst_peer_0101bdb 干净检出。timedart Python -B -u scripts/run_peer_power.py，数据根 /home/XT/nuist/pythoncode/TimeDARTFirst，--base 为该根下 outputs/logs/peer_power_v1/0101bdb_r1。
+冒烟三场已完成，正式进程 PID 1404043 已持锁运行，见同名前缀 .log/.pid、smoke/ 和 train/ 回执。已启用 15 分钟短连接巡检，完成或明确不可继续即暂停。
 关键数字: 三场、三个随机种子、四个预测时效，36 次正式拟合；验证段 V1 早停，V2 配对评估。两主场分别 ≥1%、区间下界为正、三个种子均改善。
 需要 Claude 做的: 事后复核实时邻机输入来源、同小时排除自身、缺测时差分配对、参照哈希与窗口身份。
-验证: Windows pytest 14 项通过，3 项需要 Linux fcntl，随部署在 Linux 全验。collab_check --codex 的范围和分支沿用上轮 Claude 节，当前委托见本节和 STAGE_PLAN。
+验证: Windows 14 项通过、3 项依赖 Linux fcntl。服务器 timedart 原缺 pytest，隔离到临时目录仅供测试，17 项全通过。训练未加载该目录。collab_check --codex 范围和分支仍取上轮 Claude 节。
 本轮范围: git diff c2ad81e -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v1.json scripts/run_peer_power.py tests/test_peer_power.py output/peer_power_v1
 需要用户决定: 该实验分支如果要合回主线，需另行确认并由 Claude 对齐交接范围。
