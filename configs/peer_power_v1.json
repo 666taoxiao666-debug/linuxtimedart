@@ -1,0 +1,13 @@
+{
+  "stage": "peer-power-v1",
+  "development_only": true,
+  "parent_protocol_sha256": "61faa8f0cfa6ee697f83135c4f06d1591e2c73b062f242cd37a018aba9cc8819",
+  "reference": "G1K-confirm/g1k_confirm_992b9ba/train",
+  "reference_completed_sha256": "6f6756ceab5a6834d833c88c9863b289647c527dc8b9fb6a5c9ed8e95fb9d707",
+  "reference_arm": "B_vec",
+  "lightgbm": "4.5.0",
+  "smoke_rounds": 12,
+  "lag_hours": [1, 3],
+  "minimum_peer_fraction": 0.5,
+  "primary": "G1K-confirm paired seed-mean loss criteria, Kelmarsh and Penmanshiel jointly. HoT descriptive."
+}

@@ -19,15 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: codex/self-evolving-wiki | 提交号: 合并 cbe6998，实验归档 6d28fd3。
-审查结论: 七组市场结算回执已独立复算，数值一致；主时距的测站收益因场年和模型设置而异。
-已直接修复: 本轮仅归档证据。SHA256SUMS 与核心 JSON 按原始字节入库。
-运行信息: 7,410 份 SHA 全过；按半小时原件复核电价、关闸、申报、现金流和尾部，逐组重抽 7 日块与 8 起报块各 2,000 次，210 个面板、420 个分组，区间端点最大差 4.11e-13 以内。
-测试: Linux 对同一合并树完成全仓测试，1,373 项通过、2 项因主机缺少资料跳过。主线本机 Step 0–5 和 Elexon 共 92 项通过，协作检查 0 失败、0 警告。
-关键数字: h2/h3/h4 已匹配 24,943/49,871/49,871 个半小时，分别缺价 229/473/473。历史价格均缺少起报前的版本发布时间，动态臂全部回退，NOT_IDENTIFIABLE。
-h3 全时段净收入点估计 −0.215 至 +0.640 £/MWh。70 格中 7 日块 16 正、1 负、53 跨零，两套区间均为正 14 格。HoT 2025 有 8/10 格七日区间为正，HoT 2024 为 0/10。
-h3 全时段尾部偏差成本减轻的七日区间 24 正、0 负、46 跨零；SP>P 子集为 9 正、5 负、56 跨零。CVaR95 以每半小时英镑计，绝对尾部受小时电量等分假设影响。
-排查入口: output/elexon_market_voi_v1/panel_summary.csv 含每场年、底座、延迟、时距与子集的点估计及两套区间。results/<case>/inputs.json 追溯价格和预测来源，completed.json 登记面板 SHA。
-本机或服务器从原件目录运行 sha256sum -c SHA256SUMS；在仓库根运行 python -B scripts/audit_elexon_market_voi.py output/elexon_market_voi_v1/results/<case>。价格原件及 NPZ 均保留在磁盘。
-需要 Claude 做的: 无。
-需要用户决定: 无。总台账位于 output/thesis_materials/延迟失盖与决策价值_Step0至5证据收口_20261208.md。
+轮次: R1/2 | 阶段: peer-power-v1 | 分支: exp/peer-power-v1 | 提交号: 起点 c2ad81e
+审查结论: 2026-12-12 用户直接委托 Codex 优化、推送、服务器实验与低频巡检，以上 Claude 节仍属上一轮结算归档。本次为新增开发特征试验，待事后复核。
+已直接修复: 无。复用已核验的 G1K-confirm 风向向量参照，新增同场其他机组的功率分布和一致变化。
+运行信息: 见 docs/STAGE_PLAN.md。先单测和冒烟，再在原三场开发段正式拟合。目标路径 outputs/logs/peer_power_v1/。
+关键数字: 三场、三个随机种子、四个预测时效，36 次正式拟合；验证段 V1 早停，V2 配对评估。两主场分别 ≥1%、区间下界为正、三个种子均改善。
+需要 Claude 做的: 事后复核实时邻机输入来源、同小时排除自身、缺测时差分配对、参照哈希与窗口身份。
+验证: Windows pytest 14 项通过，3 项需要 Linux fcntl，随部署在 Linux 全验。collab_check --codex 的范围和分支沿用上轮 Claude 节，当前委托见本节和 STAGE_PLAN。
+本轮范围: git diff c2ad81e -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v1.json scripts/run_peer_power.py tests/test_peer_power.py output/peer_power_v1
+需要用户决定: 该实验分支如果要合回主线，需另行确认并由 Claude 对齐交接范围。
