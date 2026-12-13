@@ -19,13 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: peer-power-v1 | 分支: exp/peer-power-v1 | 提交号: 0101bdb（起点 c2ad81e）
-审查结论: 2026-12-12 用户直接委托 Codex 优化、推送、服务器实验与低频巡检，以上 Claude 节仍属上一轮结算归档。本次为新增开发特征试验，待事后复核。
-已直接修复: 无。复用已核验的 G1K-confirm 风向向量参照，新增同场其他机组的功率分布和一致变化。
-运行信息: 服务器 TimeDARTFirst_peer_0101bdb 干净检出。timedart Python -B -u scripts/run_peer_power.py，数据根 /home/XT/nuist/pythoncode/TimeDARTFirst，--base 为该根下 outputs/logs/peer_power_v1/0101bdb_r1。
-冒烟三场已完成，正式进程 PID 1404043 已持锁运行，见同名前缀 .log/.pid、smoke/ 和 train/ 回执。已启用 15 分钟短连接巡检，完成或明确不可继续即暂停。
-关键数字: 三场、三个随机种子、四个预测时效，36 次正式拟合；验证段 V1 早停，V2 配对评估。两主场分别 ≥1%、区间下界为正、三个种子均改善。
-需要 Claude 做的: 事后复核实时邻机输入来源、同小时排除自身、缺测时差分配对、参照哈希与窗口身份。
-验证: Windows 14 项通过、3 项依赖 Linux fcntl。服务器 timedart 原缺 pytest，隔离到临时目录仅供测试，17 项全通过。训练未加载该目录。collab_check --codex 范围和分支仍取上轮 Claude 节。
-本轮范围: git diff c2ad81e -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v1.json scripts/run_peer_power.py tests/test_peer_power.py output/peer_power_v1
-需要用户决定: 该实验分支如果要合回主线，需另行确认并由 Claude 对齐交接范围。
+轮次: R1/2 | 阶段: peer-power-v2 | 分支: exp/peer-power-v2 | 提交号: 承接 57fa8e7
+审查结论: 用户要求继续优化同场机组信息，按原训练参数和验收口径做一次等维特征替换，待事后复核。上方 Claude 节仍是旧结算任务。
+已直接修复: 第一轮训练无技术故障。第二轮仅新增脚本、配置和测试，前版、主线与标签保持原样。
+运行信息: 首轮 0101bdb_r1 已结束，36 次拟合、42 项产物哈希相符，耗时 8.92 分钟，未通过。新轮使用独立目录 outputs/logs/peer_power_v2/，先验三场冒烟再运行一次，结束停监控。
+关键数字: 首轮较 B_vec 的 V1 平均收益依次 −0.316/−0.148/−0.176 kW，V2 为 +0.249/+0.038/−0.642 kW。V1 平均绝对预测变动 25.40/28.46/21.95 kW。
+本轮口径: 原三场 36 次拟合，对照 B_vec 及首轮。两主场须各自 MAE 降幅 ≥1%、区间下界为正、三种子全改善。HoT 描述。V2 重复使用只作探索。
+验证: Windows 20 项通过，3 项依赖 Linux fcntl。服务器须 23 项全通过。未合主线。
+本轮范围: git diff 57fa8e7 -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v2.json scripts/run_peer_power_v2.py tests/test_peer_power_v2.py output/peer_power_v2
+需要 Claude 做的: 事后复核时间戳约定、同批机组、方位和原样本绑定。
+需要用户决定: collab_check 仍按上方旧任务判范围越界及分支不符。保留独立实验分支，若后续合回，需先对齐和审核。

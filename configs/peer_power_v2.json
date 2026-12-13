@@ -1,0 +1,18 @@
+{
+  "stage": "peer-power-v2",
+  "development_only": true,
+  "parent_protocol_sha256": "61faa8f0cfa6ee697f83135c4f06d1591e2c73b062f242cd37a018aba9cc8819",
+  "reference": "G1K-confirm/g1k_confirm_992b9ba/train",
+  "reference_completed_sha256": "6f6756ceab5a6834d833c88c9863b289647c527dc8b9fb6a5c9ed8e95fb9d707",
+  "reference_arm": "B_vec",
+  "lightgbm": "4.5.0",
+  "smoke_rounds": 12,
+  "minimum_peer_fraction": 0.5,
+  "primary": "G1K-confirm paired seed-mean loss criteria, Kelmarsh and Penmanshiel jointly. HoT descriptive.",
+  "previous": "peer_power_v1/0101bdb_r1/train",
+  "previous_completed_sha256": "e5bb3c7cfd74b696153ad1881cfc740a99f8987c54c328843010a83635f28f84",
+  "previous_commit": "0101bdbd09bbf155085b6d1530bcf38037605a1c",
+  "features": "For power, then wind: last10 median, median last10 minus hourly, last10 MAD, local minus median, upwind minus mean. Same valid peers at hour end, excluding self.",
+  "upwind_weight": "max(cos(bearing - observed_from), 0)^2",
+  "previous_role": "descriptive paired comparison only"
+}
