@@ -1,0 +1,23 @@
+{
+  "stage": "peer-power-v6",
+  "development_only": true,
+  "parent_protocol_sha256": "61faa8f0cfa6ee697f83135c4f06d1591e2c73b062f242cd37a018aba9cc8819",
+  "previous_protocol_sha256": "40a683c43dc0986bf4431625b1e1f0fec4e0d65da8a2ec4ab34f1b3494459203",
+  "v5": {
+    "previous": "peer_power_v5/ab825b3_r1/train",
+    "previous_completed_sha256": "c4af30df52a4e902126289bb5931c397a8349720204382d324886d2cc21a170b",
+    "previous_commit": "ab825b323b6d7e5a355c286bca296f379a4e74e3"
+  },
+  "gate": {
+    "band_edges": [
+      0.1,
+      0.9
+    ],
+    "spread_fraction": 0.02,
+    "prior_issues": 128,
+    "weight_floor": 0.25,
+    "embargo_hours": 1
+  },
+  "scope": "V1-only reliability tables per farm, seed and lead. V2 predictions without labels. Frozen dual inputs and matched cyclic seeds and distance controls. No tree training.",
+  "criterion": "K and P jointly: require positive paired CI lower and all 3 gains positive vs both equal and static for dynamic benefit. Same checks vs dynamic distance and dynamic cyclic seeds for specificity. Original B_vec >=1% gate separate. HoT descriptive."
+}
