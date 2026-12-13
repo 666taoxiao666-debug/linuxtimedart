@@ -1,0 +1,33 @@
+{
+  "files": {
+    "Kelmarsh/time.npz": "693646b332d751115b21a05af10d4c184239ee964005ae1e61b1aaddea94e7be",
+    "Kelmarsh/distance.npz": "4c4ca2e5e4ac4513bc9ef33d1a75be599e4fc1fa888d7bb723bd77822d075838",
+    "Kelmarsh/cyclic.npz": "dbdbe0445ae7fae43eaf6018f3163de731a0017361b87b6dc6c327d68cce7c81",
+    "Penmanshiel/time.npz": "108477ea82ca0a62a5c7dcbda45cdd0976ef475db37a4e3ec6521265e6a720ef",
+    "Penmanshiel/distance.npz": "c7ceb33b6e10ab9ee8003176660d7f68e350c086634f688140c37a3ea2d06f35",
+    "Penmanshiel/cyclic.npz": "41e736e542c0a862d29c00d9f1a9fdb2f37d80dad826a7481bea0393657c4122",
+    "HoT/time.npz": "51f100706a15d186085efd2c4e3833a1d082a72308bbf085770cc74f4016d5c4",
+    "HoT/distance.npz": "c085b15583b578548c3594c19fffa92bde183a931cd135ac7217034ff7667d95",
+    "HoT/cyclic.npz": "80b76fd0d124bcc99a2057f1d4f9763651d521b2c374784b87f3ebb886c36c99"
+  },
+  "audit": {
+    "Kelmarsh": {
+      "calibration_rows": 7431,
+      "excluded": 0,
+      "last_label_hour": 451066,
+      "parent_last_label_hour": 451066
+    },
+    "Penmanshiel": {
+      "calibration_rows": 19413,
+      "excluded": 0,
+      "last_label_hour": 442654,
+      "parent_last_label_hour": 442654
+    },
+    "HoT": {
+      "calibration_rows": 14925,
+      "excluded": 7,
+      "last_label_hour": 471143,
+      "parent_last_label_hour": 471144
+    }
+  }
+}

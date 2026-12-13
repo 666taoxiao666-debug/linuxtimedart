@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETED",
+  "identity": {
+    "commit": "d2f07800e363b12307491af1d735693bf1ec9d32",
+    "script_sha256": "01e8b9e61614e4ea4fdf0d6849712af345be45964ca92332f7da218a1a445145",
+    "protocol_sha256": "415614fd71fb8886479667ffe99dd1628cadc0a1ee8f739016d3fd9bf1c7bd77",
+    "v1_sha256": "29e2a4c0b3a6fdb88b201e1cc4812ae08b4ae0315bd6a4a242740ade41837eb1",
+    "v5_sha256": "1d00d906e818eb1a266c8340e2630d23170ddbd7af8208e2c189e470edca9e38"
+  },
+  "results_sha256": "df81620e1819c5bd67ea7d754c0473b670e27b225be624f16060768efdcc7e6d",
+  "registry_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+}

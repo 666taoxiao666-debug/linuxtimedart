@@ -1,0 +1,22 @@
+{
+  "Kelmarsh/time.npz": "693646b332d751115b21a05af10d4c184239ee964005ae1e61b1aaddea94e7be",
+  "Kelmarsh/distance.npz": "4c4ca2e5e4ac4513bc9ef33d1a75be599e4fc1fa888d7bb723bd77822d075838",
+  "Kelmarsh/cyclic.npz": "dbdbe0445ae7fae43eaf6018f3163de731a0017361b87b6dc6c327d68cce7c81",
+  "Penmanshiel/time.npz": "108477ea82ca0a62a5c7dcbda45cdd0976ef475db37a4e3ec6521265e6a720ef",
+  "Penmanshiel/distance.npz": "c7ceb33b6e10ab9ee8003176660d7f68e350c086634f688140c37a3ea2d06f35",
+  "Penmanshiel/cyclic.npz": "41e736e542c0a862d29c00d9f1a9fdb2f37d80dad826a7481bea0393657c4122",
+  "HoT/time.npz": "51f100706a15d186085efd2c4e3833a1d082a72308bbf085770cc74f4016d5c4",
+  "HoT/distance.npz": "c085b15583b578548c3594c19fffa92bde183a931cd135ac7217034ff7667d95",
+  "HoT/cyclic.npz": "80b76fd0d124bcc99a2057f1d4f9763651d521b2c374784b87f3ebb886c36c99",
+  "Kelmarsh/time_V2.npz": "a682a467b9f90d513692f77d45979b80d9460d545613ea032959ba19ae00812d",
+  "Kelmarsh/distance_V2.npz": "d8c32e36c4bb22fbf2ac473d1d953ca949a29cae718328f07ed00f08387ede6d",
+  "Kelmarsh/cyclic_V2.npz": "b7f2943d10789eca2e5ac81493220bed253ad2c2457d34c32578c7a38ae15c59",
+  "Penmanshiel/time_V2.npz": "f6e687af8aac042cdfcfc1a646d069f386d260194762b6eb0a510aaa9239c2f3",
+  "Penmanshiel/distance_V2.npz": "d6d8e80519fb656d3e6e207f3cc4ba1f8f0178965c2ea85263e48b64dc0c7bf3",
+  "Penmanshiel/cyclic_V2.npz": "dd25933cea813cd4bf7ff4901bfa1a5b5570f994f357bac42832fe4bd53d1a51",
+  "HoT/time_V2.npz": "3aba691104fc019633338301f55675bb9c9a046e2f1aa2edf6b40dc2d5a0818a",
+  "HoT/distance_V2.npz": "5044c7460315a8893668992f7f885650c9bfbff802d504efb170de3cdbd0530f",
+  "HoT/cyclic_V2.npz": "c5c9539777a585206289f57d0c22f14971258c322db60a4442f863ae3bd8eaf2",
+  "calibration_freeze.json": "d01375dcffabd50cf5986f08e9f63f7d33fda92972d7860d488b5a5c302db803",
+  "prediction_freeze.json": "5b064cb413cfaf10029bcfab0af45e44413907e4360499dc3e9f1e50028bc3a9"
+}

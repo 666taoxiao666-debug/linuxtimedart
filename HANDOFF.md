@@ -19,17 +19,16 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: peer-power-v5 | 分支: exp/peer-power-v5 | 提交号: 运行 ab825b3，承接 93b88ba
-审查结论: 仅一轮已结束并删除巡检。第二、四轮按同种子等权平均，较两个单模型均改善。两主场未能证明相对普通双种子或无时间换算双模型有增益，也未达相对 B_vec 各降 1% 的联合门槛。
-已直接修复: 未动父模型和标签。第四轮远期改善有时段依赖，诊断按纳秒时间戳转为月份重新核对。第五轮沿用已保存预测，只新拟合距离对照。
-运行信息: TimeDARTFirst_peer_ab825b3 中 timedart Python -B -u scripts/run_peer_power_v5.py，数据根 /home/XT/nuist/pythoncode/TimeDARTFirst，--base 为该根下 outputs/logs/peer_power_v5/ab825b3_r1。正式 9.99 分钟。
-取回: output/peer_power_v5/ab825b3_r1/ 的 5 份轻量回执及 verification.json。results.json SHA256 83e25ccabbbcf80546aa9a3afb04ba4ed13374595c1d357075b249129e1e8ab2。
-验证: Windows 35 项通过，3 项限 Linux。Linux 38 项和三场冒烟通过。核验 18 份历史输入、36 个距离模型、6 个数组，复算预测配对、误差分解及 V2 区间。
-关键数字: K/P/HoT 开发段 V2 MAE 129.593/169.423/181.579 kW。较 B_vec 降 0.928%/0.861%/0.997%。
-相对第二轮减少 0.649/0.795/0.761 kW，其中两版误差抵消贡献 0.650/0.633/0.596 kW。与第二轮配对的 12 个场×时效均改善。
-相对第二轮普通双种子减少 −0.014/+0.177/+0.150 kW，三场区间均跨零。相对无时间换算双模型减少 +0.066/−0.038/+0.217 kW。HoT 仅描述。
-第四轮单路相对第二轮 h4 在 V2 改善 0.239/1.282/0.496 kW，在 V1 恶化 0.120/1.176/0.396 kW。不能归因为精确测出了传播时延。
-未读取测试或封存年份。V2 反复暴露，仅开发探索。两路推理多用一套模型，未测在线耗时。
-本轮范围: git diff 93b88ba -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v5.json scripts/run_peer_power_v5.py tests/test_peer_power_v5.py output/peer_power_v5
-需要 Claude 做的: 用户要求时独立复核同等模型数对照及归因。
-需要用户决定: 协作检查仍按旧结算范围校验，清单和分支不符。留在实验分支，合并前需对齐范围。
+轮次: R1/2 | 阶段: peer-power-v6 | 分支: exp/peer-power-v6 | 提交号: 运行 d2f0780，承接 7b8865a
+审查结论: 用户指定正式一次，已完成并暂停、删除本轮巡检。动态较等权和固定的联合判据未过，显式传播优选与原 B_vec 联合门槛也未过。保留第五轮作开发参考。
+已直接修复: 无。沿用冻结预测，无新树拟合。各场、种子、时效按历史功率段、分歧大小与方向校准，九组等成本组合一致处理。
+运行信息: timedart Python -B -u scripts/run_peer_power_v6.py，服务器 TimeDARTFirst_peer_d2f0780，数据根 /home/XT/nuist/pythoncode/TimeDARTFirst，--base 为根下 outputs/logs/peer_power_v6/d2f0780_r1，正式约 9.1 秒，PID 1446559 已退出。
+验证: 本地 45 项通过、3 项限 Linux，服务器 48 项全过。复核 24 个历史文件、9 张权重表、9 组预测、两次冻结 SHA、三场 27 项比较与配对区间。output/peer_power_v6/d2f0780_r1/ 仅回执与 verification.json。
+正式 results.json SHA256 fecf62fb09dee938cc2e7e1775bccc1daa71217f6b92d9f3ec8374cef945ad4f。V1 最晚校准标签早于 V2 首报 386/2/1 小时，HoT 边界 7 行仅从校准排除，V2 全部 8249/16176/15103 行保留。父模型 HoT 早停末标签与首报同刻。
+关键数字: K/P/HoT 开发段 MAE 129.547/169.418/181.498 kW，RMSE 199.745/265.307/311.208，R² 0.87689/0.83565/0.84651。相对 B_vec 降 0.963%/0.864%/1.042%。
+较第五轮等权减少 0.045 [0.033,0.057] / 0.005 [−0.036,0.049] / 0.081 [0.049,0.115] kW。P 有一个种子为负。较固定权重减少 0.045/0.005/0.081 kW。
+较动态双种子减少 −0.024/0.179/0.133 kW，较动态距离减少 0.060/−0.041/0.215 kW，K、P 区间都跨零。HoT 仅描述。
+不触碰封存与测试年份。V1 参与父模型早停，V2 多轮复用，结论仅作探索。未合并、未写论文、未开启后续轮次。
+本轮范围: git diff 7b8865a -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v6.json scripts/run_peer_power_v6.py tests/test_peer_power_v6.py output/peer_power_v6
+需要 Claude 做的: 用户要求时复核 V1 校准边界及公平对照。
+需要用户决定: 协作检查仍引用旧结算任务，范围不符、分支警告。单列本轮文件核对，保留实验分支，待合并前对齐。
