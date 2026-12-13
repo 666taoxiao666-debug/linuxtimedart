@@ -1,0 +1,30 @@
+{
+  "stage": "peer-power-v7",
+  "development_only": true,
+  "v6_protocol_sha256": "415614fd71fb8886479667ffe99dd1628cadc0a1ee8f739016d3fd9bf1c7bd77",
+  "v6_run": {
+    "previous": "peer_power_v6/d2f0780_r1/train",
+    "previous_completed_sha256": "1c850b93783874f1a7e6a6481d1b782e51ca01caa0a0ff4739e7073e1746baaf",
+    "previous_commit": "d2f07800e363b12307491af1d735693bf1ec9d32"
+  },
+  "basis": "v5",
+  "arms": [
+    "trend",
+    "farm",
+    "observed",
+    "level"
+  ],
+  "min_fraction": 0.5,
+  "wind_scale_ms": 2,
+  "coef_bound": 0.02,
+  "ridge": 2,
+  "lead_factor": [
+    0.5,
+    1,
+    1,
+    1
+  ],
+  "embargo_hours": 1,
+  "seed_scope": "One scalar per farm, arm and seed pooled over h1-h4. Calibration only on V1, no V2 feedback.",
+  "primary": "Positive lower CI and all seeds better than v5 and v6 on K and P. Retain original B_vec gate separately. Require all matched controls for mechanism claim. HoT descriptive."
+}
