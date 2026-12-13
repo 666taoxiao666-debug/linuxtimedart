@@ -19,16 +19,11 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: peer-power-v4 | 分支: exp/peer-power-v4 | 提交号: 运行 25f99f9，承接 92f91d0
-审查结论: 一轮正式拟合 36 次完成。相对第二轮的增量未过预定检验，相对 B_vec 的两主场联合门槛也未过。巡检已暂停并删除。
-已直接修复: 无技术故障。保留第二轮全部特征，按顺风投影及排除自身的邻机风速中位数估计传播时间，加重叠分钟、功率差和风速差三列。
-运行信息: 服务器 TimeDARTFirst_peer_25f99f9，timedart Python -B -u scripts/run_peer_power_v4.py，数据根 /home/XT/nuist/pythoncode/TimeDARTFirst，--base 为该根下 outputs/logs/peer_power_v4/25f99f9_r1。正式用时 10.23 分钟。
-取回: output/peer_power_v4/25f99f9_r1/ 下 5 份 JSON 回执和 verification.json。正式 results.json SHA256 35431215c587f6d5aab34f9836093ba147387611d3b9c61bcabd99fb80865be8。
-验证: Windows 30 项通过，3 项限 Linux。Linux 33 项与三场冒烟通过。第二轮 9 份输入矩阵复原成功。核过 36 模型和 6 数组哈希，按两份参照复算 V1/V2、逐种子、时效和 V2 配对区间。
-关键数字: K/P/HoT 开发段 V2 MAE 130.245/169.894/182.011 kW。相对 B_vec 改善 0.430%/0.586%/0.762%。
-第二轮减第四轮 MAE 为 −0.003/+0.324/+0.329 kW，95% 配对区间 [−0.360,0.336]/[−0.204,0.880]/[−0.007,0.668]，三个场都是两个种子改善。
-相对第二轮第一小时误差增加 0.217/0.231/0.260 kW，第四小时降低 0.239/1.282/0.496 kW。有效窗口的加权重叠中位数 0.96/1.27/2.16 分钟。
-V2 反复使用，仅为开发探索，HoT 仅描述。实际到达时间未实测，不能从远时效收益判断物理传播机制成立。
-本轮范围: git diff 92f91d0 -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v4.json scripts/run_peer_power_v4.py tests/test_peer_power_v4.py output/peer_power_v4
-需要 Claude 做的: 如用户要求，复核传播近似、时间边界和增量口径。
-需要用户决定: 旧交接清单仍指向结算任务，范围及分支不符。保留在实验分支，合并前需对齐范围。等待用户通知。
+轮次: R1/2 | 阶段: peer-power-v5 | 分支: exp/peer-power-v5 | 提交号: 承接 93b88ba，本提交登记双模型对照
+审查结论: 用户要求分析第四轮并继续优化。冻结第二轮与第四轮各占一半，以普通双种子、无时间换算双模型作为对照。
+已直接修复: 无。新增脚本、配置及单测，保留旧结果。
+运行信息: Windows 35 项通过，3 项限 Linux。服务器计划跑 38 项测试，冒烟通过后只做一轮正式距离对照拟合。
+关键数字: K/P/HoT 第四轮相对第二轮 h4 收益在 V1 为 −0.120/−1.176/−0.396，在 V2 为 0.239/1.282/0.496 kW，V2 区间均跨 0。
+本轮范围: git diff 93b88ba -- HANDOFF.md docs/STAGE_PLAN.md configs/peer_power_v5.json scripts/run_peer_power_v5.py tests/test_peer_power_v5.py output/peer_power_v5
+需要 Claude 做的: 如用户要求，复核等权和同模型数对照。
+需要用户决定: 旧结算交接范围未更新，保留独立实验分支。

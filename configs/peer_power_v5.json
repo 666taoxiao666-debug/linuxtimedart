@@ -1,0 +1,32 @@
+{
+  "stage": "peer-power-v5",
+  "development_only": true,
+  "parent_protocol_sha256": "61faa8f0cfa6ee697f83135c4f06d1591e2c73b062f242cd37a018aba9cc8819",
+  "reference": "G1K-confirm/g1k_confirm_992b9ba/train",
+  "reference_completed_sha256": "6f6756ceab5a6834d833c88c9863b289647c527dc8b9fb6a5c9ed8e95fb9d707",
+  "reference_arm": "B_vec",
+  "lightgbm": "4.5.0",
+  "smoke_rounds": 12,
+  "minimum_peer_fraction": 0.5,
+  "primary": "G1K-confirm paired seed-mean loss criteria, Kelmarsh and Penmanshiel jointly. HoT descriptive.",
+  "features": "Mean of frozen v2 and v4 predictions, same seed, every site and horizon. Fit distance-only control once.",
+  "upwind_weight": "max(cos(bearing - observed_from), 0)^2",
+  "previous_role": "V2 development split: compare against v2, v4, v2 plus rotated v2, v2 plus distance control. Require positive paired CI lower and every seed positive in K and P for each contrast. Hold original B_vec gate separately.",
+  "peer_runs": {
+    "v2": {
+      "previous": "peer_power_v2/f493ab5_r1/train",
+      "previous_completed_sha256": "98882fb4113f479444bda28d2b86a206ffa1f7274b9309a6cf8c3711805a2e88",
+      "previous_commit": "f493ab5ec423c41c7e1316a415bd25da911b4cd1"
+    },
+    "v4": {
+      "previous": "peer_power_v4/25f99f9_r1/train",
+      "previous_completed_sha256": "f2261b61c77da3b0ae508370415e31fe9d48ccd199e48e5dcf5788cec5a0a20b",
+      "previous_commit": "25f99f9c5f89c8dee783a805a437d95f10d2e873"
+    }
+  },
+  "control": "Replace overlap in v4 by projected distance in km without speed division or clipping. Retain directional roster, contrasts, features, seeds and training procedure.",
+  "blend": [
+    0.5,
+    0.5
+  ]
+}
