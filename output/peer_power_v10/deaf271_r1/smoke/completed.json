@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETED",
+  "identity": {
+    "commit": "deaf271017a14e8a198e4ed5cc474a15bb49e888",
+    "round": 10,
+    "previous_receipt": "26a3f0f6406eb4ce6d93430a35557e10df7206ec6fd276508eea148cdd727326",
+    "script_sha256": "78b28b641c0c4438ced1027855c0fb24260ecd212e2211a7ede51f69a447bbb3",
+    "protocol_sha256": "86bde1938b27d98d5866c703ca90a0d23b01aed39ff82475cd7ab4790522dda5",
+    "v1_sha256": "29e2a4c0b3a6fdb88b201e1cc4812ae08b4ae0315bd6a4a242740ade41837eb1",
+    "v6_sha256": "01e8b9e61614e4ea4fdf0d6849712af345be45964ca92332f7da218a1a445145",
+    "v7_sha256": "1887075b6a68f102835efa372da9c7f0078a27ac356e0e5c3f4e4824447668d1"
+  },
+  "results_sha256": "49e084d80cfdd6d54fcb73d1736612c6e423eecbf6772f850e8c902fc03642a9",
+  "registry_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+}

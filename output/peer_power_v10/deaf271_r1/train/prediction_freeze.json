@@ -1,0 +1,63 @@
+{
+  "files": {
+    "Kelmarsh/coefficients.npz": "0b2ee0332a34fd16738c4edc688dc29d3ef768b193b5e91e4b10af7c3291803a",
+    "Penmanshiel/coefficients.npz": "0b2ee0332a34fd16738c4edc688dc29d3ef768b193b5e91e4b10af7c3291803a",
+    "HoT/coefficients.npz": "0b2ee0332a34fd16738c4edc688dc29d3ef768b193b5e91e4b10af7c3291803a",
+    "Kelmarsh/V2.npz": "788fa36262b3326606ae1501f23cebe4e9d71b24993733d3a5500eb6781fd811",
+    "Penmanshiel/V2.npz": "4b3b63c7ef8ec06d6b4573124c1016cf059206eaaffcc97a1935619677af82b6",
+    "HoT/V2.npz": "9cc6e1b3eb6a2067d3f2e4202236b13c4288ce8f85d08429614e20632973bbb3"
+  },
+  "audit": {
+    "Kelmarsh": {
+      "last_label_hour": 451066,
+      "first_issue_hour": 451452,
+      "v1_rows": 7431,
+      "fitted": false,
+      "coefficients": {
+        "equal_weights": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      },
+      "rows": 8249
+    },
+    "Penmanshiel": {
+      "last_label_hour": 442654,
+      "first_issue_hour": 442656,
+      "v1_rows": 19413,
+      "fitted": false,
+      "coefficients": {
+        "equal_weights": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      },
+      "rows": 16176
+    },
+    "HoT": {
+      "last_label_hour": 471143,
+      "first_issue_hour": 471144,
+      "v1_rows": 14925,
+      "fitted": false,
+      "coefficients": {
+        "equal_weights": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      },
+      "rows": 15103
+    }
+  }
+}

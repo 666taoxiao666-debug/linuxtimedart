@@ -1,0 +1,10 @@
+{
+  "Kelmarsh/coefficients.npz": "6c9aadc9a523dd0513dda5c391c852d576006380a3864998022bfa635bb9afeb",
+  "Penmanshiel/coefficients.npz": "9bdd7fc63dc64a520d92ad852309b0af3ab4e3a356a508481eec145d1d08e89d",
+  "HoT/coefficients.npz": "812fc591166d20b3e58505e9e99564265293f1b9a517b8e459b28d103fcc0205",
+  "Kelmarsh/V2.npz": "2fc7f2ed4310af3fd4f77170426dfadb0d22ff4426603b3055521124eecabbf7",
+  "Penmanshiel/V2.npz": "df64a98df537cf996a7d9dda125403505022b8f61bbd518e484550a422042d0b",
+  "HoT/V2.npz": "02b4824e51afdf02ac56583f29cec59b9f26608a26c210dbbe3b7874e6df1627",
+  "calibration_freeze.json": "225d60fd7acfb9dadc29591f6df431658c8f5d866a7dceb6b0932e067161e589",
+  "prediction_freeze.json": "af3a2b694621d089c04e6236d25be92be13c5df10610a30ff65029a3444214ed"
+}
