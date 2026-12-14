@@ -19,15 +19,14 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: elexon-market-voi-v1 | 分支: codex/self-evolving-wiki | 提交号: 合并 cbe6998，实验归档 6d28fd3。
-审查结论: 七组市场结算回执已独立复算，数值一致；主时距的测站收益因场年和模型设置而异。
-已直接修复: 本轮仅归档证据。SHA256SUMS 与核心 JSON 按原始字节入库。
-运行信息: 7,410 份 SHA 全过；按半小时原件复核电价、关闸、申报、现金流和尾部，逐组重抽 7 日块与 8 起报块各 2,000 次，210 个面板、420 个分组，区间端点最大差 4.11e-13 以内。
-测试: Linux 对同一合并树完成全仓测试，1,373 项通过、2 项因主机缺少资料跳过。主线本机 Step 0–5 和 Elexon 共 92 项通过，协作检查 0 失败、0 警告。
-关键数字: h2/h3/h4 已匹配 24,943/49,871/49,871 个半小时，分别缺价 229/473/473。历史价格均缺少起报前的版本发布时间，动态臂全部回退，NOT_IDENTIFIABLE。
-h3 全时段净收入点估计 −0.215 至 +0.640 £/MWh。70 格中 7 日块 16 正、1 负、53 跨零，两套区间均为正 14 格。HoT 2025 有 8/10 格七日区间为正，HoT 2024 为 0/10。
-h3 全时段尾部偏差成本减轻的七日区间 24 正、0 负、46 跨零；SP>P 子集为 9 正、5 负、56 跨零。CVaR95 以每半小时英镑计，绝对尾部受小时电量等分假设影响。
-排查入口: output/elexon_market_voi_v1/panel_summary.csv 含每场年、底座、延迟、时距与子集的点估计及两套区间。results/<case>/inputs.json 追溯价格和预测来源，completed.json 登记面板 SHA。
-本机或服务器从原件目录运行 sha256sum -c SHA256SUMS；在仓库根运行 python -B scripts/audit_elexon_market_voi.py output/elexon_market_voi_v1/results/<case>。价格原件及 NPZ 均保留在磁盘。
-需要 Claude 做的: 无。
-需要用户决定: 无。总台账位于 output/thesis_materials/延迟失盖与决策价值_Step0至5证据收口_20261208.md。
+轮次: R1/2 | 阶段: paired-gain-v1 | 分支: exp/paired-gain-v1 | 提交号: 基线 c2ad81e，新阶段与本节同提交
+审查结论: 按用户 12 月 14 日要求先做观测增益，再接机组协同。开发版实现和本机测试已完成，待 Claude 审核本阶段方案与代码，尚未运行真实训练。
+审查范围: git diff c2ad81e -- docs/STAGE_PLAN.md scripts/paired_gain_v1.py scripts/run_paired_gain_v1.py scripts/group_consistency_v1.py tests/test_paired_gain_v1.py HANDOFF.md
+已直接修复: 无旧协议改动。站网两路共用同一批起报的遮挡与真实预报延迟。增益用 B1+B2，协同用 B3，均按最晚真值可用时刻隔离。HoT 任一段无完整名册时跳过全场台数。
+运行信息: 本机合成数据运行真实 LightGBM 拟合及两阶段 PyTorch 训练，新增 11 项通过，Step 1 和 Step 2b 回归 28 项通过。三场 V1/V2 键哈希与登记一致。Windows 本次从已有 precipitation 环境加载 LightGBM 4.6.0，训练环境为 timedart。
+关键数字: X2 开发段全员起报数 V1/V2 分别为 K 1168/1295、P 1357/995、HoT 0/0。HoT 同步上限 7/21。精度尚无新结果。
+需要 Claude 做的: 只审上述增量与判据，重点核对同周期截短、折外标签到达、训练与起报时名册隔离、台数约束。按新阶段更新 Claude → Codex 的分支及允许范围，在 docs/review/DECISIONS.md 记录结论。
+通过后转反重力: 在该实验分支的 Linux timedart 环境用既有开发输入先运行 python -B scripts/run_paired_gain_v1.py --logs outputs/logs --out outputs/logs/paired_gain_v1/smoke --mode smoke --group
+小样核验: 先查 inputs、binding、时间边界、三场键、各场有效成对数、名册计数及 sha256.json。若数据错位、时间泄漏、标签异常或程序报错，保留记录并停止。
+开发运行: 小样合格后将上述命令的 --mode smoke 改为 --mode dev，--out 改为 outputs/logs/paired_gain_v1/dev。保留全部原件，取回 results.json 和 sha256.json。各场两阶段判据和负结果见 docs/STAGE_PLAN.md。
+需要用户决定: 本轮无。旧交接仍指向 elexon-market-voi-v1，协作检查的文件范围与分支须由新审核方在本人一节更新。
