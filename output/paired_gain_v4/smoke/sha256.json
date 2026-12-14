@@ -1,0 +1,12 @@
+{
+  "results.json": "9b3dffaec1bbb2f6ce7cecee4568109e92681fa551ab9149d8d7d44f893be3ba",
+  "Kelmarsh/V1.npz": "523eaa74a05dd3f46039a4a0582aea0d688329be1418abdafced5afa31a043f6",
+  "Kelmarsh/weights.npz": "0e4e01b4e6e5f4495d5cbc759e23ea8ef337bb712aaca861decdfc64d3c36774",
+  "Kelmarsh/V2.npz": "3d88b8a493b3ea4323f531552b0867a9c76e63c313d63cd7fff968163009e59a",
+  "Penmanshiel/V1.npz": "6392574f2ca665a0be766c4bd478797093632c87106258537d85350a6a008541",
+  "Penmanshiel/weights.npz": "d3b76639584833ecf6ad818da6f4de6f2f1ef79cca9d0cb9dbef87fa406bb872",
+  "Penmanshiel/V2.npz": "c233f9efb1c5ad4ab2a806c4b57b66e463e23836b9465682a3dc06ae1aba7835",
+  "HoT/V1.npz": "9246d29a058a1dbebdb656e1b5e6a1855232978e95b61aff9c24dd31e9b5d888",
+  "HoT/weights.npz": "850ca2322810213c8b38a042170634fc9149692e86374033010d2222deb5d9f7",
+  "HoT/V2.npz": "5b24f448a35397263a19d77969a2ab1b3da278e44fc425d6f4e0d4c3f79b18ab"
+}

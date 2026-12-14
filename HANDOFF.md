@@ -19,10 +19,11 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v4 | 分支: exp/paired-gain-v4 | 提交号: 基线 c2ad81e
-审查结论: 训练前方案已写入 docs/STAGE_PLAN.md。
-已直接修复: 无。
-运行信息: 待小样和开发段验证。
-关键数字: V1 的 HoT 预报减风且正修正时比 LUG 多错 2.37 kW。
+轮次: R1/2 | 阶段: paired-gain-v4 | 分支: exp/paired-gain-v4 | 提交号: 训练 25c102c
+审查结论: 通过。两端各 48 项通过，另用绝对损失重建主候选权重及 X2 开发真值复算。
+已直接修复: 事后风速分层按同段后续窗口的小时历史匹配，核实对应标签，覆盖 98.20%–99.71%。
+运行信息: scripts/run_paired_gain_v4.py、scripts/audit_paired_gain_v4.py。smoke/dev 各 10 件 SHA256 核验，详见 output/paired_gain_v4/RESULTS.md。
+关键数字: 第四版 140.128 / 189.450 / 199.127 kW，较第二版 +0.022 / −0.171 / +0.332 kW，区间均含零。
+HoT 预报减风组改善 3.502 kW，反向相对撤销仅贡献 0.910 kW，区间含零。气象分组 2/3，反向 1/3，替换及整套机制 0/3。
 需要 Claude 做的: 无。
 需要用户决定: 无。
