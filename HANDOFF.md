@@ -19,10 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v6 | 分支: exp/paired-gain-v6 | 提交号: 基线 c2ad81e
-审查结论: 已登记第六版训练前判据。
-已直接修复: 无。
-运行信息: 待小样和完整开发段。
-关键数字: V1 预判增风的 Penmanshiel 中间与高出力组剩余偏差中位数约 +37 和 −14 kW。
+轮次: R1/2 | 阶段: paired-gain-v6 | 分支: exp/paired-gain-v6 | 提交号: 训练 79b3efb，结果见本提交
+审查结论: 用户指定 Codex 独立完成。增量 1/3，运行状态 2/3，替换与整套机制 0/3。详见 output/paired_gain_v6/RESULTS.md。
+已直接修复: 无。追加按预报命中拆解收益，复核原始数字及判定一致。
+运行信息: Windows、Linux 各 31 项通过。scripts/run_paired_gain_v6.py --logs <日志根目录> --mode smoke 或 dev，scripts/audit_paired_gain_v6.py 加 --repo <训练目录> 独立复核。
+运行信息: Linux 日志根目录 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，paired_gain_v6/{smoke,dev} 各 10 个文件 SHA256 通过。训练目录 /home/XT/nuist/pythoncode/TimeDARTFirst_gain6_79b3efb。
+关键数字: K/P/HoT 第六版 MAE 139.794 / 188.841 / 199.248 kW。较第五版 +0.405 / +0.153 / −0.006 kW。
+关键数字: 原功率预测特征使拟合第五版概率的均方误差下降约 55%，去重对功率的改善在 K 和 HoT 方向相反。
+关键数字: P 高置信增风命中率 87.5%，第五版命中少错 0.804、失误多错 24.779 kW。保留 LightGBM-LUG 主参照。
 需要 Claude 做的: 无。
 需要用户决定: 无。
