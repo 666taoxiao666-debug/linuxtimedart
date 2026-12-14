@@ -19,10 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v7 | 分支: exp/paired-gain-v7 | 提交号: 基线 c2ad81e
-审查结论: 已登记第七版训练前判据。
+轮次: R1/2 | 阶段: paired-gain-v7 | 分支: exp/paired-gain-v7 | 提交号: 训练 6ebd494，结果见本提交
+审查结论: 用户指定 Codex 独立完成。小样及完整开发段复核通过，主动放弃通过 3/3，联合增量、替换和完整机制均 0/3。详见 output/paired_gain_v7/RESULTS.md。
 已直接修复: 无。
-运行信息: 待小样和完整开发段。
-关键数字: Penmanshiel 第六版同向放大贡献 2.398 kW 的新增错向损失。
+运行信息: Windows、Linux 各 31 项通过。scripts/run_paired_gain_v7.py --logs <日志根目录> --mode smoke 或 dev，scripts/audit_paired_gain_v7.py 附加 --repo <训练目录> 独立复核。
+运行信息: Linux 日志根目录 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，paired_gain_v7/{smoke,dev} 各 10 个文件 SHA256 通过。训练目录 /home/XT/nuist/pythoncode/TimeDARTFirst_gain7_6ebd494。
+关键数字: 第六版同向放大贡献新增错向损失 1.247 / 2.398 / 0.525 kW。第七版主动放弃相对执行同一建议少错 0.167 / 0.214 / 0.386 kW。
+关键数字: 第七版 MAE 139.824 / 188.933 / 199.096 kW，相对第六版 −0.030 / −0.092 / +0.152 kW，三场区间均含零。保留 LightGBM-LUG 主参照。
+关键数字: 放弃组全属最小档。P 最大档预计 +8.447，实际 −1.066。HoT 状态 2 仅 50 个起报，贡献 0.149 kW，区间含零。
 需要 Claude 做的: 无。
 需要用户决定: 无。
