@@ -1,0 +1,406 @@
+{
+  "mode": "smoke",
+  "run": {
+    "files": 27,
+    "sha256": "77efb72ae71bada1afe5fe8951771fd9551c1e67b4f90299d5d7b9180acacddd"
+  },
+  "prior": {
+    "files": 142,
+    "sha256": "986e10d3e5b5acf161d7617fe9fe21bcba2cb3fef061438add61321683212cbe"
+  },
+  "script_sha256": "c58f72933b27e7edf731519df0684ccab481c412c277ce41e87a0358ca70add2",
+  "farms": {
+    "Kelmarsh": {
+      "V1": {
+        "max_discrepancy_kw": 2.842170943040401e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [],
+          "group": [
+            "direct"
+          ]
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.054212765957446805,
+          "signs_agree": 0.5438297872340425,
+          "error_corr": 0.9442970341566252,
+          "mean_gap": 50.308518592104,
+          "out_of_segment": 0.7682978723404256,
+          "events": {
+            "LUG": 599.4919521807266,
+            "paired": 623.9924003848323,
+            "direct": 602.2475473072784,
+            "v1_consistent": 652.0916941550382,
+            "assisted": 596.6971196845026
+          },
+          "stable": {
+            "LUG": 160.80294399345968,
+            "paired": 162.7645383768731,
+            "direct": 157.15122051684637,
+            "v1_consistent": 146.8207166824895,
+            "assisted": 154.5954707907679
+          },
+          "missing": {
+            "LUG": 206.1097411064103,
+            "paired": 213.33079593514216,
+            "direct": 202.52729124234915,
+            "v1_consistent": 199.54404798291245,
+            "assisted": 199.90628272854255
+          },
+          "covered": {
+            "LUG": 186.80322356969216,
+            "paired": 188.5205696879022,
+            "direct": 183.85056507783645,
+            "v1_consistent": 176.47608988889698,
+            "assisted": 180.98580553606052
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 1.4210854715202004e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "unpaired",
+            "projected"
+          ],
+          "group": []
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": 12.69584516416824,
+            "days7": [
+              10.788037122349369,
+              14.591915463298983
+            ]
+          },
+          "paired_minus_solo": {
+            "mean_kw": 14.79469476984775,
+            "days7": [
+              12.079242893356895,
+              17.710825313938717
+            ]
+          },
+          "coverage_minus_solo": {
+            "mean_kw": 14.074744514255087,
+            "days7": [
+              11.706711851003607,
+              16.605683216700076
+            ]
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": 14.79469476984775,
+            "days7": [
+              12.079242893356895,
+              17.710825313938717
+            ]
+          },
+          "direct": {
+            "total_splits": 24,
+            "added_splits": 0
+          },
+          "assisted": {
+            "total_splits": 24,
+            "added_splits": 0
+          },
+          "changed_share": 0
+        },
+        "diagnostics": {
+          "inside": 0.058958333333333335,
+          "signs_agree": 0.569,
+          "error_corr": 0.9230943434081388,
+          "mean_gap": 29.702083508412045,
+          "out_of_segment": 0.9055,
+          "events": {
+            "LUG": 616.7851425170899,
+            "paired": 594.7367673006925,
+            "direct": 630.5627560142892,
+            "v1_consistent": 615.7385252519088,
+            "assisted": 629.8536213777962
+          },
+          "stable": {
+            "LUG": 95.39476750117905,
+            "paired": 97.71701447695347,
+            "direct": 82.4540038800932,
+            "v1_consistent": 92.59305936004175,
+            "assisted": 86.12983903528398
+          },
+          "missing": {
+            "LUG": 110.14461402945054,
+            "paired": 113.24506468881643,
+            "direct": 96.49461722525729,
+            "v1_consistent": 108.73549787463631,
+            "assisted": 100.51993917944277
+          },
+          "covered": {
+            "LUG": 94.8054836336162,
+            "paired": 96.36500959500306,
+            "direct": 82.62341242946144,
+            "v1_consistent": 91.2786695506582,
+            "assisted": 86.04922306761851
+          }
+        }
+      }
+    },
+    "Penmanshiel": {
+      "V1": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "unpaired"
+          ],
+          "group": [
+            "direct"
+          ]
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.068625,
+          "signs_agree": 0.49941071428571426,
+          "error_corr": 0.927536715534397,
+          "mean_gap": 84.9795397842271,
+          "out_of_segment": 0.6354464285714285,
+          "events": {
+            "LUG": 685.8880390577658,
+            "paired": 708.5239823028234,
+            "direct": 681.7702713473691,
+            "v1_consistent": 740.2134349062256,
+            "assisted": 679.3078133781264
+          },
+          "stable": {
+            "LUG": 244.687599971013,
+            "paired": 239.17566662782292,
+            "direct": 239.57511292456735,
+            "v1_consistent": 227.74902223401196,
+            "assisted": 236.17653591382617
+          },
+          "missing": {
+            "LUG": 346.7547227541101,
+            "paired": 347.5354772661763,
+            "direct": 340.7377333914024,
+            "v1_consistent": 337.8322834440534,
+            "assisted": 337.9017859568904
+          },
+          "covered": {
+            "LUG": 313.2751120820548,
+            "paired": 312.2571500518037,
+            "direct": 308.92955385708206,
+            "v1_consistent": 311.9858097673487,
+            "assisted": 305.48974843728587
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 2.842170943040401e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [],
+          "group": []
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": -4.261597678558431,
+            "days7": [
+              -5.4404414576868,
+              -3.0034088814297695
+            ]
+          },
+          "paired_minus_solo": {
+            "mean_kw": -3.7041639029919984,
+            "days7": [
+              -8.453880665105826,
+              1.5319063304660059
+            ]
+          },
+          "coverage_minus_solo": {
+            "mean_kw": -4.442857515108753,
+            "days7": [
+              -8.534047369798383,
+              0.08046301733008977
+            ]
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": -3.4210372117481613,
+            "days7": [
+              -8.33478700781578,
+              1.7925083589581565
+            ]
+          },
+          "direct": {
+            "total_splits": 24,
+            "added_splits": 0
+          },
+          "assisted": {
+            "total_splits": 24,
+            "added_splits": 0
+          },
+          "changed_share": 0
+        },
+        "diagnostics": {
+          "inside": 0.10828072781284813,
+          "signs_agree": 0.45915336056442624,
+          "error_corr": 0.8957083562157551,
+          "mean_gap": 58.10846190047096,
+          "out_of_segment": 0.6533048644634237,
+          "events": {
+            "LUG": 605.4529391920615,
+            "paired": 615.8311122886438,
+            "direct": 600.2093541325527,
+            "v1_consistent": 645.8087815767453,
+            "assisted": 596.1029440501375
+          },
+          "stable": {
+            "LUG": 135.72865914963035,
+            "paired": 135.8220758816411,
+            "direct": 140.43936423735664,
+            "v1_consistent": 141.61365943481323,
+            "assisted": 140.7203571547614
+          },
+          "missing": {
+            "LUG": 179.79912939109275,
+            "paired": 182.00508544481897,
+            "direct": 184.70688753027895,
+            "v1_consistent": 187.80386642869024,
+            "assisted": 184.45909772285475
+          },
+          "covered": {
+            "LUG": 144.61135376992485,
+            "paired": 144.2817735308392,
+            "direct": 148.52527438528298,
+            "v1_consistent": 151.74782662386642,
+            "assisted": 148.78633283503285
+          }
+        }
+      }
+    },
+    "HoT": {
+      "V1": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [],
+          "group": []
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.04227405247813411,
+          "signs_agree": 0.4700437317784256,
+          "error_corr": 0.9833636099327958,
+          "mean_gap": 50.05277899487522,
+          "out_of_segment": 0.6902696793002916,
+          "events": {
+            "LUG": 753.2559051117888,
+            "paired": 755.9492247041202,
+            "direct": 748.6758836212312
+          },
+          "stable": {
+            "LUG": 233.7877055101289,
+            "paired": 233.31108241348346,
+            "direct": 233.4333113470936
+          },
+          "missing": {
+            "LUG": 317.9702632119915,
+            "paired": 320.2196028775171,
+            "direct": 316.9009706678342
+          },
+          "covered": {
+            "LUG": 302.60164081521646,
+            "paired": 301.0678611695943,
+            "direct": 301.7075839195944
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 200,
+        "wins": {
+          "contrasts": [],
+          "group": []
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": 5.717383454427138,
+            "days7": null
+          },
+          "paired_minus_solo": {
+            "mean_kw": 11.563452155166555,
+            "days7": null
+          },
+          "coverage_minus_solo": {
+            "mean_kw": 6.384053401347754,
+            "days7": null
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": 11.563452155166555,
+            "days7": null
+          },
+          "direct": {
+            "total_splits": 24,
+            "added_splits": 0
+          }
+        },
+        "diagnostics": {
+          "inside": 0.0683903860160233,
+          "signs_agree": 0.5477057538237436,
+          "error_corr": 0.982553537537088,
+          "mean_gap": 61.859593456374405,
+          "out_of_segment": 0.6797523670793882,
+          "events": {
+            "LUG": 678.1856223065743,
+            "paired": 690.8932028973355,
+            "direct": 671.9387679958726
+          },
+          "stable": {
+            "LUG": 314.2252881787646,
+            "paired": 319.07396922833715,
+            "direct": 308.5848684754998
+          },
+          "missing": {
+            "LUG": 390.7606515237108,
+            "paired": 400.08735293904886,
+            "direct": 384.15713460769064
+          },
+          "covered": {
+            "LUG": 340.22333268474875,
+            "paired": 343.7532015950602,
+            "direct": 335.0956299884851
+          }
+        }
+      }
+    }
+  },
+  "decisions": {
+    "replace": {
+      "farms": [],
+      "decision": "SMOKE"
+    },
+    "full": {
+      "farms": [],
+      "decision": "SMOKE"
+    },
+    "two_paths": {
+      "farms": [],
+      "decision": "SMOKE"
+    },
+    "augmentation": {
+      "farms": [],
+      "decision": "SMOKE"
+    },
+    "range": {
+      "farms": [],
+      "decision": "SMOKE"
+    },
+    "group": {
+      "farms": [],
+      "decision": "SMOKE"
+    }
+  }
+}

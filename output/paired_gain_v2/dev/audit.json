@@ -1,0 +1,439 @@
+{
+  "mode": "dev",
+  "run": {
+    "files": 27,
+    "sha256": "a51de95b685af70e77e40006be60c9f1375557a42979b7f578b0a97319ba4a20"
+  },
+  "prior": {
+    "files": 142,
+    "sha256": "86cca75e02262c71ed084b906bf486bbae1f463b07de1ac7159a4b83760f6fc9"
+  },
+  "script_sha256": "c58f72933b27e7edf731519df0684ccab481c412c277ce41e87a0358ca70add2",
+  "farms": {
+    "Kelmarsh": {
+      "V1": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 1257,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "unpaired",
+            "repeat",
+            "projected"
+          ],
+          "group": [
+            "direct"
+          ]
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.12120172251379356,
+          "signs_agree": 0.5400013457139012,
+          "error_corr": 0.9307416491089656,
+          "mean_gap": 47.49723986723889,
+          "out_of_segment": 0.4849818328623335,
+          "events": {
+            "LUG": 536.0822377498735,
+            "paired": 541.21873573635,
+            "direct": 536.5130895385186,
+            "v1_consistent": 547.2794156378353,
+            "assisted": 534.163443432114
+          },
+          "stable": {
+            "LUG": 117.86949474404305,
+            "paired": 117.3697247952472,
+            "direct": 116.7354907999905,
+            "v1_consistent": 118.21640682473321,
+            "assisted": 116.0427100929903
+          },
+          "missing": {
+            "LUG": 157.10296138550817,
+            "paired": 157.4305560331245,
+            "direct": 155.61636934778355,
+            "v1_consistent": 157.81368871859885,
+            "assisted": 154.277200110037
+          },
+          "covered": {
+            "LUG": 135.27560693768206,
+            "paired": 134.8450698992414,
+            "direct": 134.4832577051635,
+            "v1_consistent": 136.43628572249781,
+            "assisted": 133.99337148866914
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 1405,
+        "wins": {
+          "contrasts": [
+            "LUG"
+          ],
+          "group": [
+            "direct"
+          ]
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": 0.3874383807172512,
+            "days7": [
+              0.06800995925630222,
+              0.6656865831043949
+            ]
+          },
+          "paired_minus_solo": {
+            "mean_kw": 0.1254322736791403,
+            "days7": [
+              -0.3547364346643433,
+              0.5656660814824319
+            ]
+          },
+          "coverage_minus_solo": {
+            "mean_kw": 0.1459958689816673,
+            "days7": [
+              -0.2481548995482618,
+              0.5135597943529926
+            ]
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": 0.11051154249414831,
+            "days7": [
+              -0.394605964460927,
+              0.580428917790251
+            ]
+          },
+          "direct": {
+            "total_splits": 288,
+            "added_splits": 36
+          },
+          "assisted": {
+            "total_splits": 288,
+            "added_splits": 11
+          },
+          "changed_share": 1
+        },
+        "diagnostics": {
+          "inside": 0.1144441750515214,
+          "signs_agree": 0.5388653170081221,
+          "error_corr": 0.9301854031324392,
+          "mean_gap": 45.30342634095072,
+          "out_of_segment": 0.46812947023881685,
+          "events": {
+            "LUG": 523.5907490552249,
+            "paired": 528.196247782933,
+            "direct": 523.604696804014,
+            "v1_consistent": 534.0765086775061,
+            "assisted": 520.4981013507819
+          },
+          "stable": {
+            "LUG": 118.97817558947007,
+            "paired": 118.44141486316201,
+            "direct": 118.50478519400882,
+            "v1_consistent": 119.85896967887774,
+            "assisted": 118.37033023888229
+          },
+          "missing": {
+            "LUG": 152.16214180078018,
+            "paired": 152.014316972838,
+            "direct": 151.4835681747325,
+            "v1_consistent": 153.0341955036528,
+            "assisted": 151.00691223038962
+          },
+          "covered": {
+            "LUG": 134.36898934501693,
+            "paired": 134.04549609637567,
+            "direct": 134.0461519138675,
+            "v1_consistent": 136.0440510504152,
+            "assisted": 133.85165368732038
+          }
+        }
+      }
+    },
+    "Penmanshiel": {
+      "V1": {
+        "max_discrepancy_kw": 8.526512829121202e-14,
+        "issues": 1400,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "unpaired"
+          ],
+          "group": []
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.10608097666512131,
+          "signs_agree": 0.522665224334209,
+          "error_corr": 0.9461356554420689,
+          "mean_gap": 58.77952416121162,
+          "out_of_segment": 0.5426750115901715,
+          "events": {
+            "LUG": 618.3829867159227,
+            "paired": 629.7652492464466,
+            "direct": 619.9650298709944,
+            "v1_consistent": 666.5590448665773,
+            "assisted": 623.8013356865224
+          },
+          "stable": {
+            "LUG": 145.51333293008244,
+            "paired": 143.64254000170624,
+            "direct": 143.22174584597113,
+            "v1_consistent": 139.91437001485642,
+            "assisted": 142.5777526602637
+          },
+          "missing": {
+            "LUG": 222.92263738221854,
+            "paired": 222.54442948986537,
+            "direct": 220.1692110778514,
+            "v1_consistent": 222.62015834944629,
+            "assisted": 219.86791959124182
+          },
+          "covered": {
+            "LUG": 189.06129928836972,
+            "paired": 188.775711366765,
+            "direct": 187.71686427002524,
+            "v1_consistent": 190.3036982154011,
+            "assisted": 187.69596972972525
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 1256,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "unpaired"
+          ],
+          "group": []
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": 1.6379906160887818,
+            "days7": [
+              0.7584711412845726,
+              2.5080458903229577
+            ]
+          },
+          "paired_minus_solo": {
+            "mean_kw": 1.4894967921716866,
+            "days7": [
+              0.3817437927859242,
+              2.558847659265016
+            ]
+          },
+          "coverage_minus_solo": {
+            "mean_kw": 1.3207691104818884,
+            "days7": [
+              0.0682961375948914,
+              2.5559549759036417
+            ]
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": 1.525824403587651,
+            "days7": [
+              0.3365973820367517,
+              2.6817659981055435
+            ]
+          },
+          "direct": {
+            "total_splits": 288,
+            "added_splits": 61
+          },
+          "assisted": {
+            "total_splits": 288,
+            "added_splits": 0
+          },
+          "changed_share": 0
+        },
+        "diagnostics": {
+          "inside": 0.10829315034619189,
+          "signs_agree": 0.5235225024727992,
+          "error_corr": 0.9332305078019502,
+          "mean_gap": 59.87626163703988,
+          "out_of_segment": 0.5366685212660732,
+          "events": {
+            "LUG": 590.9876343717008,
+            "paired": 595.1969041521983,
+            "direct": 590.7155857463702,
+            "v1_consistent": 630.311323592514,
+            "assisted": 591.967536824
+          },
+          "stable": {
+            "LUG": 143.2187065954727,
+            "paired": 142.55163415470804,
+            "direct": 141.5073585214297,
+            "v1_consistent": 139.11445336515555,
+            "assisted": 142.3405688396392
+          },
+          "missing": {
+            "LUG": 211.98359284570844,
+            "paired": 212.47621250175828,
+            "direct": 210.64007758517255,
+            "v1_consistent": 212.2842540466127,
+            "assisted": 211.57122124159855
+          },
+          "covered": {
+            "LUG": 179.4501572411739,
+            "paired": 178.9564390856771,
+            "direct": 177.77622448117123,
+            "v1_consistent": 180.07923042976358,
+            "assisted": 178.62521042024116
+          }
+        }
+      }
+    },
+    "HoT": {
+      "V1": {
+        "max_discrepancy_kw": 8.526512829121202e-14,
+        "issues": 2175,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "coverage",
+            "paired",
+            "repeat"
+          ],
+          "group": []
+        },
+        "posthoc": {},
+        "diagnostics": {
+          "inside": 0.09982252879721404,
+          "signs_agree": 0.5392579694615591,
+          "error_corr": 0.953571923287954,
+          "mean_gap": 51.71589533077944,
+          "out_of_segment": 0.5312784623627109,
+          "events": {
+            "LUG": 766.3450647517938,
+            "paired": 769.5890444168762,
+            "direct": 767.6879581174866
+          },
+          "stable": {
+            "LUG": 128.28192087676717,
+            "paired": 127.91009307872386,
+            "direct": 127.42409557437905
+          },
+          "missing": {
+            "LUG": 188.29369561935454,
+            "paired": 188.48380242282585,
+            "direct": 188.01797057067196
+          },
+          "covered": {
+            "LUG": 167.11820543526736,
+            "paired": 166.81863902077524,
+            "direct": 166.1443980299217
+          }
+        }
+      },
+      "V2": {
+        "max_discrepancy_kw": 5.684341886080802e-14,
+        "issues": 2196,
+        "wins": {
+          "contrasts": [
+            "LUG",
+            "solo",
+            "real"
+          ],
+          "group": []
+        },
+        "posthoc": {
+          "LUG_minus_solo": {
+            "mean_kw": 0.8220416681496995,
+            "days7": [
+              0.05913679587721768,
+              1.6645873263099717
+            ]
+          },
+          "paired_minus_solo": {
+            "mean_kw": 0.2700144202730904,
+            "days7": [
+              -0.6722831632719979,
+              1.2782924504285045
+            ]
+          },
+          "coverage_minus_solo": {
+            "mean_kw": 0.3847921029012422,
+            "days7": [
+              -0.5298077710229299,
+              1.3886482137193359
+            ]
+          },
+          "unpaired_minus_solo": {
+            "mean_kw": -0.13352315651860286,
+            "days7": [
+              -1.062714465878098,
+              0.7685188050296525
+            ]
+          },
+          "direct": {
+            "total_splits": 288,
+            "added_splits": 59
+          }
+        },
+        "diagnostics": {
+          "inside": 0.11073296696020658,
+          "signs_agree": 0.5211613586704629,
+          "error_corr": 0.941083420216797,
+          "mean_gap": 63.42342387838612,
+          "out_of_segment": 0.6059094219691452,
+          "events": {
+            "LUG": 737.6949363393148,
+            "paired": 738.9096193463558,
+            "direct": 737.3803456221234
+          },
+          "stable": {
+            "LUG": 141.42239093393448,
+            "paired": 140.67590933989348,
+            "direct": 140.25298473924101
+          },
+          "missing": {
+            "LUG": 224.95965412506823,
+            "paired": 224.99861990295588,
+            "direct": 224.37403287773046
+          },
+          "covered": {
+            "LUG": 184.2368325644789,
+            "paired": 183.2900702729996,
+            "direct": 182.81887361616342
+          }
+        }
+      }
+    }
+  },
+  "decisions": {
+    "replace": {
+      "farms": [
+        "Penmanshiel"
+      ],
+      "decision": "STOP"
+    },
+    "full": {
+      "farms": [],
+      "decision": "STOP"
+    },
+    "two_paths": {
+      "farms": [
+        "HoT"
+      ],
+      "decision": "STOP"
+    },
+    "augmentation": {
+      "farms": [],
+      "decision": "STOP"
+    },
+    "range": {
+      "farms": [],
+      "decision": "STOP"
+    },
+    "group": {
+      "farms": [],
+      "decision": "STOP"
+    }
+  }
+}
