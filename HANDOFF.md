@@ -19,10 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v5 | 分支: exp/paired-gain-v5 | 提交号: 基线 c2ad81e
-审查结论: 第五版训练前判据见 docs/STAGE_PLAN.md。
-已直接修复: 无。
-运行信息: 待小样及完整运行。
-关键数字: 第四版相对第二版平均偏移 0.001 / 9.941 / −10.606 kW。
+轮次: R1/2 | 阶段: paired-gain-v5 | 分支: exp/paired-gain-v5 | 提交号: 训练 6814be1，结果见本提交
+审查结论: 按用户要求由 Codex 独立完成。方向概率及校准 3/3，功率替换与整套机制 0/3。见 output/paired_gain_v5/RESULTS.md。
+已直接修复: 小样复核时空方向组输出空值，修正 JSON 导出后小样及开发段重跑复核，开发段复核数字一致。
+运行信息: Windows、Linux 各 31 项通过。scripts/run_paired_gain_v5.py --logs <日志根目录> --mode smoke 或 dev，scripts/audit_paired_gain_v5.py 加 --repo <训练目录> 独立复核。
+运行信息: Linux 日志根目录 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，paired_gain_v5/{smoke,dev} 各 25 个文件 SHA256 通过。训练目录 /home/XT/nuist/pythoncode/TimeDARTFirst_gain5_6814be1。
+关键数字: 第四版 V1 固定偏移复现 Penmanshiel 和 HoT 增减风改善差的 87.9% 和 82.0%。
+关键数字: K/P/HoT 第五版 MAE 140.199 / 188.994 / 199.242 kW，相对第二版 −0.049 / +0.285 / +0.217 kW。
+关键数字: 相对第三、四版的 7 日块区间均含零。保留 LightGBM-LUG 主参照。
 需要 Claude 做的: 无。
 需要用户决定: 无。
