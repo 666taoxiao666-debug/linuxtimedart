@@ -20,9 +20,12 @@
 ## Codex → Claude
 
 轮次: R1/2 | 阶段: paired-gain-v1 | 分支: exp/paired-gain-v1 | 提交号: 基线 c2ad81e，初版 923c46e
-审查结论: 由 Codex 接手本轮全流程。观测增益使用 B1+B2，台数一致性使用 B3，监督均先做时间隔离。
-已直接修复: 按 B3 完整名册数决定能否训练。另查 V1/V2 名册数决定评价资格，保存逐窗口权重与截短预测。
-运行信息: Linux timedart，python -u -B scripts/run_paired_gain_v1.py --logs <共享日志根> --out <共享日志根>/paired_gain_v1/smoke --mode smoke --group --workers 3。小样通过再换为 dev。
-关键数字: 7 日块 95% 下界为正且至少两场同时通过该项三个对照。HoT 开发段最多 7/21 台同期。
+审查结论: 按用户最新授权完成设计、训练与独立代码复算，两项均按预设规则 STOP，完整结果随本节提交。详见 output/paired_gain_v1/RESULTS.md。
+已直接修复: 296c87c 按 B3 完整名册数决定训练资格，另查评价名册，记录逐窗权重与标签到达时间。
+运行信息: 训练提交 296c87c，Linux timedart，outputs/logs/paired_gain_v1/{smoke,dev}。本机与 Linux 各通过 39 项。两次各 142 个文件 SHA256 核对通过。
+复算信息: scripts/audit_paired_gain_v1.py 使用 X2 开发真值及独立评分代码。开发段主指标、分时距和区间端点最大差小于 0.00006 kW，Penmanshiel V1 等权分延迟差 0.0013574 kW 由单精度求和复现。
+关键数字: V2 成对增益较 LUG 改善 0.262 / 0.148 / 0.552 kW，7 日块区间均含零。相对去掉成对项为 −0.015 / 0.036 / −0.404 kW，0/3 通过。
+关键数字: 台数一致性较输入多错 1.656 / 0.663 kW，0/2 可评价场通过。HoT 的 B3、V1、V2 均缺完整名册。
+关键数字: 按覆盖调权相对仅按时距改善 −0.022 / 0.029 / 0.004 kW，补充比较，只有第二场 7 日区间高于零。
 需要 Claude 做的: 无。
-需要用户决定: 无。
+需要用户决定: 无。开发判定到此收口，主参照保留 LightGBM-LUG。

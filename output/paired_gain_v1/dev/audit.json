@@ -1,0 +1,268 @@
+{
+  "mode": "dev",
+  "manifest_sha256": "86cca75e02262c71ed084b906bf486bbae1f463b07de1ac7159a4b83760f6fc9",
+  "artifacts": 142,
+  "audit_sha256": "07d6d7a1e21f54dce277263274bc258181b4302c6eb96a2f3397fc862d0f4c67",
+  "farms": {
+    "Kelmarsh": {
+      "V1": {
+        "gain": {
+          "max_error_kw": 0.000023271073843034173,
+          "delay_max_error_kw": 0.00031194002031043055,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "pairs": 18417,
+          "rows": 7431,
+          "issues": 1257,
+          "descriptive": {
+            "paired_weight_share": [
+              0.005174269950208586,
+              0.05114385681604091,
+              0.03249226214506796,
+              0.803391199031086,
+              0.10779841205759655
+            ],
+            "same_cycle_gain_difference_kw": 5.278744795474519,
+            "hour_minus_coverage": {
+              "mean_kw": 0.016662721609025655,
+              "days7": [
+                -0.014891978664331297,
+                0.04319326048376492
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 6.589148782936598,
+              "days7": [
+                4.58272880474807,
+                8.743861570331378
+              ]
+            }
+          }
+        },
+        "group": {
+          "max_error_kw": 0.000022911843984729785,
+          "delay_max_error_kw": 0.0003428390069188936,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "rosters": 1168,
+          "events": 8950
+        }
+      },
+      "V2": {
+        "gain": {
+          "max_error_kw": 0.000018732475723481912,
+          "delay_max_error_kw": 0.000323170654723981,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "pairs": 20627,
+          "rows": 8249,
+          "issues": 1405,
+          "descriptive": {
+            "paired_weight_share": [
+              0.0032852466965692813,
+              0.03373136137713662,
+              0.03108861680203661,
+              0.8422051157716087,
+              0.0896896593526488
+            ],
+            "same_cycle_gain_difference_kw": 3.9315640944876464,
+            "hour_minus_coverage": {
+              "mean_kw": -0.02234942191935887,
+              "days7": [
+                -0.05335186904542711,
+                0.0055298594929190335
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 5.446411405944923,
+              "days7": [
+                3.6624374780682247,
+                7.281233163939556
+              ]
+            }
+          }
+        },
+        "group": {
+          "max_error_kw": 0.000022728488829670823,
+          "delay_max_error_kw": 0.0003609548972747234,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "rosters": 1295,
+          "events": 8815
+        }
+      }
+    },
+    "Penmanshiel": {
+      "V1": {
+        "gain": {
+          "max_error_kw": 0.00005571782963897931,
+          "delay_max_error_kw": 0.001357387953731859,
+          "delay_float32_replay": [
+            "half"
+          ],
+          "all_controls": false,
+          "pairs": 48597,
+          "rows": 19413,
+          "issues": 1400,
+          "descriptive": {
+            "paired_weight_share": [
+              0.0859346829444187,
+              0.18157677844743214,
+              0.14486941740071085,
+              0.4842785762118168,
+              0.1033405449956215
+            ],
+            "same_cycle_gain_difference_kw": 3.5412281021158,
+            "hour_minus_coverage": {
+              "mean_kw": 0.0066583264183056046,
+              "days7": [
+                -0.01581429958718431,
+                0.02827269759710049
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 6.079030339037599,
+              "days7": [
+                3.2760511782423096,
+                8.614715808745984
+              ]
+            }
+          }
+        },
+        "group": {
+          "max_error_kw": 0.00004749310295437681,
+          "delay_max_error_kw": 0.0008083528290399045,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "rosters": 1357,
+          "events": 45490
+        }
+      },
+      "V2": {
+        "gain": {
+          "max_error_kw": 0.0000392917904434853,
+          "delay_max_error_kw": 0.0009986985944010485,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "pairs": 40443,
+          "rows": 16176,
+          "issues": 1256,
+          "descriptive": {
+            "paired_weight_share": [
+              0.058011869436201784,
+              0.18110163204747776,
+              0.16773615232443126,
+              0.5112728733926805,
+              0.0818774727992087
+            ],
+            "same_cycle_gain_difference_kw": 7.047627331955499,
+            "hour_minus_coverage": {
+              "mean_kw": 0.028906730536316406,
+              "days7": [
+                0.0022229340412043613,
+                0.05563015489108231
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 6.569941198389885,
+              "days7": [
+                4.02654434808251,
+                9.10865206221366
+              ]
+            }
+          }
+        },
+        "group": {
+          "max_error_kw": 0.000021766647961385388,
+          "delay_max_error_kw": 0.0007009900362788812,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "rosters": 995,
+          "events": 34405
+        }
+      }
+    },
+    "HoT": {
+      "V1": {
+        "gain": {
+          "max_error_kw": 0.000035117846039156575,
+          "delay_max_error_kw": 0.0006920045746028336,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "pairs": 44795,
+          "rows": 14932,
+          "issues": 2175,
+          "descriptive": {
+            "paired_weight_share": [
+              0.0027256897937315834,
+              0.07926600589338334,
+              0.0785594695954996,
+              0.5919200375033485,
+              0.24752879721403698
+            ],
+            "same_cycle_gain_difference_kw": 5.8918342505208585,
+            "hour_minus_coverage": {
+              "mean_kw": -0.002426986879830796,
+              "days7": [
+                -0.021147558269796928,
+                0.016265214561635058
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 7.150920832390522,
+              "days7": [
+                5.304417537881651,
+                9.021564517494516
+              ]
+            }
+          }
+        },
+        "group": null
+      },
+      "V2": {
+        "gain": {
+          "max_error_kw": 0.00004716809954175005,
+          "delay_max_error_kw": 0.00048239482828194014,
+          "delay_float32_replay": [],
+          "all_controls": false,
+          "pairs": 45378,
+          "rows": 15103,
+          "issues": 2196,
+          "descriptive": {
+            "paired_weight_share": [
+              0.004684499768257962,
+              0.09854664636165,
+              0.08837317089320003,
+              0.5637091968483083,
+              0.24468648612858374
+            ],
+            "same_cycle_gain_difference_kw": 11.684171509143386,
+            "hour_minus_coverage": {
+              "mean_kw": 0.004147237711381871,
+              "days7": [
+                -0.008092901126594937,
+                0.01652815983118911
+              ]
+            },
+            "LG_minus_LUG": {
+              "mean_kw": 7.375439497235857,
+              "days7": [
+                3.2850499308813235,
+                11.431874482639396
+              ]
+            }
+          }
+        },
+        "group": null
+      }
+    }
+  },
+  "gain": {
+    "decision": "STOP",
+    "passed_farms": []
+  },
+  "group": {
+    "decision": "STOP",
+    "passed_farms": []
+  }
+}
