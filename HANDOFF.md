@@ -19,10 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v8 | 分支: exp/paired-gain-v8 | 提交号: 基线 c2ad81e
-审查结论: 第八版判据已登记。
-已直接修复: 无。
-运行信息: 待小样及完整开发段复算。
-关键数字: Penmanshiel 第七版 4% 档分四段收益 −9.13 / +8.74 / +8.09 / −11.00 kW。
+轮次: R1/2 | 阶段: paired-gain-v8 | 分支: exp/paired-gain-v8 | 提交号: 训练 0634cc0，归档见本提交
+审查结论: 用户指定 Codex 独立实施。小样和完整开发段通过独立复算。联合增量、替换与完整机制各 0/3，主动放弃 2/3。详见 output/paired_gain_v8/RESULTS.md。
+已直接修复: 单元测试最初合成样本仅 30 个起报，扩为 60 个使首折满足 5 小时成熟边界及有效起报要求。
+运行信息: Windows 和 Linux 各 31 项测试通过。scripts/run_paired_gain_v8.py --logs <日志根目录> --mode smoke 或 dev，scripts/audit_paired_gain_v8.py 追加 --repo <训练目录> 复核。
+运行信息: Linux 日志根目录 /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs，paired_gain_v8/{smoke,dev} 每轮 10 个 SHA256 核对通过。训练目录 /home/XT/nuist/pythoncode/TimeDARTFirst_gain8_0634cc0。
+关键数字: 第八版 MAE 139.986 / 188.908 / 199.144 kW，较七版 −0.162 / +0.024 / −0.048 kW。保留 LightGBM-LUG 主参照。
+关键数字: P 原最大档最后一步多错 2.449，八版实际平均幅度 45.305 kW，组内由 −1.066 变为 +1.281。K 缩小过多，三场新增放弃均损失收益。
 需要 Claude 做的: 无。
 需要用户决定: 无。
