@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
+import multiprocessing
 from pathlib import Path
 import sys
 import tempfile
@@ -50,11 +52,16 @@ def paired_predictions(farm, backend, folder):
         std, hist, const, scaler, metadata = source.prefix_inputs(farm, fit)
         for info in ("LG", "LUG"):
             name = f"{info}_{fold or 'final'}"
+            print(f"{farm['farm']} {name} fit={len(fit['issue'])} tail={len(tail['issue'])}", flush=True)
             path = folder / name
             path.mkdir()
             preds, meta = backend(farm, dict(item, info=info), std, hist, const, scaler,
                                   fit, tail, evals, path)
-            audit[name] = dict(fit=meta, prefix=cutoffs, scaler=metadata)
+            audit[name] = dict(fit=meta, prefix=cutoffs, scaler=metadata,
+                               tail_last_label=int(tail["times"].max()) + data.HOUR,
+                               first_forecast=int(evals[0][1]["issue"].min()))
+            if audit[name]["tail_last_label"] > audit[name]["first_forecast"]:
+                raise ValueError(f"Immature early-stopping labels in {name}")
             for key, s in evals:
                 split, tag = key.split("@")
                 row = rows.setdefault(split, {"sample": s, "LG": {}, "LUG": {}})
@@ -158,6 +165,11 @@ def evaluate_gain(train, batches, rated, epochs, folder):
         for split, batch in batches.items():
             power, w, estimated = gain.fuse(model, batch)
             predictions[split][arm] = power[:, :len(gain.DELAYS)]
+            if split in source.SPLITS:
+                np.savez(folder / f"{split}_{arm}_gain.npz", weight=w.numpy(),
+                         gain_kw=estimated.numpy() * rated, cut_bit=batch["bit"][:, -1].numpy(),
+                         cut_base_kw=batch["base"][:, -1].numpy() * rated,
+                         cut_obs_kw=batch["obs"][:, -1].numpy() * rated)
             actual = gain.realized_gain(batch["base"], batch["obs"], batch["truth"])[..., -1]
             changed = batch["bit"][:, 0].all(-1, keepdim=True) & ~batch["bit"][:, -1]
             diff = estimated - actual
@@ -184,6 +196,7 @@ def run_farm(farm, settings, backend, folder, group=False):
     epochs = 2 if settings["mode"] == "smoke" else 12
     report, forecasts = evaluate_gain(train, batches, farm["rated"], epochs, folder)
     report.update(fits=audit, inputs=farm["inputs"], binding=farm["binding"],
+                  train_pairs=int((train["bit"][:, 0].all(-1, keepdim=True) & ~train["bit"][:, -1]).sum()),
                   gain_rows=len(train["issue"]), gain_last_label=int(train["issue"].max()) + 5 * data.HOUR,
                   first_B3=int(batches["B3"]["issue"].min()))
     for name, batch in batches.items():
@@ -199,19 +212,30 @@ def run_farm(farm, settings, backend, folder, group=False):
     return report
 
 
+def prepare_and_run(name, logs, work, protocol, settings, i0, group):
+    torch.set_num_threads(2)
+    backend = source.lightgbm_backend(protocol, settings, 4)
+    print(f"Preparing {name}", flush=True)
+    farm = source.prepare_farm(logs, name, protocol, settings, i0)
+    folder = work / name
+    folder.mkdir()
+    report = run_farm(farm, settings, backend, folder, group)
+    print(f"Completed {name}", flush=True)
+    return report
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=["smoke", "dev"], required=True)
     parser.add_argument("--group", action="store_true")
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args(argv)
     protocol = data.lock_protocol(source.PROTOCOL, source.PROTOCOL_SHA256, source.PROTOCOL_SHA256)
     i0 = source.local_json("configs/i0_protocol.json", protocol["pins"]["protocol_files"]["configs/i0_protocol.json"])
     settings = source.settings(protocol, args.mode)
     settings["delays"] = gain.DELAYS
-    torch.set_num_threads(2)
-    backend = source.lightgbm_backend(protocol, settings, 4)
     logs = args.logs.resolve(strict=True)
     dest = args.out.resolve()
     if dest.exists():
@@ -220,13 +244,13 @@ def main(argv=None):
     results = {}
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".paired-") as stage:
         work = Path(stage)
-        for name in source.FARMS:
-            print(f"Preparing {name}", flush=True)
-            farm = source.prepare_farm(logs, name, protocol, settings, i0)
-            folder = work / name
-            folder.mkdir()
-            results[name] = run_farm(farm, settings, backend, folder, args.group)
-            del farm
+        common = (logs, work, protocol, settings, i0, args.group)
+        if args.workers == 1:
+            results = {name: prepare_and_run(name, *common) for name in source.FARMS}
+        else:
+            with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+                jobs = {name: pool.submit(prepare_and_run, name, *common) for name in source.FARMS}
+                results = {name: job.result() for name, job in jobs.items()}
         passes = [name for name, row in results.items() if args.mode == "dev"
                   and passed(row["scores"]["V2"], ["coverage", "unpaired", "LUG"])]
         record = dict(mode=args.mode, seed=SEED, delays=gain.DELAYS, grid=gain.GRID,

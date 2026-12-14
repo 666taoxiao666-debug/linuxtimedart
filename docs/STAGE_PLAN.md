@@ -2,7 +2,7 @@
 
 ## 阶段名
 
-exp/paired-gain-v1，从 codex/self-evolving-wiki 的 c2ad81e 开始。按 2026 年 12 月 14 日分节稿第 07、08 份推进。算法及判据待首轮审核，真实开发数据尚未训练。
+exp/paired-gain-v1，从 codex/self-evolving-wiki 的 c2ad81e 开始。按 2026 年 12 月 14 日分节稿第 07、08 份推进。用户同日指定由 Codex 设计、修改、运行和复核，沿用 923c46e 登记的算法与判据。
 
 ## 目标
 
@@ -49,6 +49,7 @@ X5b 在 V2 中固定较新周期并缩短可见范围，三场测站价值增量
 
 - scripts/paired_gain_v1.py、scripts/group_consistency_v1.py、scripts/run_paired_gain_v1.py
 - tests/test_paired_gain_v1.py、docs/STAGE_PLAN.md、HANDOFF.md
+- scripts/audit_paired_gain_v1.py、output/paired_gain_v1/ 下的评分、校验清单与复算结果
 
 ## 本阶段不做什么
 

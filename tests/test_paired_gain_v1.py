@@ -26,6 +26,7 @@ def tiny_farm():
     units = 3
     rows = rng.normal(5., 1., (units * len(hours), 21)).astype(np.float32)
     rows[:, 19] = 0
+    rows[:, 8:19] = np.tile(rows[:len(hours), 8:19], (units, 1))
     rows[:, 20] = 800 + rng.normal(0., 100., len(rows))
     times = np.arange(24, len(hours) - 4, 3)
     idx = (np.arange(units)[:, None, None] * len(hours) + times[None, :, None]
@@ -163,9 +164,16 @@ class GainTests(unittest.TestCase):
                 np.testing.assert_allclose(z["probabilities"].sum(-1), 1., atol=1e-6)
                 self.assertTrue((z["count_estimate"].sum(-1) <= 3.00001).all())
             self.assertLessEqual(farm["gain_last_label"], farm["first_B3"])
+            self.assertGreater(farm["train_pairs"], 0)
+            self.assertLessEqual(farm["group"]["last_label"], farm["group"]["first_V1"])
+            for fit in farm["fits"].values():
+                self.assertLessEqual(fit["tail_last_label"], fit["first_forecast"])
             self.assertEqual(len(farm["scores"]["V2"]["scores"]), 7)
             with np.load(out / "Kelmarsh/V2.npz") as z:
                 self.assertEqual(z["paired"].shape, (len(z["issue"]), 5, 4))
+                with np.load(out / "Kelmarsh/V2_paired_gain.npz") as diag:
+                    recon = z["LG"] + diag["weight"][:, :-1] * (z["LUG"] - z["LG"])
+                    np.testing.assert_allclose(z["paired"], recon, atol=.0005)
             for rel, digest in json.loads((out / "sha256.json").read_text()).items():
                 self.assertEqual(runner.data.file_sha(out / rel), digest)
 

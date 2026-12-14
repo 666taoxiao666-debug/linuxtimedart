@@ -137,11 +137,13 @@ def evaluate_group(batches, farm, folder, epochs, metrics, matured, passed, seed
     segments = dict(B3=train_data, V1=batches["V1"], V2=batches["V2"])
     groups = {s: complete_groups(b["issue"], units) for s, b in segments.items()}
     counts = {s: len(g) for s, g in groups.items()}
-    if not all(counts.values()):
+    if not counts["B3"]:
         return dict(decision="NO_COMPLETE_ROSTER", complete=counts)
     for batch in segments.values():
         batch["peer"] = lagged_context(farm, batch["issue"])
-    report = dict(complete=counts, scores={}, events={}, counts={})
+    report = dict(complete=counts, scores={}, events={}, counts={},
+                  last_label=int(train_data["issue"].max()) + 5 * data.HOUR,
+                  first_V1=int(batches["V1"]["issue"].min()))
     predictions = {s: {"input": segments[s]["fused"]} for s in ("V1", "V2")}
     for arm, c, k in (("unit", 0., 0.), ("count", .1, 0.), ("consistent", .1, .1)):
         model = train(train_data, units, c, k, epochs, seed, farm["rated"])
@@ -151,7 +153,9 @@ def evaluate_group(batches, farm, folder, epochs, metrics, matured, passed, seed
                 b, rows = segments[s], groups[s]
                 power, prob, direct, _ = model(*features(b), b["fused"])
                 predictions[s][arm] = power
-                if c:
+                if c and len(rows):
+                    if not torch.allclose(direct[rows], direct[rows[:, :1]], atol=1e-6):
+                        raise ValueError(f"Inconsistent farm count at one issue in {s}")
                     target = classes(b["change_kw"][:, None, :].expand_as(power), farm["rated"])
                     err, gap = count_loss(prob[rows], direct[rows], target[rows])
                     report["counts"].setdefault(s, {})[arm] = dict(
@@ -163,4 +167,6 @@ def evaluate_group(batches, farm, folder, epochs, metrics, matured, passed, seed
         report["scores"][s] = metrics(segments[s], arms, "consistent", farm["rated"])
         report["events"][s] = {a: event_report(segments[s], p, farm["rated"]) for a, p in arms.items()}
     report["decision"] = "PASS" if passed(report["scores"]["V2"], ["input", "unit", "count"]) else "STOP"
+    if not all(counts.values()):
+        report["decision"] = "NO_COMPLETE_ROSTER"
     return report
