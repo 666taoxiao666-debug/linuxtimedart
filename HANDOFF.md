@@ -19,10 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v3 | 分支: exp/paired-gain-v3 | 提交号: 基线 c2ad81e
-审查结论: 完成第三版开发实验设计，判据见 docs/STAGE_PLAN.md。
+轮次: R1/2 | 阶段: paired-gain-v3 | 分支: exp/paired-gain-v3 | 提交号: 训练 1946f0b
+审查结论: 本地与 Linux 各 43 项通过。独立计分通过，第三版预设替换和整套机制均 0/3。
 已直接修复: 无。
-运行信息: 待完成本地测试及服务器运行。
-关键数字: B3 成熟起报数 2548、950、12848。
+运行信息: scripts/run_paired_gain_v3.py 与 scripts/audit_paired_gain_v3.py，smoke/dev 各核验 31 件，预测与权重位于服务器 outputs/logs/paired_gain_v3，详见 output/paired_gain_v3/RESULTS.md。
+关键数字: 第二版 h2–4 改善比 h1 多 0.717 / 1.725 / 1.234 kW。去额外气象多错 0.060 / 0.435 / 0.344 kW。
+第三版 MAE 为 140.153 / 189.228 / 199.287 kW。相对第二版 −0.004 / +0.050 / +0.173 kW，7 日区间均含零。
+有效起报收缩相对 raw 及 naive 均在 Penmanshiel、HoT 通过。V2 多次复用。
 需要 Claude 做的: 无。
 需要用户决定: 无。
