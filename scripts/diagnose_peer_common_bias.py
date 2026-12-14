@@ -56,7 +56,7 @@ def check(path, digest):
     return path
 
 
-def load(logs, farm, split, version):
+def load(logs, farm, split, version, *, forecast_only=False):
     if farm not in WINDOWS or split not in ("V1", "V2") or version not in (1, 2, 3, 4, 5, 6, 10):
         raise ValueError("Only registered development cohorts")
     if split == "V1" and version != 5:
@@ -75,7 +75,7 @@ def load(logs, farm, split, version):
             raise ValueError("Wrong axes")
         t, u = arr["issue"], arr["turbines"]
         pred = arr[{6: "dynamic", 10: "six"}.get(version, "candidate")].astype(float)
-        y = None if version in (6, 10) else arr["truth"].astype(float)
+        y = None if forecast_only or version in (6, 10) else arr["truth"].astype(float)
     if (t.ndim != 1 or not t.size or u.shape != t.shape or (t % NS).any()
             or len(np.unique(np.stack((t, u), axis=1), axis=0)) != len(t)
             or pred.shape != (1 if version == 10 else 3, len(t), 4) or not np.isfinite(pred).all()
@@ -161,6 +161,137 @@ def paired(delta, t, weights):
     return dict(gain=float(num.sum() / den.sum()), ci=ci.tolist())
 
 
+def spread_gate(hist_t, paths, current_paths, rated, boundary):
+    """Low spread relative to V1 within each predicted power bin and lead."""
+    if (paths.shape != (3, len(hist_t), 4) or current_paths.ndim != 3
+            or current_paths.shape[0] != 3 or current_paths.shape[2] != 4
+            or not np.isfinite(paths).all() or not np.isfinite(current_paths).all()):
+        raise ValueError("Expected the three paired paths")
+    keep = hist_t + 5 <= boundary
+    bins = bands(paths.mean(0), rated)
+    current = bands(current_paths.mean(0), rated)
+    hist_span = np.ptp(paths, axis=0)
+    span = np.ptp(current_paths, axis=0)
+    active = np.zeros_like(span, dtype=bool)
+    for h in range(4):
+        for k in range(5):
+            sel = keep & (bins[:, h] == k)
+            if len(np.unique(hist_t[sel])) >= 48:
+                limit = np.median(hist_span[sel, h])
+                active[:, h] |= (current[:, h] == k) & (span[:, h] <= limit)
+    return active
+
+
+def describe_gate(t, shared, delta, mask, shift, orig, corrected, plain):
+    active = mask & (shift != 0)
+    benefit = delta * active
+    after = np.where(active, corrected, orig)
+    return dict(changed=float(active.mean()), active_shared=float(shared[active].mean()) if active.any() else None,
+                adjusted_mae=float(np.mean(after)), adjusted_rmse=float(np.sqrt(np.mean(after**2))),
+                same=paired(benefit, t, shared), other=paired(benefit, t, 1 - shared),
+                overall=paired(benefit, t, np.ones_like(delta)),
+                vs_constant=paired(plain - after, t, np.ones_like(delta)),
+                vs_ungated=paired(benefit - delta, t, np.ones_like(delta)))
+
+
+def rolling(t, pred, truth, rated):
+    """Forward replay: keep only completed issues from the last 28 days. V2 cold start."""
+    if (t.ndim != 1 or pred.shape != (len(t), 4) or truth.shape != pred.shape
+            or not np.isfinite(pred).all() or rated <= 0):
+        raise ValueError("Unexpected rolling data")
+    ids, inv, n = np.unique(t, return_inverse=True, return_counts=True)
+    order = np.argsort(inv.reshape(-1), kind="stable")
+    edges = np.r_[0, np.cumsum(n)]
+    group = bands(pred, rated)
+    shift = np.zeros_like(pred, dtype=float)
+    plain = shift.copy()
+    max_mature = np.full(len(ids), -1, dtype=np.int64)
+    for i, now in enumerate(ids):
+        left, mid, right = np.searchsorted(ids, [now - 28*24, now - 14*24, now - 4])
+        if mid - left < 24 or right - mid < 24:
+            continue
+        past = order[edges[left]:edges[right]]
+        cur = order[edges[i]:edges[i+1]]
+        if t[past].max() + 5 > now or not np.isfinite(truth[past]).all():
+            raise ValueError("Unmatured or invalid historical observation")
+        max_mature[i] = t[past].max() + 4
+        errors = truth[past] - pred[past]
+        prev = group[past]
+        early = t[past] < now - 14*24
+        for k in (-1, *np.unique(group[cur])):
+            keep = np.ones(errors.shape, dtype=bool) if k == -1 else prev == k
+            first, second = keep & early[:, None], keep & ~early[:, None]
+            if any(len(np.unique(t[past][sel.any(1)])) < 24 for sel in (first, second)):
+                continue
+            if np.median(errors[first]) * np.median(errors[second]) <= 0:
+                continue
+            offset = np.clip(.5 * np.median(errors[keep]), -.01 * rated, .01 * rated)
+            if k == -1:
+                plain[cur] = offset
+            else:
+                shift[cur] = np.where(group[cur] == k, offset, shift[cur])
+    return shift, plain, max_mature
+
+
+def allow_recent(t, truth, raw, shadow):
+    """Enable the shadow correction only after a positive mean gain on mature UTC days."""
+    if (t.ndim != 1 or truth.shape != (len(t), 4) or raw.shape != truth.shape
+            or shadow.shape != raw.shape):
+        raise ValueError("Invalid replay shape")
+    # Daily decisions at 00 UTC. The last issue of the preceding day
+    # may still have targets pending, so skip that entire day.
+    days = t // 24
+    active = np.zeros(len(t), dtype=bool)
+    for day in np.unique(days):
+        previous = (days >= day - 29) & (days <= day - 2)
+        if not previous.any():
+            continue
+        if (t[previous] + 5 > day * 24).any():
+            raise ValueError("Unmatured daily comparison")
+        residual = truth[previous] - raw[previous]
+        gain = (abs(residual) - abs(residual - shadow[previous])).mean(1)
+        observed_days, ix = np.unique(days[previous], return_inverse=True)
+        if len(observed_days) < 14 or not np.isfinite(gain).all():
+            continue
+        ix = ix.reshape(-1)
+        daily = np.bincount(ix, weights=gain) / np.bincount(ix)
+        active[days == day] = daily.mean() > 0
+    return active
+
+
+def protected_summary(t, truth, raw, shift, shared, large):
+    gate = allow_recent(t, truth, raw, shift)
+    active = np.where(gate[:, None], shift, 0.)
+    after = abs(raw + active - truth)
+    gain = abs(raw - truth) - after
+    full = np.ones_like(gain)
+    return dict(active_issues=int(len(np.unique(t[gate]))), changed=float((active != 0).mean()),
+                adjusted_mae=float(after.mean()), adjusted_rmse=float(np.sqrt(np.mean(after**2))),
+                same=paired(gain, t, shared), other=paired(gain, t, 1 - shared),
+                overall=paired(gain, t, full), vs_rolling=paired(abs(raw + shift - truth) - after, t, full),
+                lead_gain=gain.mean(0).tolist(), large_h4_gain=float(gain[large, -1].mean()))
+
+
+def rolling_summary(t, truth, baseline, shared, rated, orig, static_loss, large):
+    shift, plain, last = rolling(t, baseline, truth, rated)
+    use = last != -1
+    if not use.any():
+        raise ValueError("No mature context")
+    changed = baseline + shift
+    loss = abs(changed - truth)
+    delta = orig - loss
+    constant = abs(baseline + plain - truth)
+    ones = np.ones_like(loss)
+    return dict(protected=protected_summary(t, truth, baseline, shift, shared, large),
+                changed=float((shift != 0).mean()), min_gap_h=int((np.unique(t)[use] - last[use]).min()),
+                eligible_issues=int(use.sum()), adjusted_mae=float(loss.mean()),
+                adjusted_rmse=float(np.sqrt(np.mean(loss**2))),
+                same=paired(delta, t, shared), other=paired(delta, t, 1 - shared),
+                overall=paired(delta, t, ones), vs_constant=paired(constant - loss, t, ones),
+                vs_static=paired(static_loss - loss, t, ones),
+                lead_gain=delta.mean(0).tolist(), large_h4_gain=float(delta[large, -1].mean()))
+
+
 def replay(logs, farm):
     _, middle, _, rated = WINDOWS[farm]
     t1, _, pred1, y1 = load(logs, farm, "V1", 5)
@@ -171,7 +302,12 @@ def replay(logs, farm):
     baseline = pred[0]
     shift = correction(baseline, rated, table)
     corrected = baseline + shift
-    # V2 labels and historical disagreements enter only the diagnostic below.
+    t5, u5, paths, _ = load(logs, farm, "V2", 5, forecast_only=True)
+    if not np.array_equal(t, t5) or not np.array_equal(u, u5):
+        raise ValueError("Mismatched spread cohort")
+    np.testing.assert_allclose(paths.mean(0), baseline, atol=1e-9, rtol=0)
+    mask = spread_gate(t1, pred1, paths, rated, int(np.datetime64(middle, "h").astype(int)))
+    # V2 labels enter only the evaluation below.
     previous = []
     truth = None
     for version in range(1, 7):
@@ -205,6 +341,8 @@ def replay(logs, farm):
                 lead_gain=delta.mean(0).tolist(), large_h4_n=int(h4.sum()),
                 large_h4_gain=float(delta[h4, -1].mean()),
                 lag6=recent(t, truth, baseline),
+                rolling=rolling_summary(t, truth, baseline, shared, rated, orig, after, h4),
+                low_spread=describe_gate(t, shared, delta, mask, shift, orig, after, plain),
                 old_high=float((np.stack(previous).min(0) > truth).mean()),
                 old_low=float((np.stack(previous).max(0)<truth).mean()))
 
@@ -216,7 +354,10 @@ def main():
     results = {farm: replay(args.logs, farm) for farm in WINDOWS}
     ok = all(results[farm][k]["ci"][0] > 0 for farm in ("Kelmarsh", "Penmanshiel")
              for k in ("overall", "same", "vs_constant"))
-    print(json.dumps(dict(farms=results, development_only=True, supported=bool(ok)), allow_nan=False))
+    rolling_ok = all(results[farm]["rolling"][k]["ci"][0] > 0 for farm in ("Kelmarsh", "Penmanshiel")
+                     for k in ("overall", "same", "vs_constant"))
+    print(json.dumps(dict(farms=results, development_only=True, supported=bool(ok),
+                          rolling_supported=bool(rolling_ok)), allow_nan=False))
 
 
 if __name__ == "__main__":

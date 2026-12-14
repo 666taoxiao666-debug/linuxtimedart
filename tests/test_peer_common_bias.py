@@ -67,3 +67,85 @@ def test_pairs_keep_turbines_together():
 def test_scope(tag):
     with pytest.raises(ValueError):
         d.load(None, "HoT", tag, 10)
+
+
+def test_spread_by_lead_uses_only_mature_forecasts():
+    t = np.arange(61)
+    old = np.full((3, 61, 4), 500.)
+    old[0] -= [1, 5, 10, 20]
+    now = np.full((3, 2, 4), 500.)
+    now[0] -= [2, 4, 10, 22]
+    now[:, 1] = 50
+    mask = d.spread_gate(t, old, now, 2050, 64)
+    np.testing.assert_array_equal(mask, [[False, True, True, False], [False] * 4])
+    old[:, -1] = 5000
+    np.testing.assert_array_equal(mask, d.spread_gate(t, old, now, 2050, 64))
+
+
+def test_gate_does_not_depend_on_other_evaluation_rows():
+    old = np.full((3, 64, 4), 600.)
+    current = np.full((3, 3, 4), 600.)
+    gate = d.spread_gate(np.arange(64), old, current, 2050, 69)
+    current[1, 2] += 42
+    changed = d.spread_gate(np.arange(64), old, current, 2050, 69)
+    np.testing.assert_array_equal(gate[:2], changed[:2])
+    assert gate[2].all() and not changed[2].any()
+
+
+def test_rolling_uses_past_only_and_unordered_rows():
+    t = np.repeat(np.arange(0, 900, 3), 2)
+    pred = np.full((len(t), 4), 400.)
+    y = pred + 12.
+    initial, control, last = d.rolling(t, pred, y, 2000.)
+    assert (initial[t == 600] == 6.).all() and (initial[t < 336] == 0).all()
+    assert (np.unique(t)[last >= 0] - last[last >= 0] >= 1).all()
+    y[t > 595] = 1500.
+    y2 = y.copy()
+    y2[t > 595] = np.nan
+    now = t <= 600
+    reverse = np.where(now)[0][::-1]
+    amended, simple, _ = d.rolling(t[reverse], pred[reverse], y2[reverse], 2000.)
+    np.testing.assert_array_equal(initial[reverse], amended)
+    np.testing.assert_array_equal(control[reverse], simple)
+
+
+def test_rolling_no_trigger_for_old_data_or_direction_reversal():
+    t = np.arange(0, 900, 3)
+    p = np.full((len(t), 4), 400.)
+    y = p + np.where(t[:, None] < 564, -20, 20)
+    corrected, _, _ = d.rolling(t, p, y, 2000.)
+    assert not corrected[-1].any()
+    cutoff = t[-1] - 28 * 24
+    y[t < cutoff] = 40000
+    y[t >= cutoff] = 404
+    out, _, _ = d.rolling(t, p, y, 2000.)
+    assert (out[-1] == 2).all()
+
+
+def test_daily_gate_only_uses_completed_days_and_counts_days():
+    t = np.arange(24*18)
+    raw = np.zeros((len(t), 4))
+    y = np.full_like(raw, 10.)
+    z = np.full_like(raw, 5.)
+    mask = d.allow_recent(t, y, raw, z)
+    assert not mask[t < 15*24].any() and mask[t >= 15*24].all()
+    y[t >= 14*24] = -1000
+    assert d.allow_recent(t, y, raw, z)[t == 15*24].all()
+    assert not d.allow_recent(t, -abs(y), raw, z).any()
+    assert not d.allow_recent(t, y, raw, raw).any()
+
+
+def test_protected_replay_is_invariant_to_future_truth():
+    t = np.arange(0, 24 * 61, 3)
+    raw = np.full((len(t), 4), 500.)
+    y = raw + 30.
+    first = d.rolling(t, raw, y, 2050.)[0]
+    mask = d.allow_recent(t, y, raw, first)
+    assert mask[-1] and first[-1, 0] > 0
+    # Change every target later than hour now - 1, including this issue.
+    now = 24 * 47
+    y[t + 5 > now] = -1.e5
+    second = d.rolling(t, raw, y, 2050.)[0]
+    after = d.allow_recent(t, y, raw, second)
+    np.testing.assert_array_equal(mask[t <= now], after[t <= now])
+    np.testing.assert_array_equal(first[t <= now], second[t <= now])
