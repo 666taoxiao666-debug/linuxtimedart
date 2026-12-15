@@ -19,10 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v11 | 分支: exp/paired-gain-v11 | 提交号: 运行前登记
-审查结论: 已核对十版和五版风标签生成逻辑。判据见 docs/STAGE_PLAN.md。
-已直接修复: 无。
-运行信息: 待运行。
-关键数字: 待复核。
+轮次: R1/2 | 阶段: paired-gain-v11 | 分支: exp/paired-gain-v11 | 提交号: 运行 6693971，归档见本提交。
+审查结论: 开发判据 18 项独立复算一致。主门槛、联合替换及完整机制各 0/3，主动放弃 3/3，按登记停止替换。详见 output/paired_gain_v11/RESULTS.md。
+已直接修复: 无。补充起报稳定概率和加减修正分解，原复核字段逐项一致。
+运行信息: Windows、Linux 各 40 项通过。小样及完整开发回放 2.99/13.79 秒，最终复核 2.62/17.79 秒。逐窗功率差 0，输入与两轮各 7 个文件 SHA256 核对通过。
+运行信息: scripts/run_paired_gain_v11.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --mode smoke 或 dev，复核脚本 scripts/audit_paired_gain_v11.py 另加 --repo /home/XT/nuist/pythoncode/TimeDARTFirst_gain11_6693971。
+关键数字: V2 MAE 139.265 / 188.777 / 198.876 kW，较十版 +0.129 / +0.059 / +0.175，三场区间均含零。
+关键数字: 天气层较公共反馈 −0.007 / +0.096 / +0.244，HoT 七日下界 +0.013，八起报区间含零。稳定天气贡献 −0.189 / −0.454 / −0.846。
 需要 Claude 做的: 无。
 需要用户决定: 无。
