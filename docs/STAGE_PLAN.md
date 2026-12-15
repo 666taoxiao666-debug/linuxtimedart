@@ -42,3 +42,7 @@ HANDOFF.md docs/STAGE_PLAN.md scripts/paired_gain_v2.py scripts/audit_paired_gai
 ## 存档引用
 
 第九版 §1–5，第十一版 §1–6。
+
+## 成熟边界修复 r1
+
+首轮 deca16f 的 V1 选模统计包含 HoT 最后一次起报，按 +5 小时可用口径晚于 V2 边界一小时。r1 选模统一只使用各场冻结协议 V2 起点前已成熟的 V1 记录，包含恰好到时的记录。评分仍为 V1、V2 全窗，复核比对两轮预测。原判据、模型参数和候选集均沿用。最终以 paired_gain_v12_r1 的回执为准。

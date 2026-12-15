@@ -55,6 +55,13 @@ def test_promotion_uses_only_v1_and_tolerates_no_large_reverse():
     results = {}
     for farm in range(3):
         mae = dict(v11=10., v12=9.99, v13=9.8, v14=9.6 if farm else 10., v15=9.78, v16=9.79)
-        results[farm] = dict(V1=dict(mae=mae), V2=dict(mae={}))
+        results[farm] = dict(mae=mae)
     choice = model.screen(results)
     assert choice["selected"] == "v13" and choice["plateau"]
+
+
+def test_selection_waits_for_last_target_and_reporting_lag():
+    ref = dict(issue=np.array([-5, -4]) * model.v9.HOUR, truth=np.zeros((2, 4)))
+    forecasts = {k: np.broadcast_to(np.array([1., 1000.])[:, None, None], (2, 5, 4)) for k in model.ARMS}
+    scores = model.mature_selection(ref, forecasts, 0)
+    assert scores["windows"] == 1 and set(scores["mae"].values()) == {1.}

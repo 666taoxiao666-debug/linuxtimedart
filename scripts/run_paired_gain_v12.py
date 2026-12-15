@@ -29,6 +29,8 @@ def run(logs, mode, work):
         hashes[i] = prior.keys.archive(roots[i], meta["inputs"][str(i)]["sha256"])
     prior.keys.check(all(hashes[i] == meta["inputs"][str(i)] for i in range(4, 11)), "pins")
     summary = {farm: {} for farm in prior.keys.FARMS}
+    mature = {}
+    protocol = json.loads(prior.source.PROTOCOL.read_bytes())
     registry = json.loads((ROOT / "output/x2/x2_0f24875/a/A/registry.json").read_bytes())
     selected = "v11"
     for split in ("V1", "V2"):
@@ -63,12 +65,19 @@ def run(logs, mode, work):
                                -reverse[2][cells], original, flipped, rated)
             np.testing.assert_array_equal(new["v11"], power["v11"])
             np.testing.assert_array_equal(new["v11_force"], forced)
+            if split == "V1":
+                edge = protocol["farms"][farm]["utc_edges"][2]
+                cutoff = np.datetime64(edge, "ns").astype(np.int64)
+                mature[farm] = model.mature_selection(ref, new, cutoff)
+            else:
+                prior.keys.check(issue.min() >= mature[farm]["cutoff"], "selection cutoff")
             prior.keys.check(all(np.isfinite(v).all() for v in [*new.values(), flipped]), "finite forecasts")
             summary[farm][split] = model.score(issue, ref["truth"], {**power, **new}, selected)
             np.savez(folder / f"{split}.npz", issue=issue, turbines=ref["turbines"], reverse=flipped, **new)
             print(split, farm, {k: round(summary[farm][split]["mae"][k], 4) for k in model.ARMS}, flush=True)
         if split == "V1":
-            selection = model.screen(summary)
+            selection = model.screen(mature)
+            selection["eligible"] = mature
             selected = selection["selected"]
             (work / "selection.json").write_text(json.dumps(selection, indent=2, allow_nan=False), encoding="utf-8")
             print("V1 selected", selected, flush=True)
@@ -83,7 +92,7 @@ def main():
     parser.add_argument("--mode", choices=list(PIN), required=True)
     args = parser.parse_args()
     logs = args.logs.resolve(strict=True)
-    dest = logs / "paired_gain_v12" / args.mode
+    dest = logs / "paired_gain_v12_r1" / args.mode
     if dest.exists():
         raise FileExistsError(dest)
     dest.parent.mkdir(exist_ok=True)

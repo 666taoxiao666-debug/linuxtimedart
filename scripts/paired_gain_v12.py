@@ -142,11 +142,20 @@ def replay(ref, direct, lug, cells, probabilities, sign, original, flipped, rate
     return output
 
 
+def mature_selection(ref, forecasts, cutoff):
+    ready = ref["issue"] + 5 * v9.HOUR <= cutoff
+    if not ready.any():
+        raise ValueError("No mature V1 origins")
+    truth = ref["truth"][ready, None, :]
+    mae = {k: float(abs(forecasts[k][ready] - truth).mean()) for k in ARMS}
+    return dict(windows=int(ready.sum()), cutoff=int(cutoff), mae=mae)
+
+
 def screen(results):
     best = ARMS[0]
     records = []
     for name in ARMS[1:]:
-        gains = {farm: rec["V1"]["mae"][best] - rec["V1"]["mae"][name] for farm, rec in results.items()}
+        gains = {farm: stats["mae"][best] - stats["mae"][name] for farm, stats in results.items()}
         average = float(np.mean(list(gains.values())))
         passed = average >= .1 and sum(g > 0 for g in gains.values()) >= 2 and min(gains.values()) >= -.15
         records.append(dict(model=name, previous=best, gains=gains, average=average, passed=passed))
