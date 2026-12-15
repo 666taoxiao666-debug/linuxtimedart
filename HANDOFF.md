@@ -19,10 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v12 | 分支: exp/paired-gain-v12 | 提交号: 运行前登记
-审查结论: 按 docs/STAGE_PLAN.md 实施。
-已直接修复: 无。
-运行信息: 待运行。
-关键数字: 待复核。
+轮次: R1/2 | 阶段: paired-gain-v12 | 分支: exp/paired-gain-v12 | 提交号: 运行 52940ee，归档见本提交。
+审查结论: V1 选 V15，V2 晋级和替换门槛均通过 2/3 场，V16 回落。详见 output/paired_gain_v12/RESULTS.md。
+已直接修复: 52940ee 将 HoT 尚未成熟的 7 窗排除出选模，复跑后入选结果相同，全部评分窗和两轮逐窗预测哈希一致。
+运行信息: Windows、Linux 各 45 项通过。小样和全量回放 3.94/25.27 秒，复算 6.37/50.37 秒。预测差 0，选模与区间核对通过，每轮 8 文件及上游 SHA256 一致。
+运行信息: scripts/run_paired_gain_v12.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --mode smoke 或 dev，复核 scripts/audit_paired_gain_v12.py 另加 --repo /home/XT/nuist/pythoncode/TimeDARTFirst_gain12_52940ee，目录 paired_gain_v12_r1。
+关键数字: V15 MAE 138.387 / 188.392 / 197.810 kW，比 V11 少错 0.877 / 0.385 / 1.067。Kelmarsh 和 HoT 两套区间全正。
+关键数字: 比 V14 改善 0.255 / 0.361 / 0.532，比 LightGBM-LUG 改善 2.210 / 2.445 / 2.735，三场均通过两套分块。
 需要 Claude 做的: 无。
 需要用户决定: 无。
