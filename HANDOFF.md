@@ -19,14 +19,14 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v12 | 分支: exp/paired-gain-v12 | 提交号: 运行 52940ee，归档 fa38b53。
-审查结论: V1 选 V15，V2 晋级和替换门槛均通过 2/3 场，V16 回落。详见 output/paired_gain_v12/RESULTS.md。
-已直接修复: 52940ee 将 HoT 尚未成熟的 7 窗排除出选模，复跑后入选结果相同，全部评分窗和两轮逐窗预测哈希一致。
-运行信息: Windows、Linux 各 45 项通过。小样和全量回放 3.94/25.27 秒，复算 6.37/50.37 秒。预测差 0，选模与区间核对通过，每轮 8 文件及上游 SHA256 一致。
-运行信息: scripts/run_paired_gain_v12.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --mode smoke 或 dev，复核 scripts/audit_paired_gain_v12.py 另加 --repo /home/XT/nuist/pythoncode/TimeDARTFirst_gain12_52940ee，目录 paired_gain_v12_r1。
-关键数字: V15 MAE 138.387 / 188.392 / 197.810 kW，比 V11 少错 0.877 / 0.385 / 1.067。Kelmarsh 和 HoT 两套区间全正。
-关键数字: 比 V14 改善 0.255 / 0.361 / 0.532，比 LightGBM-LUG 改善 2.210 / 2.445 / 2.735，三场均通过两套分块。
-关键数字: 2026-12-15 投稿核查补算，去掉显式预测轨迹多错 0.111 / 0.240 / 0.185 kW，三场两种区间均正。详见 output/paired_gain_v12/V15_PUBLICATION_CHECK.md。
-关键数字: 41 台相对 LUG 的 MAE 点估计均改善，Kelmarsh 平均偏差变为 −10.98 kW。V2 探索性复算，待补同信息在线中位数与独立时间外验证。
+轮次: R1/2 | 阶段: paired-gain-v12 | 分支: exp/paired-gain-v12 | 提交号: V15 52940ee，原归档 fa38b53，预登记 2a115da，强基线训练 8fbd58c。
+审查结论: V15 同信息量三项主张均未通过跨场联合条件。见 output/paired_gain_v12/validation/RESULTS.md。原开发晋级结果见 output/paired_gain_v12/RESULTS.md。
+已直接修复: 独立审计首次沿时距归一化导致小样核对失败，改为天气三类归一化并加断言，重做全部复核。训练实现按三类归一化。
+运行信息: validation/{test_controls,run,audit,mechanism}.py，服务器 TimeDARTFirst_v15_equal_8fbd58c，logs/v15_equal_info_v1。两端各 4 项边界测试，主运行含小样 708.82 秒，4,350 次分位数树拟合。
+运行信息: 清单 cd8950ee、补算 f4d8614c、审计 0131e8ed。独立复算评分差 <3.4e−14，入选对照全量重拟合逐窗一致。
+关键数字: V15 MAE 138.387 / 188.392 / 197.810 kW，相对 V1 锁定强连续对照少错 0.318 / 0.173 / 1.529，只有 HoT 两套区间全正。
+关键数字: V15 对单一共享偏移 +0.162 / +0.012 / +0.154，对正负各一偏移 +0.059 / +0.034 / +0.028。
+关键数字: 比强制修正 +0.191 / +0.159 / +0.329，但比 V1 选定最小档跳过仅 +0.009 / +0.013 / +0.006，后者区间均含零。
+关键数字: 轨迹使 V15 少错 0.111 / 0.240 / 0.185，减去连续模型同特征获益后无一场两套区间均正。开发段多次复用，独立时间外有效性仍未知。
 需要 Claude 做的: 无。
 需要用户决定: 无。
