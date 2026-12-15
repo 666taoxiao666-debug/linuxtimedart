@@ -1,0 +1,47 @@
+{
+  "script": "801c077a8b85073dd9b2ba28721ed636d2352cf5412e1896a9ed7cc753228daf",
+  "pins": {
+    "smoke": "94a4c5e5dd065137bb94f43063774b9e14b6c6321cf8e49449869fd566ff4444",
+    "dev": "b806d77b314956768e7b230a85e77ce1fb5fa6a7343ff6942882b3fe7436659e"
+  },
+  "smoke": {
+    "Kelmarsh": {
+      "sampled": 45,
+      "rows": 906,
+      "max_gap": 3.727799867412684e-15,
+      "max_ci_error": 1.1102230246251565e-16
+    },
+    "Penmanshiel": {
+      "sampled": 45,
+      "rows": 2007,
+      "max_gap": 1.457473765898756e-15,
+      "max_ci_error": 1.8041124150158794e-16
+    },
+    "HoT": {
+      "sampled": 45,
+      "rows": 344,
+      "max_gap": 1.6590333252871241e-15,
+      "max_ci_error": 1.6653345369377348e-16
+    }
+  },
+  "dev": {
+    "Kelmarsh": {
+      "sampled": 45,
+      "rows": 7955,
+      "max_gap": 1.5101228094288713e-14,
+      "max_ci_error": 2.3592239273284576e-16
+    },
+    "Penmanshiel": {
+      "sampled": 45,
+      "rows": 15490,
+      "max_gap": 1.5602762684433874e-14,
+      "max_ci_error": 2.3592239273284576e-16
+    },
+    "HoT": {
+      "sampled": 45,
+      "rows": 14074,
+      "max_gap": 3.7567995095811455e-13,
+      "max_ci_error": 3.3306690738754696e-16
+    }
+  }
+}
