@@ -19,10 +19,13 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v9 | 分支: exp/paired-gain-v9 | 提交号: 运行前登记见本提交
-审查结论: 第八版对两场原最大档的收缩收益相反。按预设判据检验动态分档漂移估计。
-已直接修复: 无。
-运行信息: 以 paired_gain_v4 至 v8 的开发段输出为输入，逐起报回放 X2 V1 与 V2。
-关键数字: 5 小时成熟，3 日与 28 日半衰期。主指标为单机 MAE。
+轮次: R1/2 | 阶段: paired-gain-v9 | 分支: exp/paired-gain-v9 | 提交号: 运行 cac07b8，复核归档见本提交
+审查结论: 按用户要求独立实施与复算。相对八版和静态同先验均为 1/3，主动放弃 3/3，联合增量、替换及完整机制均为 0/3。
+已直接修复: 无。实测风速分组为计分后的补充诊断，两轮原有复核字段一致。
+运行信息: Windows 和 Linux 各 35 项测试通过。小样 1.91 秒，开发回放 8.29 秒，独立复核 1.59 / 11.28 秒。逐窗功率最大差 0，漂移误差小于 1.10e−15，分数和区间误差小于 1.14e−13。
+运行信息: scripts/run_paired_gain_v9.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --mode smoke 或 dev，scripts/audit_paired_gain_v9.py 另加 --repo /home/XT/nuist/pythoncode/TimeDARTFirst_gain9_cac07b8。
+运行信息: 日志 paired_gain_v9/{smoke,dev} 各 7 个 SHA256 及上游清单一致。报告见 output/paired_gain_v9/RESULTS.md。
+关键数字: 三场九版 MAE 139.711 / 188.869 / 199.077 kW，相对八版 +0.276 / +0.039 / +0.067 kW。保留 LightGBM-LUG 主参照。
+关键数字: K 实测稳定时八版收缩损失 0.290，九版追回 0.214。P 八版实测减风贡献 +0.564，增风 −0.427。两场九版实际增风仍有损失。
 需要 Claude 做的: 无。
 需要用户决定: 无。
