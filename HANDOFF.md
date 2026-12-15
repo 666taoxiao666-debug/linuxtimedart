@@ -19,10 +19,12 @@
 
 ## Codex → Claude
 
-轮次: R1/2 | 阶段: paired-gain-v10 | 分支: exp/paired-gain-v10 | 提交号: 运行前登记见本提交
-审查结论: 以相同残差支撑估计核验动态惩罚相对固定强度的增量。
-已直接修复: 无。
-运行信息: 三场开发 V1、V2 独立顺序回放，旧起报满 5 小时才准入。
-关键数字: 惩罚在 0 至 2 倍之间，冷启动 0.5 倍。
+轮次: R1/2 | 阶段: paired-gain-v10 | 分支: exp/paired-gain-v10 | 提交号: 运行 50a3de1，归档见本提交。
+审查结论: 独立回放及复算一致。四固定惩罚与替换各 1/3，完整机制 0/3，主动放弃 3/3。按预设停止替换，报告见 output/paired_gain_v10/RESULTS.md。
+已直接修复: 补入九版原回归测试。扰动合成样本使用两个端点的中值以验证成熟之后的响应。
+运行信息: Windows、Linux 各 40 项通过。小样/完整回放 3.01/15.79 秒，独立复核 2.81/21.36 秒。逐窗功率差 0，罚值最大差 <3.89e−13。两轮各 7 个文件及上游 SHA256 核对通过，20 项决议一致。
+运行信息: scripts/run_paired_gain_v10.py --logs /home/XT/nuist/pythoncode/TimeDARTFirst/outputs/logs --mode smoke 或 dev，复核脚本 scripts/audit_paired_gain_v10.py 另加 --repo /home/XT/nuist/pythoncode/TimeDARTFirst_gain10_50a3de1。
+关键数字: MAE 139.394 / 188.836 / 199.051 kW，较九版 +0.317 / +0.033 / +0.025，较零惩罚 +0.095 / −0.034 / −0.007。仅 Kelmarsh 两项下界都大于零。
+关键数字: Penmanshiel 两倍惩罚时支撑比例预计 45.54%，实测 51.45%。HoT 漂移与自适应惩罚的交互差 −0.048 kW。
 需要 Claude 做的: 无。
 需要用户决定: 无。
